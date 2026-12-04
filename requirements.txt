@@ -1,4 +1,4 @@
 # Runtime dependencies
 zstandard>=0.23
-cryptography>=42
+cryptography>=50.0.2
 PySide6-Essentials>=6.8
