@@ -1,0 +1,25 @@
+name: Relic rule / data correction / 規則或資料修正
+description: A documented rule, effect name or legality check is wrong / 文件規則、詞條名稱或合法性判斷有誤
+labels: [rules, data]
+body:
+  - type: input
+    id: doc
+    attributes:
+      label: Where / 位置
+      description: Document section, effect ID or UI check / 文件章節、詞條 ID 或介面上的檢查項目
+      placeholder: "docs/deep-relic-curses.md §4, effect 6001400"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong / 錯誤內容
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence / 依據
+      description: Param values, an in-game example (screenshot), or a source link / 參數值、遊戲內實例（截圖）或來源連結
+    validations:
+      required: true

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Smithbox (param editor)
+    url: https://github.com/vawser/Smithbox
+    about: Questions about param editing in general — this tool's param definitions and Param Reloader come from Smithbox.

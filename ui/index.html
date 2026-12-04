@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIGHTREIGN RELIC GACHA 黑夜君臨 遺物詞條抽選</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="top-spacer"></div>
+    <div class="top-title">
+      <div class="kicker">◆ NIGHTREIGN RELIC GACHA ◆</div>
+      <h1>黑夜君臨 遺物詞條抽選</h1>
+      <p>選擇詞條 → 檢查合法性 → 寫入遊戲機率（即時或產生 regulation.bin）</p>
+    </div>
+    <div class="top-lang">
+      <select id="lang" title="介面語言（詞條名稱同步切換）"></select>
+    </div>
+  </div>
+  <div class="header-divider"></div>
+</header>
+
+<main class="layout">
+  <section class="panel" id="pick-panel">
+    <div class="panel-head">
+      <h2>詞條選擇</h2>
+      <div class="seg" id="mode-seg">
+        <button data-mode="normal" class="on">一般遺物</button>
+        <button data-mode="deep">深夜遺物</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <label class="chk"><input type="checkbox" id="dlc" checked> 已擁有 DLC</label>
+      <select id="hero"></select>
+    </div>
+
+    <div class="preset-bar">
+      <span class="preset-lbl">常用配裝</span>
+      <select id="preset-select"></select>
+      <button id="btn-preset-save" class="ghost" title="將目前詞條儲存為常用配裝">儲存</button>
+      <button id="btn-preset-del" class="ghost" title="刪除目前選擇的常用配裝">刪除</button>
+    </div>
+
+    <div id="slots"></div>
+
+    <div class="row-btns">
+      <button id="btn-random" class="ghost">⤨ 抽個合法組合</button>
+      <button id="btn-clear" class="ghost">清除</button>
+    </div>
+    <p class="hint" id="slot-hint"></p>
+  </section>
+
+  <section class="panel" id="check-panel">
+    <div class="panel-head"><h2>合法性檢查</h2><span id="verdict" class="badge">未選擇</span></div>
+    <ul id="checks" class="checks"></ul>
+    <h3>遊戲中的排列順序</h3>
+    <div id="order" class="relic-card"></div>
+
+    <h3>套用範圍</h3>
+    <div id="groups" class="groups"></div>
+  </section>
+
+  <section class="panel wide" id="apply-panel">
+    <div class="tabs" id="apply-tabs" role="tablist">
+      <button data-tab="write" class="tab on" role="tab" aria-selected="true">寫入</button>
+      <button data-tab="sim" class="tab" role="tab" aria-selected="false">模擬結果</button>
+      <button data-tab="backup" class="tab" role="tab" aria-selected="false">備份</button>
+    </div>
+
+    <div class="tab-pane" data-pane="write">
+      <div class="field">
+        <div class="field-head">
+          <label for="reg-path">原版 regulation.bin（基準）</label>
+          <span id="base-badge" class="badge warn">未載入</span>
+        </div>
+        <div class="inline">
+          <input id="reg-path" placeholder="例：C:\Program Files (x86)\Steam\steamapps\common\ELDEN RING NIGHTREIGN\Game\regulation.bin">
+          <button id="btn-detect" class="ghost">偵測</button>
+          <button id="btn-load">載入</button>
+        </div>
+        <div id="base-info" class="hint"></div>
+      </div>
+
+      <div class="actions">
+        <button id="btn-sim">▶ 模擬結果</button>
+        <button id="btn-live" class="primary">⚡ 寫入遊戲記憶體（即時）</button>
+        <button id="btn-live-restore">↺ 還原遊戲記憶體</button>
+        <button id="btn-live-status" class="ghost">遊戲&amp;EAC狀態偵測</button>
+      </div>
+      <p class="hint" id="live-hint"></p>
+
+      <div class="field">
+        <label for="out-path">或另存修改後的 regulation.bin（給 me3 等 mod 載入器用）</label>
+        <div class="inline">
+          <input id="out-path" placeholder="例：D:\mods\relic\regulation.bin">
+          <button id="btn-export">💾 匯出</button>
+        </div>
+      </div>
+
+      <div class="log-head">
+        <span class="hint">操作紀錄</span>
+        <button id="btn-clear-log" class="ghost sm">清除紀錄</button>
+      </div>
+      <div id="messages"></div>
+    </div>
+
+    <div class="tab-pane hidden" data-pane="sim">
+      <div id="sim-stale" class="stale-banner hidden">⚠ 詞條或設定已變更，以下為舊模擬結果，請重新按「模擬結果」</div>
+      <div id="sim"><p class="hint">按「模擬結果」查看每種遺物會抽出什麼。</p></div>
+    </div>
+
+    <div class="tab-pane hidden" data-pane="backup">
+      <div class="field backup-box">
+        <label>備份（遊戲的 regulation.bin ＋ 存檔 → 工具資料夾\Backup）</label>
+        <div id="backup-info" class="backup-info"></div>
+        <div class="actions">
+          <button id="btn-backup">🗂 立即備份</button>
+          <button id="btn-backup-open" class="ghost">開啟備份資料夾</button>
+          <label class="chk"><input type="checkbox" id="auto-backup" checked> 寫入前自動備份（每次開啟工具後的第一次寫入）</label>
+        </div>
+        <ul id="backup-list" class="backup-list"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><span id="disc-short">僅供離線、關閉 EAC 時使用；可能導致存檔損毀或帳號被封鎖，風險自負。</span>
+  <a href="#" id="disc-link">免責聲明</a></footer>
+
+<div id="disc-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="disc-title">
+  <div class="modal-box">
+    <h2 id="disc-title">免責聲明</h2>
+    <pre id="disc-text"></pre>
+    <div class="actions">
+      <button id="disc-accept" class="primary">我已了解並同意，風險自負</button>
+      <button id="disc-decline" class="ghost">不同意</button>
+      <button id="disc-close" class="ghost hidden">關閉</button>
+    </div>
+  </div>
+</div>
+
+<div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="modal-box modal-sm">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-msg" class="confirm-msg"></p>
+    <input id="confirm-input" class="hidden" maxlength="60" placeholder="輸入配裝名稱…">
+    <div class="actions modal-actions">
+      <button id="confirm-cancel" class="ghost">取消</button>
+      <button id="confirm-ok" class="primary">確定</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

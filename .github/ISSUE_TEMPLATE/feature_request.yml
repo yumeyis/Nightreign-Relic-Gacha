@@ -1,0 +1,21 @@
+name: Feature request / 功能建議
+description: Suggest an idea / 提出新功能或改進
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do? / 想做到什麼
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed solution / 建議做法
+  - type: checkboxes
+    id: offline
+    attributes:
+      label: Scope / 範圍
+      options:
+        - label: This is for offline use and does not aim to evade anti-cheat / 僅供離線使用，不涉及規避反作弊
+          required: true

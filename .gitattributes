@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.bin binary
+*.whl binary
+data/raw/** linguist-vendored
+docs/relic-list.md linguist-generated

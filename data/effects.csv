@@ -1,0 +1,550 @@
+﻿id,name_en,name_zh_tw,name_zh_cn,compatibilityId,sortId,exclusivityId,isCurse,needsCurse,pools,heroes
+10000,FP Restoration upon Successive Attacks,連續攻擊時，恢復ＦＰ,连续攻击时，恢复专注值,-1,1,-1,0,0,,All
+10001,Taking attacks improves attack power,受到攻擊時，能提升攻擊力,受到攻击时，能提升攻击力,-1,1,-1,0,0,,All
+10002,Switching Weapons Boosts Attack Power,切換武器時，能提升物理攻擊力,切换武器时，能提升物理攻击力,-1,1,-1,0,0,,All
+11000,[Wylder] +1 additional Character Skill use,【追蹤者】技藝的使用次數＋１,【追踪者】技艺的使用次数＋１,-1,1,-1,0,0,,Wylder
+11002,[Wylder] Art gauge greatly filled when ability is activated,【追蹤者】發動能力時，能累積絕活量表,【追踪者】发动能力时，能累积绝招量表,-1,1,-1,0,0,,Wylder
+12002,[Guardian] Slowly restores nearby allies' HP while Art is active,【守護者】發動絕活時，能緩慢恢復周圍我方人物的ＨＰ,【守护者】发动绝招时，能缓慢恢复周围我方人物的血量,-1,1,-1,0,0,,Guardian
+16002,[Revenant] Expend own HP to fully heal nearby allies when activating Art,【復仇者】發動絕活時，能以自己的ＨＰ為代價 完全恢復周圍我方人物的ＨＰ,【复仇者】发动绝招时，能以自己的血量为代价 完全恢复周围我方人物的血量,-1,1,-1,0,0,,Revenant
+17002,[Recluse] Suffer blood loss and increase attack power upon Art activation,【隱士】發動絕活時 自己陷入異常狀態出血，提升攻擊力,【隐士】发动绝招时 自己陷入异常状态出血，提升攻击力,-1,1,-1,0,0,,Recluse
+19001,[Scholar] Allies targeted by Character Skill gain boosted attack,【學者】使用技藝時，提升目標我方人物的攻擊力,【学者】使用技艺时，提升目标我方人物的攻击力,-1,1,-1,0,0,,Scholar
+100000,Taking attacks improves attack power,受到攻擊時，能提升攻擊力,受到攻击时，能提升攻击力,-1,100,-1,0,0,,All
+6001400,Physical Attack Up +3,提升物理攻擊力＋３,提升物理攻击力＋３,100,1000,-1,0,1,deepA,All
+6001401,Physical Attack Up +4,提升物理攻擊力＋４,提升物理攻击力＋４,100,1000,-1,0,1,deepA,All
+6001500,Magic Attack Power Up +3,提升魔力屬性攻擊力＋３,提升魔力属性攻击力＋３,100,1000,-1,0,1,deepA,All
+6001501,Magic Attack Power Up +4,提升魔力屬性攻擊力＋４,提升魔力属性攻击力＋４,100,1000,-1,0,1,deepA,All
+6001600,Fire Attack Power Up +3,提升火屬性攻擊力＋３,提升火属性攻击力＋３,100,1000,-1,0,1,deepA,All
+6001601,Fire Attack Power Up +4,提升火屬性攻擊力＋４,提升火属性攻击力＋４,100,1000,-1,0,1,deepA,All
+6001700,Lightning Attack Power Up +3,提升雷屬性攻擊力＋３,提升雷属性攻击力＋３,100,1000,-1,0,1,deepA,All
+6001701,Lightning Attack Power Up +4,提升雷屬性攻擊力＋４,提升雷属性攻击力＋４,100,1000,-1,0,1,deepA,All
+6001800,Holy Attack Power Up +3,提升聖屬性攻擊力＋３,提升圣属性攻击力＋３,100,1000,-1,0,1,deepA,All
+6001801,Holy Attack Power Up +4,提升聖屬性攻擊力＋４,提升圣属性攻击力＋４,100,1000,-1,0,1,deepA,All
+6002600,Improved Magic Damage Negation +1,提升魔力屬性減傷率＋１,提升魔力属性减伤率＋１,7002600,1000,-1,0,1,deepA,All
+6002601,Improved Magic Damage Negation +2,提升魔力屬性減傷率＋２,提升魔力属性减伤率＋２,7002600,1000,-1,0,1,deepA,All
+6002700,Improved Fire Damage Negation +1,提升火屬性減傷率＋１,提升火属性减伤率＋１,7002700,1000,-1,0,1,deepA,All
+6002701,Improved Fire Damage Negation +2,提升火屬性減傷率＋２,提升火属性减伤率＋２,7002700,1000,-1,0,1,deepA,All
+6002800,Improved Lightning Damage Negation +1,提升雷屬性減傷率＋１,提升雷属性减伤率＋１,7002800,1000,-1,0,1,deepA,All
+6002801,Improved Lightning Damage Negation +2,提升雷屬性減傷率＋２,提升雷属性减伤率＋２,7002800,1000,-1,0,1,deepA,All
+6002900,Improved Holy Damage Negation +1,提升聖屬性減傷率＋１,提升圣属性减伤率＋１,7002900,1000,-1,0,1,deepA,All
+6002901,Improved Holy Damage Negation +2,提升聖屬性減傷率＋２,提升圣属性减伤率＋２,7002900,1000,-1,0,1,deepA,All
+6003000,Improved Poison Resistance +1,提升對中毒的抵抗力＋１,提升对中毒的抵抗力＋１,7003000,1000,-1,0,0,deepB deepC,All
+6003001,Improved Poison Resistance +2,提升對中毒的抵抗力＋２,提升对中毒的抵抗力＋２,7003000,1000,-1,0,0,,All
+6003100,Improved Blood Loss Resistance +1,提升對出血的抵抗力＋１,提升对出血的抵抗力＋１,7003100,1000,-1,0,0,deepB deepC,All
+6003101,Improved Blood Loss Resistance +2,提升對出血的抵抗力＋２,提升对出血的抵抗力＋２,7003100,1000,-1,0,0,,All
+6003200,Improved Sleep Resistance +1,提升對催眠的抵抗力＋１,提升对催眠的抵抗力＋１,7003200,1000,-1,0,0,deepB deepC,All
+6003201,Improved Sleep Resistance +2,提升對催眠的抵抗力＋２,提升对催眠的抵抗力＋２,7003200,1000,-1,0,0,,All
+6003300,Improved Death Blight Resistance +1,提升對驟死的抵抗力＋１,提升对骤死的抵抗力＋１,7003300,1000,-1,0,0,deepB deepC,All
+6003301,Improved Death Blight Resistance +2,提升對驟死的抵抗力＋２,提升对骤死的抵抗力＋２,7003300,1000,-1,0,0,,All
+6003400,Improved Rot Resistance +1,提升對腐敗的抵抗力＋１,提升对腐败的抵抗力＋１,7003400,1000,-1,0,0,deepB deepC,All
+6003401,Improved Rot Resistance +2,提升對腐敗的抵抗力＋２,提升对腐败的抵抗力＋２,7003400,1000,-1,0,0,,All
+6003500,Improved Frost Resistance +1,提升對凍傷的抵抗力＋１,提升对冻伤的抵抗力＋１,7003500,1000,-1,0,0,deepB deepC,All
+6003501,Improved Frost Resistance +2,提升對凍傷的抵抗力＋２,提升对冻伤的抵抗力＋２,7003500,1000,-1,0,0,,All
+6003600,Improved Madness Resistance +1,提升對發狂的抵抗力＋１,提升对发狂的抵抗力＋１,7003600,1000,-1,0,0,deepB deepC,All
+6003601,Improved Madness Resistance +2,提升對發狂的抵抗力＋２,提升对发狂的抵抗力＋２,7003600,1000,-1,0,0,,All
+6005600,Partial HP Restoration upon Post-Damage Attacks +1,受到損傷的當下，能透過攻擊恢復部分ＨＰ＋１,受到损伤的当下，能通过攻击恢复部分血量＋１,7005600,100,-1,0,1,deepA,All
+6005601,Partial HP Restoration upon Post-Damage Attacks +2,受到損傷的當下，能透過攻擊恢復部分ＨＰ＋２,受到损伤的当下，能通过攻击恢复部分血量＋２,7005600,100,-1,0,1,deepA,All
+6030200,"HP restored when using medicinal boluses, etc. +1",食用苔藥等等道具時，能恢復ＨＰ＋１,食用苔药等等道具时，能恢复血量＋１,7030200,100,-1,0,0,deepB deepC,All
+6030600,Successful guarding fills more of the Art gauge +1,防禦成功時，能累積絕活量表＋１,防御成功时，能累积绝招量表＋１,7030600,100,-1,0,1,deepA,All
+6030800,Critical hits fill more of the Art gauge +1,使出致命一擊時，能累積絕活量表＋１,使出致命一击时，能累积绝招量表＋１,7030800,100,-1,0,1,deepA,All
+6030900,Physical attack power increases after using grease items +1,塗抹油脂類道具時，能額外提升物理攻擊力＋１,涂抹油脂类道具时，能额外提升物理攻击力＋１,100,100,-1,0,1,deepA,All
+6030901,Physical attack power increases after using grease items +2,塗抹油脂類道具時，能額外提升物理攻擊力＋２,涂抹油脂类道具时，能额外提升物理攻击力＋２,100,100,-1,0,1,deepA,All
+6035100,Critical Hit Boosts Stamina Recovery Speed +1,使出致命一擊時，能提升精力的恢復速度＋１,使出致命一击时，能提升精力的恢复速度＋１,7035100,100,-1,0,0,deepB deepC,All
+6040100,Improved Guard Counters +1,強化防禦反擊＋１,强化防御反击＋１,100,100,-1,0,1,deepA,All
+6040101,Improved Guard Counters +2,強化防禦反擊＋２,强化防御反击＋２,100,100,-1,0,1,deepA,All
+6040300,Improved Throwing Pot Damage +1,提升投擲壺的攻擊力＋１,提升投掷壶的攻击力＋１,7040300,100,-1,0,0,deepB deepC,All
+6040400,Improved Throwing Knife Damage +1,提升投擲小刀的攻擊力＋１,提升投掷小刀的攻击力＋１,7040400,100,-1,0,0,deepB deepC,All
+6040500,Improved Glintstone and Gravity Stone Damage +1,提升使用輝石、重力石道具的攻擊力＋１,提升使用辉石、重力石道具的攻击力＋１,7040500,100,-1,0,0,deepB deepC,All
+6043100,Improved Perfuming Arts +1,強化調香術＋１,强化调香术＋１,7043100,100,-1,0,0,deepB deepC,All
+6060300,Max HP increased for each great enemy defeated at a Great Church.,每次打倒大教堂的強敵，能提升ＨＰ上限,每次打倒大教堂的强敌，能提升血量上限,6060300,100,-1,0,0,deepB deepC,All
+6060400,Runes and Item Discovery increased for each great enemy defeated at a Fort,每次打倒小型要塞的強敵，能增加獲得的盧恩、提升觀察力,每次打倒小型要塞的强敌，能增加获得的卢恩、提升观察力,6060400,100,-1,0,0,deepB deepC,All
+6060500,Arcane increased for each great enemy defeated at a Ruin,每次打倒遺跡的強敵，能提升感應,每次打倒遗迹的强敌，能提升感应,6060500,100,-1,0,0,deepB deepC,All
+6060600,Max stamina increased for each great enemy defeated at a Great Encampment,每次打倒大型營地的強敵，能提升精力上限,每次打倒大型营地的强敌，能提升精力上限,6060600,100,-1,0,0,deepB deepC,All
+6090000,Defeating enemies fills more of the Art gauge +1,打倒敵人時，能累積絕活量表＋１,打倒敌人时，能累积绝招量表＋１,7090000,100,-1,0,1,deepA,All
+6160000,HP Restoration upon Thrusting Counterattack +1,突刺反擊成功時，能恢復ＨＰ＋１,突刺反击成功时，能恢复血量＋１,7160000,100,-1,0,1,deepA,All
+6260000,Attack power up when facing poison-afflicted enemy +1,對陷入中毒的敵人，能強化攻擊＋１,对陷入中毒的敌人，能强化攻击＋１,7260300,100,-1,0,1,deepA,All
+6260001,Attack power up when facing poison-afflicted enemy +2,對陷入中毒的敵人，能強化攻擊＋２,对陷入中毒的敌人，能强化攻击＋２,7260300,100,-1,0,1,deepA,All
+6260300,Attack power up when facing scarlet rot-afflicted enemy +1,對陷入猩紅腐敗的敵人，能強化攻擊＋１,对陷入猩红腐败的敌人，能强化攻击＋１,7260300,100,-1,0,1,deepA,All
+6260301,Attack power up when facing scarlet rot-afflicted enemy +2,對陷入猩紅腐敗的敵人，能強化攻擊＋２,对陷入猩红腐败的敌人，能强化攻击＋２,7260300,100,-1,0,1,deepA,All
+6260400,Attack power up when facing frostbite-afflicted enemy +1,對陷入凍傷的敵人，能強化攻擊＋１,对陷入冻伤的敌人，能强化攻击＋１,7260400,100,-1,0,1,deepA,All
+6260401,Attack power up when facing frostbite-afflicted enemy +2,對陷入凍傷的敵人，能強化攻擊＋２,对陷入冻伤的敌人，能强化攻击＋２,7260400,100,-1,0,1,deepA,All
+6500000,[Wylder] Character Skill inflicts Blood Loss,【追蹤者】技藝會附加引發異常狀態出血的效果,【追踪者】技艺会附加引发异常状态出血的效果,900,1,-1,0,0,deepB deepC,Wylder
+6500100,[Guardian] Character Skill Boosts Damage Negation of Nearby Allies,【守護者】發動技藝時，能提升周圍我方人物的減傷率,【守护者】发动技艺时，能提升周围我方人物的减伤率,900,1,-1,0,0,deepB deepC,Guardian
+6500200,[Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies,【鐵之眼】技藝會附加引發異常狀態中毒的效果 對上陷入中毒的敵人，能給予大傷害,【铁之眼】技艺会附加引发异常状态中毒的效果 对上陷入中毒的敌人，能给予大伤害,900,1,-1,0,0,deepB deepC,Ironeye
+6500300,[Duchess] Use Character Skill for Brief Invulnerability,【女爵】發動技藝時，能進入短暫無敵狀態,【女爵】发动技艺时，能进入短暂无敌状态,900,1,-1,0,0,deepB deepC,Duchess
+6500400,[Raider] Hit With Character Skill to Reduce Enemy Attack Power,【無賴】技藝命中敵人時，能降低對方的攻擊力,【无赖】技艺命中敌人时，能降低对方的攻击力,900,1,-1,0,0,deepB deepC,Raider
+6500500,[Revenant] Increased Max FP upon Ability Activation,【復仇者】發動能力時，能提升ＦＰ上限,【复仇者】发动能力时，能提升专注值上限,900,1,-1,0,0,deepB deepC,Revenant
+6500600,[Recluse] Collect Affinity Residues to Negate Affinity,【隱士】收集屬性痕時，能提升該屬性的減傷率,【隐士】收集属性痕时，能提升该属性的减伤率,900,1,-1,0,0,deepB deepC,Recluse
+6500700,[Executor] Slowly Restore HP upon Ability Activation,【執行者】發動能力時，能緩慢恢復ＨＰ,【执行者】发动能力时，能缓慢恢复血量,900,1,-1,0,0,deepB deepC,Executor
+6500800,[Scholar] Reduced FP consumption when using Character Skill on self,【學者】對自己使用技藝時，能減少消耗的ＦＰ,【学者】对自己使用技艺时，能减少消耗的专注值,900,1,-1,0,0,deepC,Scholar
+6500900,[Undertaker] Executing Art readies Character Skill,【送葬者】發動絕活後，能再次使用技藝,【送葬者】发动绝招后，能再次使用技艺,900,1,-1,0,0,deepC,Undertaker
+6600000,Sleep in Vicinity Improves Attack Power,周圍陷入催眠時，提升攻擊力,周围陷入催眠时，提升攻击力,100,100,-1,0,0,deepB deepC,All
+6600001,Sleep in Vicinity Improves Attack Power +1,周圍陷入催眠時，提升攻擊力＋１,周围陷入催眠时，提升攻击力＋１,100,100,-1,0,1,deepA,All
+6600100,Madness in Vicinity Improves Attack Power,周圍陷入發狂時，提升攻擊力,周围陷入发狂时，提升攻击力,100,100,-1,0,0,deepB deepC,All
+6600101,Madness in Vicinity Improves Attack Power +1,周圍陷入發狂時，提升攻擊力＋１,周围陷入发狂时，提升攻击力＋１,100,100,-1,0,1,deepA,All
+6610400,Increased Maximum HP,提升ＨＰ上限,提升血量上限,6610400,1000,-1,0,1,deepA,All
+6610500,Increased Maximum FP,提升ＦＰ上限,提升专注值上限,6610500,1000,-1,0,1,deepA,All
+6610600,Increased Maximum Stamina,提升精力上限,提升精力上限,6610600,1000,-1,0,1,deepA,All
+6610700,Reduced FP Consumption,減少ＦＰ消耗,减少专注值消耗,6610700,1000,-1,0,0,deepB deepC,All
+6610800,Improved Affinity Attack Power,提升屬性攻擊力,提升属性攻击力,100,1000,-1,0,0,deepB deepC,All
+6610801,Improved Affinity Attack Power +1,提升屬性攻擊力＋１,提升属性攻击力＋１,100,1000,-1,0,1,deepA,All
+6610802,Improved Affinity Attack Power +2,提升屬性攻擊力＋２,提升属性攻击力＋２,100,1000,-1,0,1,deepA,All
+6611001,Improved Physical Damage Negation +1,提升物理減傷率＋１,提升物理减伤率＋１,7006200,1000,-1,0,1,deepA,All
+6611002,Improved Physical Damage Negation +2,提升物理減傷率＋２,提升物理减伤率＋２,7006200,1000,-1,0,1,deepA,All
+6611100,Improved Affinity Damage Negation,提升屬性減傷率,提升属性减伤率,6611100,1000,-1,0,0,deepB deepC,All
+6611101,Improved Affinity Damage Negation +1,提升屬性減傷率＋１,提升属性减伤率＋１,6611100,1000,-1,0,1,deepA,All
+6611102,Improved Affinity Damage Negation +2,提升屬性減傷率＋２,提升属性减伤率＋２,6611100,1000,-1,0,1,deepA,All
+6611200,Improved Sorceries,強化魔法,强化魔法,100,100,-1,0,0,deepB deepC,All
+6611201,Improved Sorceries +1,強化魔法＋１,强化魔法＋１,100,100,-1,0,1,deepA,All
+6611202,Improved Sorceries +2,強化魔法＋２,强化魔法＋２,100,100,-1,0,1,deepA,All
+6611300,Improved Incantations,強化禱告,强化祷告,100,100,-1,0,0,deepB deepC,All
+6611301,Improved Incantations +1,強化禱告＋１,强化祷告＋１,100,100,-1,0,1,deepA,All
+6611302,Improved Incantations +2,強化禱告＋２,强化祷告＋２,100,100,-1,0,1,deepA,All
+6611400,Improved Flask HP Restoration,提升聖杯瓶恢復量,提升圣杯瓶恢复量,6611400,100,-1,0,0,deepB deepC,All
+6621000,Crimsonspill Crystal Tear in possession at start of expedition,出擊時，會持有「漫紅結晶露滴」,出击时，会持有“漫红结晶露滴”,6621000,100,-1,0,0,deepB deepC,All
+6621100,Crimson Crystal Tear in possession at start of expedition,出擊時，會持有「紅結晶露滴」,出击时，会持有“红结晶露滴”,6621000,100,-1,0,0,deepB deepC,All
+6621200,Cerulean Crystal Tear in possession at start of expedition,出擊時，會持有「藍結晶露滴」,出击时，会持有“蓝结晶露滴”,6621000,100,-1,0,0,deepB deepC,All
+6621300,Speckled Hardtear in possession at start of expedition,出擊時，會持有「斑斕硬露滴」,出击时，会持有“斑斓硬露滴”,6621000,100,-1,0,0,deepB deepC,All
+6621400,Crimson Bubbletear in possession at start of expedition,出擊時，會持有「紅泡狀露滴」,出击时，会持有“红泡状露滴”,6621000,100,-1,0,0,deepB deepC,All
+6621500,Opaline Bubbletear in possession at start of expedition,出擊時，會持有「珍珠泡狀露滴」,出击时，会持有“珍珠泡状露滴”,6621000,100,-1,0,0,deepB deepC,All
+6621600,Crimsonburst Crystal Tear in possession at start of expedition,出擊時，會持有「湧紅結晶露滴」,出击时，会持有“涌红结晶露滴”,6621000,100,-1,0,0,deepB deepC,All
+6621700,Greenburst Crystal Tear in possession at start of expedition,出擊時，會持有「湧綠結晶露滴」,出击时，会持有“涌绿结晶露滴”,6621000,100,-1,0,0,deepB deepC,All
+6621800,Opaline Hardtear in possession at start of expedition,出擊時，會持有「珍珠硬露滴」,出击时，会持有“珍珠硬露滴”,6621000,100,-1,0,0,deepB deepC,All
+6621900,Thorny Cracked Tear in possession at start of expedition,出擊時，會持有「連刺破露滴」,出击时，会持有“连刺破露滴”,6621000,100,-1,0,0,deepB deepC,All
+6622000,Spiked Cracked Tear in possession at start of expedition,出擊時，會持有「大刺破露滴」,出击时，会持有“大刺破露滴”,6621000,100,-1,0,0,deepB deepC,All
+6622100,Windy Crystal Tear in possession at start of expedition,出擊時，會持有「風結晶露滴」,出击时，会持有“风结晶露滴”,6621000,100,-1,0,0,deepB deepC,All
+6622200,Ruptured Crystal Tear in possession at start of expedition,出擊時，會持有「爆裂結晶露滴」,出击时，会持有“爆裂结晶露滴”,6621000,100,-1,0,0,deepB deepC,All
+6622300,Leaden Hardtear in possession at start of expedition,出擊時，會持有「鉛化硬露滴」,出击时，会持有“铅化硬露滴”,6621000,100,-1,0,0,deepB deepC,All
+6622400,Twiggy Cracked Tear in possession at start of expedition,出擊時，會持有「細枝破露滴」,出击时，会持有“细枝破露滴”,6621000,100,-1,0,0,deepB deepC,All
+6622500,Crimsonwhorl Bubbletear in possession at start of expedition,出擊時，會持有「紅漩泡狀露滴」,出击时，会持有“红漩泡状露滴”,6621000,100,-1,0,0,deepB deepC,All
+6622600,Cerulean Hidden Tear in possession at start of expedition,出擊時，會持有「藍祕密露滴」,出击时，会持有“蓝秘密露滴”,6621000,100,-1,0,0,deepB deepC,All
+6622700,Stonebarb Cracked Tear in possession at start of expedition,出擊時，會持有「岩刺破露滴」,出击时，会持有“岩刺破露滴”,6621000,100,-1,0,0,deepB deepC,All
+6622800,Flame-Shrouding Cracked Tear in possession at start of expedition,出擊時，會持有「帶火破露滴」,出击时，会持有“带火破露滴”,6621000,100,-1,0,0,deepB deepC,All
+6622900,Magic-Shrouding Cracked Tear in possession at start of expedition,出擊時，會持有「帶魔力破露滴」,出击时，会持有“带魔力破露滴”,6621000,100,-1,0,0,deepB deepC,All
+6623000,Lightning-Shrouding Cracked Tear in possession at start of expedition,出擊時，會持有「帶雷破露滴」,出击时，会持有“带雷破露滴”,6621000,100,-1,0,0,deepB deepC,All
+6623100,Holy-Shrouding Cracked Tear in possession at start of expedition,出擊時，會持有「帶聖破露滴」,出击时，会持有“带圣破露滴”,6621000,100,-1,0,0,deepB deepC,All
+6623200,Greenspill Crystal Tear in possession at start of expedition,出擊時，會持有「湧綠結晶露滴」,出击时，会持有“涌绿结晶露滴”,6621000,100,-1,0,0,deepB deepC,All
+6624000,Uplifting Aromatic in possession at start of expedition,出擊時，會持有「振奮香」,出击时，会持有“振奋香”,6624000,100,-1,0,0,deepB deepC,All
+6624100,Spark Aromatic in possession at start of expedition,出擊時，會持有「火花香」,出击时，会持有“火花香”,6624000,100,-1,0,0,deepB deepC,All
+6624200,Ironjar Aromatic in possession at start of expedition,出擊時，會持有「鐵壺香藥」,出击时，会持有“铁壶香药”,6624000,100,-1,0,0,deepB deepC,All
+6624300,Bloodboil Aromatic in possession at start of expedition,出擊時，會持有「狂熱香藥」,出击时，会持有“狂热香药”,6624000,100,-1,0,0,deepB deepC,All
+6624400,Poison Spraymist in possession at start of expedition,出擊時，會持有「毒發噴霧」,出击时，会持有“毒发喷雾”,6624000,100,-1,0,0,deepB deepC,All
+6624500,Acid Spraymist in possession at start of expedition,出擊時，會持有「酸蝕噴霧」,出击时，会持有“酸蚀喷雾”,6624000,100,-1,0,0,deepB deepC,All
+6630000,Dormant Power Helps Discover Daggers,透過潛在能力，能比較容易找到短劍,通过潜在能力，能比较容易找到短剑,6630000,100,-1,0,0,normal deepB deepC,All
+6630100,Dormant Power Helps Discover Straight Swords,透過潛在能力，能比較容易找到直劍,通过潜在能力，能比较容易找到直剑,6630000,100,-1,0,0,normal deepB deepC,All
+6630200,Dormant Power Helps Discover Greatswords,透過潛在能力，能比較容易找到大劍,通过潜在能力，能比较容易找到大剑,6630000,100,-1,0,0,normal deepB deepC,All
+6630300,Dormant Power Helps Discover Colossal Swords,透過潛在能力，能比較容易找到特大劍,通过潜在能力，能比较容易找到特大剑,6630000,100,-1,0,0,normal deepB deepC,All
+6630400,Dormant Power Helps Discover Curved Swords,透過潛在能力，能比較容易找到曲劍,通过潜在能力，能比较容易找到曲剑,6630000,100,-1,0,0,normal deepB deepC,All
+6630500,Dormant Power Helps Discover Curved Greatswords,透過潛在能力，能比較容易找到大曲劍,通过潜在能力，能比较容易找到大曲剑,6630000,100,-1,0,0,normal deepB deepC,All
+6630600,Dormant Power Helps Discover Katana,透過潛在能力，能比較容易找到刀,通过潜在能力，能比较容易找到刀,6630000,100,-1,0,0,normal deepB deepC,All
+6630700,Dormant Power Helps Discover Twinblades,透過潛在能力，能比較容易找到雙頭劍,通过潜在能力，能比较容易找到双头剑,6630000,100,-1,0,0,normal deepB deepC,All
+6630800,Dormant Power Helps Discover Thrusting Swords,透過潛在能力，能比較容易找到刺劍,通过潜在能力，能比较容易找到刺剑,6630000,100,-1,0,0,normal deepB deepC,All
+6630900,Dormant Power Helps Discover Heavy Thrusting Swords,透過潛在能力，能比較容易找到重刺劍,通过潜在能力，能比较容易找到重刺剑,6630000,100,-1,0,0,normal deepB deepC,All
+6631000,Dormant Power Helps Discover Axes,透過潛在能力，能比較容易找到斧,通过潜在能力，能比较容易找到斧,6630000,100,-1,0,0,normal deepB deepC,All
+6631100,Dormant Power Helps Discover Greataxes,透過潛在能力，能比較容易找到大斧,通过潜在能力，能比较容易找到大斧,6630000,100,-1,0,0,normal deepB deepC,All
+6631200,Dormant Power Helps Discover Hammers,透過潛在能力，能比較容易找到槌,通过潜在能力，能比较容易找到槌,6630000,100,-1,0,0,normal deepB deepC,All
+6631300,Dormant Power Helps Discover Great Hammers,透過潛在能力，能比較容易找到大槌,通过潜在能力，能比较容易找到大槌,6630000,100,-1,0,0,normal deepB deepC,All
+6631400,Dormant Power Helps Discover Flails,透過潛在能力，能比較容易找到連枷,通过潜在能力，能比较容易找到连枷,6630000,100,-1,0,0,normal deepB deepC,All
+6631500,Dormant Power Helps Discover Spears,透過潛在能力，能比較容易找到矛,通过潜在能力，能比较容易找到矛,6630000,100,-1,0,0,normal deepB deepC,All
+6631600,Dormant Power Helps Discover Great Spears,透過潛在能力，能比較容易找到大矛,通过潜在能力，能比较容易找到大矛,6630000,100,-1,0,0,normal deepB deepC,All
+6631700,Dormant Power Helps Discover Halberds,透過潛在能力，能比較容易找到戟,通过潜在能力，能比较容易找到戟,6630000,100,-1,0,0,normal deepB deepC,All
+6631800,Dormant Power Helps Discover Reapers,透過潛在能力，能比較容易找到鐮刀,通过潜在能力，能比较容易找到镰刀,6630000,100,-1,0,0,normal deepB deepC,All
+6631900,Dormant Power Helps Discover Fists,透過潛在能力，能比較容易找到拳頭,通过潜在能力，能比较容易找到拳头,6630000,100,-1,0,0,normal deepB deepC,All
+6632000,Dormant Power Helps Discover Claws,透過潛在能力，能比較容易找到鉤爪,通过潜在能力，能比较容易找到钩爪,6630000,100,-1,0,0,normal deepB deepC,All
+6632100,Dormant Power Helps Discover Whips,透過潛在能力，能比較容易找到軟鞭,通过潜在能力，能比较容易找到软鞭,6630000,100,-1,0,0,normal deepB deepC,All
+6632200,Dormant Power Helps Discover Colossal Weapons,透過潛在能力，能比較容易找到特大武器,通过潜在能力，能比较容易找到特大武器,6630000,100,-1,0,0,normal deepB deepC,All
+6632300,Dormant Power Helps Discover Bows,透過潛在能力，能比較容易找到弓,通过潜在能力，能比较容易找到弓,6630000,100,-1,0,0,normal deepB deepC,All
+6632400,Dormant Power Helps Discover Greatbows,透過潛在能力，能比較容易找到大弓,通过潜在能力，能比较容易找到大弓,6630000,100,-1,0,0,normal deepB deepC,All
+6632500,Dormant Power Helps Discover Crossbows,透過潛在能力，能比較容易找到弩,通过潜在能力，能比较容易找到弩,6630000,100,-1,0,0,normal deepB deepC,All
+6632600,Dormant Power Helps Discover Ballistas,透過潛在能力，能比較容易找到弩砲,通过潜在能力，能比较容易找到弩炮,6630000,100,-1,0,0,normal deepB deepC,All
+6632700,Dormant Power Helps Discover Small Shields,透過潛在能力，能比較容易找到小盾,通过潜在能力，能比较容易找到小盾,6630000,100,-1,0,0,normal deepB deepC,All
+6632800,Dormant Power Helps Discover Medium Shields,透過潛在能力，能比較容易找到中盾,通过潜在能力，能比较容易找到中盾,6630000,100,-1,0,0,normal deepB deepC,All
+6632900,Dormant Power Helps Discover Greatshields,透過潛在能力，能比較容易找到大盾,通过潜在能力，能比较容易找到大盾,6630000,100,-1,0,0,normal deepB deepC,All
+6633000,Dormant Power Helps Discover Staves,透過潛在能力，能比較容易找到手杖,通过潜在能力，能比较容易找到手杖,6630000,100,-1,0,0,normal deepB deepC,All
+6633100,Dormant Power Helps Discover Sacred Seals,透過潛在能力，能比較容易找到聖印記,通过潜在能力，能比较容易找到圣印记,6630000,100,-1,0,0,normal deepB deepC,All
+6633200,Dormant Power Helps Discover Torches,透過潛在能力，能比較容易找到火把,通过潜在能力，能比较容易找到火把,6630000,100,-1,0,0,,All
+6640000,"[Wylder] Improved Mind, Reduced Vigor",【追蹤者】提升集中力，但降低生命力,【追踪者】提升集中力，但降低生命力,900,1,1000,0,0,deepB deepC,Wylder
+6640100,"[Wylder] Improved Intelligence and Faith, Reduced Strength and Dexterity",【追蹤者】提升智力、信仰，但降低力氣、靈巧,【追踪者】提升智力、信仰，但降低力气、灵巧,900,1,1001,0,0,deepB deepC,Wylder
+6641000,"[Guardian] Improved Strength and Dexterity, Reduced Vigor",【守護者】提升力氣、靈巧，但降低生命力,【守护者】提升力气、灵巧，但降低生命力,900,1,1010,0,0,deepB deepC,Guardian
+6641100,"[Guardian] Improved Mind and Faith, Reduced Vigor",【守護者】提升集中力、信仰，但降低生命力,【守护者】提升集中力、信仰，但降低生命力,900,1,1011,0,0,deepB deepC,Guardian
+6642000,"[Ironeye] Improved Arcane, Reduced Dexterity",【鐵之眼】提升感應，但降低靈巧,【铁之眼】提升感应，但降低灵巧,900,1,1020,0,0,deepB deepC,Ironeye
+6642100,"[Ironeye] Improved Vigor and Strength, Reduced Dexterity",【鐵之眼】提升生命力、力氣，但降低靈巧,【铁之眼】提升生命力、力气，但降低灵巧,900,1,1021,0,0,deepB deepC,Ironeye
+6643000,"[Duchess] Improved Vigor and Strength, Reduced Mind",【女爵】提升生命力、力氣，但降低集中力,【女爵】提升生命力、力气，但降低集中力,900,1,1030,0,0,deepB deepC,Duchess
+6643100,"[Duchess] Improved Mind and Faith, Reduced Intelligence",【女爵】提升集中力、信仰，但降低智力,【女爵】提升集中力、信仰，但降低智力,900,1,1031,0,0,deepB deepC,Duchess
+6644000,"[Raider] Improved Mind and Intelligence, Reduced Vigor and Endurance",【無賴】提升集中力、智力，但降低生命力、耐力,【无赖】提升集中力、智力，但降低生命力、耐力,900,1,1040,0,0,deepB deepC,Raider
+6644100,"[Raider] Improved Arcane, Reduced Vigor",【無賴】提升感應，但降低生命力,【无赖】提升感应，但降低生命力,900,1,1041,0,0,deepB deepC,Raider
+6645000,"[Revenant] Improved Vigor and Endurance, Reduced Mind",【復仇者】提升生命力、耐力，但降低集中力,【复仇者】提升生命力、耐力，但降低集中力,900,1,1050,0,0,deepB deepC,Revenant
+6645100,"[Revenant] Improved Strength, Reduced Faith",【復仇者】提升力氣，但降低信仰,【复仇者】提升力气，但降低信仰,900,1,1051,0,0,deepB deepC,Revenant
+6646000,"[Recluse] Improved Vigor, Endurance, and Dexterity, Reduced Intelligence and Faith",【隱士】提升生命力、耐力、靈巧，但降低智力、信仰,【隐士】提升生命力、耐力、灵巧，但降低智力、信仰,900,1,1060,0,0,deepB deepC,Recluse
+6646100,"[Recluse] Improved Intelligence and Faith, Reduced Mind",【隱士】提升智力、信仰，但降低集中力,【隐士】提升智力、信仰，但降低集中力,900,1,1061,0,0,deepB deepC,Recluse
+6647000,"[Executor] Improved Vigor and Endurance, Reduced Arcane",【執行者】提升生命力、耐力，但降低感應,【执行者】提升生命力、耐力，但降低感应,900,1,1070,0,0,deepB deepC,Executor
+6647100,"[Executor] Improved Dexterity and Arcane, Reduced Vigor",【執行者】提升靈巧、感應，但降低生命力,【执行者】提升灵巧、感应，但降低生命力,900,1,1071,0,0,deepB deepC,Executor
+6647200,"[Scholar] Improved Mind, Reduced Vigor",【學者】提升集中力，但降低生命力,【学者】提升集中力，但降低生命力,900,1,1080,0,0,deepC,Scholar
+6647300,"[Scholar] Improved Endurance and Dexterity, Reduced Intelligence and Arcane",【學者】提升耐力、靈巧，但降低智力、感應,【学者】提升耐力、灵巧，但降低智力、感应,900,1,1081,0,0,deepC,Scholar
+6647400,"[Undertaker] Improved Dexterity, Reduced Vigor and Faith",【送葬者】提升靈巧，但降低生命力、信仰,【送葬者】提升灵巧，但降低生命力、信仰,900,1,1090,0,0,deepC,Undertaker
+6647500,"[Undertaker] Improved Mind and Faith, Reduced Strength",【送葬者】提升集中力、信仰，但降低力氣,【送葬者】提升集中力、信仰，但降低力气,900,1,1091,0,0,deepC,Undertaker
+6820000,Taking Damage Causes Poison Buildup,受到損傷時，會累積中毒量表,受到损伤时，会累积中毒量表,6820000,6820000,-1,1,0,curse,All
+6820100,Taking Damage Causes Rot Buildup,受到損傷時，會累積猩紅腐敗量表,受到损伤时，会累积猩红腐败量表,6820100,6820100,-1,1,0,curse,All
+6820200,Taking Damage Causes Frost Buildup,受到損傷時，會累積凍傷量表,受到损伤时，会累积冻伤量表,6820200,6820200,-1,1,0,curse,All
+6820300,Taking Damage Causes Blood Loss Buildup,受到損傷時，會累積出血量表,受到损伤时，会累积出血量表,6820300,6820300,-1,1,0,curse,All
+6820400,Taking Damage Causes Madness Buildup,受到損傷時，會累積發狂量表,受到损伤时，会累积发狂量表,6820400,6820400,-1,1,0,curse,All
+6820500,Taking Damage Causes Sleep Buildup,受到損傷時，會累積催眠量表,受到损伤时，会累积催眠量表,6820500,6820500,-1,1,0,curse,All
+6820600,Taking Damage Causes Death Buildup,受到損傷時，會累積死亡量表,受到损伤时，会累积死亡量表,6820600,6820600,-1,1,0,curse,All
+6830000,Reduced Strength and Intelligence,降低力氣、智力,降低力气、智力,6830000,6830000,-1,1,0,curse,All
+6830100,Reduced Dexterity and Faith,降低靈巧、信仰,降低灵巧、信仰,6830100,6830100,-1,1,0,curse,All
+6830200,Reduced Intelligence and Dexterity,降低智力、靈巧,降低智力、灵巧,6830200,6830200,-1,1,0,curse,All
+6830300,Reduced Faith and Strength,降低信仰、力氣,降低信仰、力气,6830300,6830300,-1,1,0,curse,All
+6830400,Reduced Vigor and Arcane,降低生命力、感應,降低生命力、感应,6830400,6830400,-1,1,0,curse,All
+6840000,Reduced Rune Acquisition,減少獲得的盧恩,减少获得的卢恩,6840000,6840000,-1,1,0,curse,All
+6840100,Reduced Flask HP Restoration,降低聖杯瓶恢復量,降低圣杯瓶恢复量,6840100,6840100,-1,1,0,curse,All
+6840200,Ultimate Art Charging Impaired,降低絕活量表累積,降低绝招量表累积,6840200,6840200,-1,1,0,curse,All
+6850200,All Resistances Down,降低對所有異常狀態的抵抗力,降低对所有异常状态的抵抗力,6850200,900000050,-1,1,0,curse,All
+6850500,Continuous HP Loss,持續減少ＨＰ,持续减少血量,6850500,900000080,-1,1,0,curse,All
+6850700,Reduced Damage Negation After Evading,閃避後的當下，降低減傷率,闪避后的当下，降低减伤率,6850700,900000120,-1,1,0,curse,All
+6850800,Repeated Evasions Lower Damage Negation,連續閃避時，降低減傷率,连续闪避时，降低减伤率,6850800,900000130,-1,1,0,curse,All
+6850900,Reduced Damage Negation for Flask Usages,使用聖杯瓶時，降低減傷率,使用圣杯瓶时，降低减伤率,6850900,900000140,-1,1,0,curse,All
+6851200,Lower Attack When Below Max HP,ＨＰ沒有全滿時，降低攻擊力,血量没有全满时，降低攻击力,6851200,900000170,-1,1,0,curse,All
+6851300,Poison Buildup When Below Max HP,ＨＰ沒有全滿時，累積中毒量表,血量没有全满时，累积中毒量表,6851300,900000190,-1,1,0,curse,All
+6851400,Rot Buildup When Below Max HP,ＨＰ沒有全滿時，累積猩紅腐敗量表,血量没有全满时，累积猩红腐败量表,6851400,900000200,-1,1,0,curse,All
+6851700,Near Death Reduces Max HP,瀕死時，降低ＨＰ上限,濒死时，降低血量上限,6851700,900000300,-1,1,0,curse,All
+7000000,Vigor +1,生命力＋１,生命力＋１,7000000,1000,-1,0,0,normal normal_102,All
+7000001,Vigor +2,生命力＋２,生命力＋２,7000000,1000,-1,0,0,normal normal_102,All
+7000002,Vigor +3,生命力＋３,生命力＋３,7000000,1000,-1,0,0,normal normal_102,All
+7000090,Increased Maximum HP,提升ＨＰ上限,提升血量上限,7000000,1,600,0,0,,All
+7000100,Mind +1,集中力＋１,集中力＋１,7000100,1000,-1,0,0,normal normal_102,All
+7000101,Mind +2,集中力＋２,集中力＋２,7000100,1000,-1,0,0,normal normal_102,All
+7000102,Mind +3,集中力＋３,集中力＋３,7000100,1000,-1,0,0,normal normal_102,All
+7000190,Increased Maximum FP,提升ＦＰ上限,提升专注值上限,7000100,1,500,0,0,,All
+7000200,Endurance +1,耐力＋１,耐力＋１,7000200,1000,-1,0,0,normal normal_102,All
+7000201,Endurance +2,耐力＋２,耐力＋２,7000200,1000,-1,0,0,normal normal_102,All
+7000202,Endurance +3,耐力＋３,耐力＋３,7000200,1000,-1,0,0,normal normal_102,All
+7000290,Increased Maximum Stamina,提升精力上限,提升精力上限,7000200,1,700,0,0,,All
+7000300,Strength +1,力氣＋１,力气＋１,7000300,1000,-1,0,0,normal normal_102,All
+7000301,Strength +2,力氣＋２,力气＋２,7000300,1000,-1,0,0,normal normal_102,All
+7000302,Strength +3,力氣＋３,力气＋３,7000300,1000,-1,0,0,normal normal_102,All
+7000400,Dexterity +1,靈巧＋１,灵巧＋１,7000400,1000,-1,0,0,normal normal_102,All
+7000401,Dexterity +2,靈巧＋２,灵巧＋２,7000400,1000,-1,0,0,normal normal_102,All
+7000402,Dexterity +3,靈巧＋３,灵巧＋３,7000400,1000,-1,0,0,normal normal_102,All
+7000500,Intelligence +1,智力＋１,智力＋１,7000500,1000,-1,0,0,normal normal_102,All
+7000501,Intelligence +2,智力＋２,智力＋２,7000500,1000,-1,0,0,normal normal_102,All
+7000502,Intelligence +3,智力＋３,智力＋３,7000500,1000,-1,0,0,normal normal_102,All
+7000600,Faith +1,信仰＋１,信仰＋１,7000600,1000,-1,0,0,normal normal_102,All
+7000601,Faith +2,信仰＋２,信仰＋２,7000600,1000,-1,0,0,normal normal_102,All
+7000602,Faith +3,信仰＋３,信仰＋３,7000600,1000,-1,0,0,normal normal_102,All
+7000700,Arcane +1,感應＋１,感应＋１,7000700,1000,-1,0,0,normal normal_102,All
+7000701,Arcane +2,感應＋２,感应＋２,7000700,1000,-1,0,0,normal normal_102,All
+7000702,Arcane +3,感應＋３,感应＋３,7000700,1000,-1,0,0,normal normal_102,All
+7000800,Character Skill Cooldown Reduction +1,縮短技藝的冷卻時間＋１,缩短技艺的冷却时间＋１,7000800,1000,-1,0,0,normal normal_102,All
+7000801,Character Skill Cooldown Reduction +2,縮短技藝的冷卻時間＋２,缩短技艺的冷却时间＋２,7000800,1000,-1,0,0,normal normal_102,All
+7000802,Character Skill Cooldown Reduction +3,縮短技藝的冷卻時間＋３,缩短技艺的冷却时间＋３,7000800,1000,-1,0,0,normal normal_102,All
+7000900,Ultimate Art Auto Charge +1,自然累積絕活量表＋１,自然累积绝招量表＋１,7000900,1000,-1,0,0,normal normal_102,All
+7000901,Ultimate Art Auto Charge +2,自然累積絕活量表＋２,自然累积绝招量表＋２,7000900,1000,-1,0,0,normal normal_102,All
+7000902,Ultimate Art Auto Charge +3,自然累積絕活量表＋３,自然累积绝招量表＋３,7000900,1000,-1,0,0,normal normal_102,All
+7001000,Poise +1,強韌度＋１,强韧度＋１,7001000,1000,-1,0,0,normal normal_102,All
+7001001,Poise +2,強韌度＋２,强韧度＋２,7001000,1000,-1,0,0,normal normal_102,All
+7001002,Poise +3,強韌度＋３,强韧度＋３,7001000,1000,-1,0,0,normal normal_102 deepB deepC,All
+7001100,Continuous HP Recovery,持續恢復ＨＰ,持续恢复血量,7001100,100,-1,0,0,,All
+7001400,Physical Attack Up,提升物理攻擊力,提升物理攻击力,100,1000,-1,0,0,normal normal_102,All
+7001401,Physical Attack Up +1,提升物理攻擊力＋１,提升物理攻击力＋１,100,1000,-1,0,0,normal normal_102,All
+7001402,Physical Attack Up +2,提升物理攻擊力＋２,提升物理攻击力＋２,100,1000,-1,0,0,normal normal_102 deepB deepC,All
+7001409,Physical Attack Up +2,提升物理攻擊力＋２,提升物理攻击力＋２,-1,1000,-1,0,0,,All
+7001500,Magic Attack Power Up,提升魔力屬性攻擊力,提升魔力属性攻击力,100,1000,-1,0,0,normal normal_102,All
+7001501,Magic Attack Power Up +1,提升魔力屬性攻擊力＋１,提升魔力属性攻击力＋１,100,1000,-1,0,0,normal normal_102,All
+7001502,Magic Attack Power Up +2,提升魔力屬性攻擊力＋２,提升魔力属性攻击力＋２,100,1000,-1,0,0,normal normal_102 deepB deepC,All
+7001600,Fire Attack Power Up,提升火屬性攻擊力,提升火属性攻击力,100,1000,-1,0,0,normal normal_102,All
+7001601,Fire Attack Power Up +1,提升火屬性攻擊力＋１,提升火属性攻击力＋１,100,1000,-1,0,0,normal normal_102,All
+7001602,Fire Attack Power Up +2,提升火屬性攻擊力＋２,提升火属性攻击力＋２,100,1000,-1,0,0,normal normal_102 deepB deepC,All
+7001700,Lightning Attack Power Up,提升雷屬性攻擊力,提升雷属性攻击力,100,1000,-1,0,0,normal normal_102,All
+7001701,Lightning Attack Power Up +1,提升雷屬性攻擊力＋１,提升雷属性攻击力＋１,100,1000,-1,0,0,normal normal_102,All
+7001702,Lightning Attack Power Up +2,提升雷屬性攻擊力＋２,提升雷属性攻击力＋２,100,1000,-1,0,0,normal normal_102 deepB deepC,All
+7001800,Holy Attack Power Up,提升聖屬性攻擊力,提升圣属性攻击力,100,1000,-1,0,0,normal normal_102,All
+7001801,Holy Attack Power Up +1,提升聖屬性攻擊力＋１,提升圣属性攻击力＋１,100,1000,-1,0,0,normal normal_102,All
+7001802,Holy Attack Power Up +2,提升聖屬性攻擊力＋２,提升圣属性攻击力＋２,100,1000,-1,0,0,normal normal_102 deepB deepC,All
+7002600,Magic Damage Negation Up,提升魔力屬性減傷率,提升魔力属性减伤率,7002600,1000,-1,0,0,normal normal_102 deepB deepC,All
+7002700,Fire Damage Negation Up,提升火屬性減傷率,提升火属性减伤率,7002700,1000,-1,0,0,normal normal_102 deepB deepC,All
+7002800,Lightning Damage Negation Up,提升雷屬性減傷率,提升雷属性减伤率,7002800,1000,-1,0,0,normal normal_102 deepB deepC,All
+7002900,Holy Damage Negation Up,提升聖屬性減傷率,提升圣属性减伤率,7002900,1000,-1,0,0,normal normal_102 deepB deepC,All
+7003000,Improved Poison Resistance,提升對中毒的抵抗力,提升对中毒的抵抗力,7003000,1000,-1,0,0,normal normal_102 deepB deepC,All
+7003100,Improved Blood Loss Resistance,提升對出血的抵抗力,提升对出血的抵抗力,7003100,1000,-1,0,0,normal normal_102 deepB deepC,All
+7003200,Improved Sleep Resistance,提升對催眠的抵抗力,提升对催眠的抵抗力,7003200,1000,-1,0,0,normal normal_102 deepB deepC,All
+7003300,Improved Death Blight Resistance,提升對驟死的抵抗力,提升对骤死的抵抗力,7003300,1000,-1,0,0,normal normal_102 deepB deepC,All
+7003400,Improved Rot Resistance,提升對猩紅腐敗的抵抗力,提升对猩红腐败的抵抗力,7003400,1000,-1,0,0,normal normal_102 deepB deepC,All
+7003500,Improved Frost Resistance,提升對凍傷的抵抗力,提升对冻伤的抵抗力,7003500,1000,-1,0,0,normal normal_102 deepB deepC,All
+7003600,Improved Madness Resistance,提升對發狂的抵抗力,提升对发狂的抵抗力,7003600,1000,-1,0,0,normal normal_102 deepB deepC,All
+7005600,Partial HP Restoration upon Post-Damage Attacks,受到損傷的當下，能透過攻擊恢復部分ＨＰ,受到损伤的当下，能通过攻击恢复部分血量,7005600,100,-1,0,0,normal normal_102 deepB deepC,All
+7006000,Improved Stance-Breaking when Two-Handing,提升雙手共持時，造成失去平衡的能力,提升双手共持时，造成失去平衡的能力,100,100,-1,0,0,normal normal_102,All
+7006001,Improved Stance-Breaking when Two-Handing,提升雙手共持時，造成失去平衡的能力,提升双手共持时，造成失去平衡的能力,7006001,100,-1,0,0,,All
+7006100,Improved Stance-Breaking when Wielding Two Armaments,提升雙手各持時，造成失去平衡的能力,提升双手各持时，造成失去平衡的能力,100,100,-1,0,0,normal normal_102,All
+7006101,Improved Stance-Breaking when Wielding Two Armaments,提升雙手各持時，造成失去平衡的能力,提升双手各持时，造成失去平衡的能力,7006101,100,-1,0,0,,All
+7006200,Improved Physical Damage Negation,提升物理減傷率,提升物理减伤率,7006200,1000,-1,0,0,,All
+7006300,Improved Affinity Damage Negation,提升屬性減傷率,提升属性减伤率,-1,2,-1,0,0,,All
+7006400,Extended Spell Duration,延長魔法、禱告的有效時間,延长魔法、祷告的有效时间,-1,2,-1,0,0,,All
+7006500,Continuous FP Recovery,持續恢復ＦＰ,持续恢复专注值,-1,3,-1,0,0,,All
+7006600,Improved Melee Attack Power,提升近戰攻擊力,提升近战攻击力,-1,1,-1,0,0,,All
+7006700,Improved Skill Attack Power,提升戰技攻擊力,提升战技攻击力,-1,2,-1,0,0,,All
+7010200,Flask Also Heals Allies,使用聖杯瓶時，連同恢復周圍我方人物,使用圣杯瓶时，连同恢复周围我方人物,7010200,100,-1,0,0,normal normal_102 deepB deepC,All
+7010500,[Wylder] Art activation spreads fire in area,【追蹤者】發動絕活時，能燃起火焰、蔓延周圍,【追踪者】发动绝招时，能燃起火焰、蔓延周围,900,1,-1,0,0,normal normal_102,Wylder
+7010700,[Duchess] Reprise events upon nearby enemies by landing the final blow of a chain attack with dagger,【女爵】短劍連擊的最後攻擊命中時， 能對著周圍的敵人，再次上演最近做過的行動,【女爵】短剑连击的最后攻击命中时， 能对着周围的敌人，再次上演最近做过的行动,900,1,-1,0,0,normal normal_102,Duchess
+7010900,[Revenant] Expend own HP to fully heal nearby allies when activating Art,【復仇者】發動絕活時，能以自己的ＨＰ為代價 完全恢復周圍我方人物的ＨＰ,【复仇者】发动绝招时，能以自己的血量为代价 完全恢复周围我方人物的血量,900,1,-1,0,0,normal normal_102,Revenant
+7011000,[Guardian] Increased duration for Character Skill,【守護者】延長技藝的有效時間,【守护者】延长技艺的有效时间,900,1,-1,0,0,normal normal_102,Guardian
+7011200,[Revenant] Trigger ghostflame explosion during Ultimate Art activation,【復仇者】發動絕活時，能引發靈火爆炸,【复仇者】发动绝招时，能引发灵火爆炸,900,1,-1,0,0,normal normal_102,Revenant
+7011600,[Guardian] Creates whirlwind when charging halberd attacks,【守護者】以戟蓄力攻擊時，能引發旋風,【守护者】以戟蓄力攻击时，能引发旋风,900,1,-1,0,0,normal normal_102,Guardian
+7011700,[Executor] Roaring restores HP while Art is active,【執行者】在絕活發動期間，能以咆哮恢復ＨＰ,【执行者】在绝招发动期间，能以咆哮恢复血量,900,1,-1,0,0,normal normal_102,Executor
+7012000,[Guardian] Slowly restores nearby allies' HP while Art is active,【守護者】發動絕活時，能緩慢恢復周圍我方人物的ＨＰ,【守护者】发动绝招时，能缓慢恢复周围我方人物的血量,900,1,-1,0,0,normal normal_102,Guardian
+7012200,Slowly restore HP for self and nearby allies when HP is low,ＨＰ偏低時，包含周圍我方人物緩慢恢復ＨＰ,血量偏低时，包含周围我方人物缓慢恢复血量,7012200,100,-1,0,0,normal normal_102 deepB deepC,All
+7012300,Improved Damage Negation at Low HP,ＨＰ偏低時，能提升減傷率,血量偏低时，能提升减伤率,7012300,100,-1,0,0,normal normal_102 deepB deepC,All
+7020000,[Wylder] Standard attacks enhanced with fiery follow-ups when using Character Skill (greatsword only),【追蹤者】發動技藝時，輕攻擊能使出 纏繞火焰的追加攻擊（僅限大劍）,【追踪者】发动技艺时，轻攻击能使出 缠绕火焰的追加攻击（仅限大剑）,900,1,-1,0,0,normal normal_102,Wylder
+7030000,Improved Poise Near Totem Stela,身在圖騰碑石周圍時，能提升強韌度,身在图腾碑石周围时，能提升强韧度,900,1,-1,0,0,normal normal_102,All
+7030200,"HP restored when using medicinal boluses, etc.",食用苔藥等等道具時，能恢復ＨＰ,食用苔药等等道具时，能恢复血量,7030200,100,-1,0,0,normal normal_102 deepB deepC,All
+7030600,Successful guarding fills more of the Art gauge,防禦成功時，能累積絕活量表,防御成功时，能累积绝招量表,7030600,100,-1,0,0,normal normal_102 deepB deepC,All
+7030700,Draw enemy attention while guarding,防禦時，變得容易被敵人攻擊,防御时，变得容易被敌人攻击,7030700,100,-1,0,0,normal normal_102 deepB deepC,All
+7030800,Critical hits fill more of the Art gauge,使出致命一擊時，能累積絕活量表,使出致命一击时，能累积绝招量表,7030800,100,-1,0,0,normal normal_102 deepB deepC,All
+7030900,Physical attack power increases after using grease items,塗抹油脂類道具時，能額外提升物理攻擊力,涂抹油脂类道具时，能额外提升物理攻击力,100,100,-1,0,0,normal normal_102 deepB deepC,All
+7031200,[Revenant] Strengthens family and allies when Ultimate Art is activated,【復仇者】發動絕活時，能強化家人與我方人物,【复仇者】发动绝招时，能强化家人与我方人物,900,1,-1,0,0,normal normal_102,Revenant
+7031300,[Raider] Damage taken while using Character Skill improves attack power and stamina,【無賴】在技藝發動期間，受到攻擊時 能提升攻擊力與精力上限,【无赖】在技艺发动期间，受到攻击时 能提升攻击力与精力上限,900,1,-1,0,0,normal normal_102,Raider
+7031800,[Duchess] Become difficult to spot and silence footsteps after landing critical from behind,【女爵】從背後使出致命一擊後 自己的身影會變得難以辨識，並消除腳步聲,【女爵】从背后使出致命一击后 自己的身影会变得难以辨识，并消除脚步声,900,1,-1,0,0,normal normal_102,Duchess
+7031900,Critical Hits Earn Runes,使出致命一擊時，能獲得盧恩,使出致命一击时，能获得卢恩,7031900,101,-1,0,0,normal normal_102 deepB deepC,All
+7032200,Taking attacks improves attack power,受到攻擊時，能提升攻擊力,受到攻击时，能提升攻击力,100,100,-1,0,0,normal normal_102,All
+7032400,[Wylder] Art gauge greatly filled when ability is activated,【追蹤者】發動能力時，能累積絕活量表,【追踪者】发动能力时，能累积绝招量表,900,1,-1,0,0,normal normal_102,Wylder
+7032700,[Duchess] Defeating enemies while Art is active ups attack power,【女爵】在絕活發動期間，打倒敵人時能提升攻擊力,【女爵】在绝招发动期间，打倒敌人时能提升攻击力,900,1,-1,0,0,normal normal_102,Duchess
+7032800,[Recluse] Collecting affinity residue activates Terra Magica,【隱士】收集屬性痕時，能觸發「魔法之境」,【隐士】收集属性痕时，能触发“魔法之境”,900,1,-1,0,0,normal normal_102,Recluse
+7032900,[Recluse] Suffer blood loss and increase attack power upon Art activation,【隱士】發動絕活時 自己陷入異常狀態出血，提升攻擊力,【隐士】发动绝招时 自己陷入异常状态出血，提升攻击力,900,1,-1,0,0,normal normal_102,Recluse
+7033200,[Wylder] +1 additional Character Skill use,【追蹤者】技藝的使用次數＋１,【追踪者】技艺的使用次数＋１,900,1,-1,0,0,normal normal_102,Wylder
+7033400,[Guardian] Successful guards send out shockwaves while ability is active,【守護者】在能力發動期間，防禦成功時能形成衝擊波,【守护者】在能力发动期间，防御成功时能形成冲击波,900,1,-1,0,0,normal normal_102,Guardian
+7034100,[Recluse] Activating Ultimate Art raises Max HP,【隱士】發動絕活時，能提升ＨＰ上限,【隐士】发动绝招时，能提升血量上限,900,1,-1,0,0,normal normal_102,Recluse
+7034400,[Executor] Character Skill Boosts Attack but Lowers Damage Negation While Attacking,【執行者】提升技藝發動期間的攻擊力 但攻擊時會降低減傷率,【执行者】提升技艺发动期间的攻击力 但攻击时会降低减伤率,900,1,-1,0,0,normal normal_102,Executor
+7034500,"[Executor] While Character Skill is active, unlocking use of cursed sword restores HP",【執行者】在技藝發動期間 妖刀進入解放狀態時，能恢復ＨＰ,【执行者】在技艺发动期间 妖刀进入解放状态时，能恢复血量,900,1,-1,0,0,normal normal_102,Executor
+7034600,[Ironeye] Art Charge Activation Adds Poison Effect,【鐵之眼】蓄力發動絕活時，附加異常狀態中毒,【铁之眼】蓄力发动绝招时，附加异常状态中毒,900,1,-1,0,0,normal normal_102,Ironeye
+7034700,[Ironeye] Boosts thrusting counterattacks after executing Art,【鐵之眼】發動絕活後，強化突刺反擊,【铁之眼】发动绝招后，强化突刺反击,900,1,-1,0,0,normal normal_102,Ironeye
+7035100,Critical Hit Boosts Stamina Recovery Speed,使出致命一擊時，能提升精力的恢復速度,使出致命一击时，能提升精力的恢复速度,7035100,100,-1,0,0,normal normal_102 deepB deepC,All
+7035400,"Gesture ""Crossed Legs"" Builds Up Madness",透過肢體動作「盤腿坐」，能累積發狂量表,通过肢体动作“盘腿坐”，能累积发狂量表,7035400,100,-1,0,0,,All
+7035410,"Gesture ""Crossed Legs"" Builds Up Madness",透過肢體動作「盤腿坐」，能累積發狂量表,通过肢体动作“盘腿坐”，能累积发狂量表,7035410,100,-1,0,0,,All
+7035500,Madness Continually Recovers FP,引發異常狀態發狂後，能持續恢復ＦＰ,引发异常状态发狂后，能持续恢复专注值,7035500,100,-1,0,0,,All
+7035510,Madness Continually Recovers FP,引發異常狀態發狂後，能持續恢復ＦＰ,引发异常状态发狂后，能持续恢复专注值,7035510,100,-1,0,0,,All
+7035700,Switching Weapons Adds an Affinity Attack,切換武器時，能附加隨機的屬性攻擊力,切换武器时，能附加随机的属性攻击力,7035700,1,-1,0,0,,All
+7035800,Boosts Attack Power of Added Affinity Attacks,附加屬性攻擊力時，能提升屬性攻擊力,附加属性攻击力时，能提升属性攻击力,7035800,10,-1,0,0,,All
+7035900,Switching Weapons Boosts Attack Power,切換武器時，能提升物理攻擊力,切换武器时，能提升物理攻击力,100,100,-1,0,0,,All
+7036000,FP Restoration upon Successive Attacks,連續攻擊時，恢復ＦＰ,连续攻击时，恢复专注值,7036000,1,-1,0,0,,All
+7036100,HP Recovery From Successful Guarding,防禦成功時，恢復ＨＰ,防御成功时，恢复血量,7036100,1,-1,0,0,normal normal_102 deepB deepC,All
+7036200,[Scholar] Prevent slowing of Character Skill progress,【學者】減緩技藝進行率的下降幅度,【学者】减缓技艺进行率的下降幅度,900,1,-1,0,0,normal,Scholar
+7036300,[Scholar] Allies targeted by Character Skill gain boosted attack,【學者】使用技藝時，提升目標我方人物的攻擊力,【学者】使用技艺时，提升目标我方人物的攻击力,900,1,-1,0,0,normal,Scholar
+7036400,[Scholar] Continuous damage inflicted on targets threaded by Ultimate Art,【學者】對上已用絕活連結的敵人，持續給予傷害,【学者】对上已用绝招连结的敌人，持续给予伤害,900,1,-1,0,0,normal,Scholar
+7036500,[Scholar] Earn runes for each additional specimen acquired with Character Skill,【學者】每次使用技藝增加樣本，能獲得盧恩,【学者】每次使用技艺增加样本，能获得卢恩,900,1,-1,0,0,normal,Scholar
+7036800,[Undertaker] Activating Ultimate Art increases attack power,【送葬者】發動絕活時，提升攻擊力,【送葬者】发动绝招时，提升攻击力,900,1,-1,0,0,normal,Undertaker
+7036900,[Undertaker] Attack power increased by landing the final blow of a chain attack,【送葬者】連擊的最後攻擊命中時，提升攻擊力,【送葬者】连击的最后攻击命中时，提升攻击力,900,1,-1,0,0,normal,Undertaker
+7037000,[Undertaker] Physical attacks boosted while assist effect from incantation is active for self,【送葬者】使用禱告將輔助效果附加在自己身上時 提升物理攻擊力,【送葬者】使用祷告将辅助效果附加在自己身上时 提升物理攻击力,900,1,-1,0,0,normal,Undertaker
+7037300,[Undertaker] Contact with allies restores their HP while Ultimate Art is activated,【送葬者】發動絕活時，恢復觸碰到的我方人物的ＨＰ,【送葬者】发动绝招时，恢复触碰到的我方人物的血量,900,1,-1,0,0,normal,Undertaker
+7037600,Successive Attacks Boost Attack Power,連續攻擊時，提升攻擊力,连续攻击时，提升攻击力,-1,2,-1,0,0,,All
+7037700,Status Ailment Gauges Slowly Increase Attack Power,出現異常狀態量表時，能緩慢提升攻擊力,出现异常状态量表时，能缓慢提升攻击力,-1,1,-1,0,0,,All
+7037800,Occasionally Nullify Attacks When Damage Negation is Lowered,減傷率降低時，偶爾會讓敵人攻擊失效,减伤率降低时，偶尔会让敌人攻击失效,-1,2,-1,0,0,,All
+7040000,Improved Initial Standard Attack,強化輕攻擊的第一記攻擊,强化轻攻击的第一记攻击,100,100,-1,0,0,normal normal_102 deepB deepC,All
+7040100,Improved Guard Counters,強化防禦反擊,强化防御反击,100,100,-1,0,0,normal normal_102 deepB deepC,All
+7040200,Improved Critical Hits,強化致命一擊,强化致命一击,100,100,-1,0,0,normal normal_102 deepB deepC,All
+7040201,Improved Critical Hits +1,強化致命一擊＋１,强化致命一击＋１,7040201,1,400,0,0,,All
+7040300,Improved Throwing Pot Damage,提升投擲壺的攻擊力,提升投掷壶的攻击力,7040300,100,-1,0,0,normal normal_102 deepB deepC,All
+7040400,Improved Throwing Knife Damage,提升投擲小刀的攻擊力,提升投掷小刀的攻击力,7040400,100,-1,0,0,normal normal_102 deepB deepC,All
+7040500,Improved Glintstone and Gravity Stone Damage,提升使用輝石、重力石道具的攻擊力,提升使用辉石、重力石道具的攻击力,7040500,100,-1,0,0,normal normal_102 deepB deepC,All
+7043000,Improved Roar &amp; Breath Attacks,強化咆哮與吐息,强化咆哮与吐息,100,100,-1,0,0,normal normal_102,All
+7043100,Improved Perfuming Arts,強化調香術,强化调香术,7043100,100,-1,0,0,normal normal_102 deepB deepC,All
+7043200,Improved Stonedigger Sorcery,強化挖石的魔法,强化挖石的魔法,800,100,-1,0,0,normal normal_102 deepB deepC,All
+7043300,Improved Carian Sword Sorcery,強化卡利亞劍的魔法,强化卡利亚剑的魔法,800,100,-1,0,0,normal normal_102 deepB deepC,All
+7043400,Improved Glintblade Sorcery,強化輝劍的魔法,强化辉剑的魔法,800,100,-1,0,0,normal normal_102 deepB deepC,All
+7043500,Improved Invisibility Sorcery,強化隱形的魔法,强化隐形的魔法,800,100,-1,0,0,normal normal_102 deepB deepC,All
+7043600,Improved Crystalian sorcery,強化結晶人的魔法,强化结晶人的魔法,800,100,-1,0,0,normal normal_102 deepB deepC,All
+7043700,Improved Gravity Sorcery,強化重力的魔法,强化重力的魔法,800,100,-1,0,0,normal normal_102 deepB deepC,All
+7043800,Improved Thorn Sorcery,強化荊棘的魔法,强化荆棘的魔法,800,100,-1,0,0,normal normal_102 deepB deepC,All
+7044000,Improved Fundamentalist Incantations,強化黃金律法基本主義的禱告,强化黄金律法基本主义的祷告,800,100,-1,0,0,normal normal_102 deepB deepC,All
+7044100,Improved Dragon Cult Incantations,強化王城古龍信仰的禱告,强化王城古龙信仰的祷告,800,100,-1,0,0,normal normal_102 deepB deepC,All
+7044200,Improved Giants' Flame Incantations,強化巨人火焰的禱告,强化巨人火焰的祷告,800,100,-1,0,0,normal normal_102 deepB deepC,All
+7044300,Improved Godslayer Incantations,強化狩獵神祇的禱告,强化狩猎神祇的祷告,800,100,-1,0,0,normal normal_102 deepB deepC,All
+7044400,Improved Bestial Incantations,強化野獸的禱告,强化野兽的祷告,800,100,-1,0,0,normal normal_102 deepB deepC,All
+7044500,Improved Frenzied Flame Incantations,強化癲火的禱告,强化癫火的祷告,800,100,-1,0,0,normal normal_102 deepB deepC,All
+7044600,Improved Dragon Communion Incantations,強化龍饗的禱告,强化龙飨的祷告,800,100,-1,0,0,normal normal_102 deepB deepC,All
+7050000,"Raised stamina recovery for nearby allies, but not for self",不包含自己，提升周圍我方人物的精力恢復速度,不包含自己，提升周围我方人物的精力恢复速度,7050000,100,-1,0,0,normal normal_102 deepB deepC,All
+7050100,Items confer effect to all nearby allies,道具效用能擴及我方人物,道具效用能扩及我方人物,7050100,100,-1,0,0,normal normal_102 deepB deepC,All
+7060000,Attack power increased for each evergaol prisoner defeated,每次打倒封印監牢裡的囚犯，能提升攻擊力,每次打倒封印监牢里的囚犯，能提升攻击力,100,100,-1,0,0,normal normal_102,All
+7060100,Max FP increased for each Sorcerer's Rise unlocked,每次解開魔法師塔的機關，能提升ＦＰ上限,每次解开魔法师塔的机关，能提升专注值上限,7060100,100,-1,0,0,normal normal_102,All
+7060200,Attack power increased for each Night Invader defeated,每次打倒黑夜入侵者，能提升攻擊力,每次打倒黑夜入侵者，能提升攻击力,100,100,-1,0,0,normal normal_102,All
+7070000,Treasure marked upon map,能顯示地圖上隱藏寶藏的位置,能显示地图上隐藏宝藏的位置,7070000,100,-1,0,0,normal normal_102 deepB deepC,All
+7080000,Improved Attack Power with 3+ Daggers Equipped,裝備三把以上類別為短劍的武器，能提升攻擊力,装备三把以上类别为短剑的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7080100,Improved Attack Power with 3+ Straight Swords Equipped,裝備三把以上類別為直劍的武器，能提升攻擊力,装备三把以上类别为直剑的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7080200,Improved Attack Power with 3+ Greatswords Equipped,裝備三把以上類別為大劍的武器，能提升攻擊力,装备三把以上类别为大剑的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7080300,Improved Attack Power with 3+ Colossal Swords Equipped,裝備三把以上類別為特大劍的武器，能提升攻擊力,装备三把以上类别为特大剑的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7080400,Improved Attack Power with 3+ Curved Swords Equipped,裝備三把以上類別為曲劍的武器，能提升攻擊力,装备三把以上类别为曲剑的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7080500,Improved Attack Power with 3+ Curved Greatswords Equipped,裝備三把以上類別為大曲劍的武器，能提升攻擊力,装备三把以上类别为大曲剑的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7080600,Improved Attack Power with 3+ Katana Equipped,裝備三把以上類別為刀的武器，能提升攻擊力,装备三把以上类别为刀的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7080700,Improved Attack Power with 3+ Twinblades Equipped,裝備三把以上類別為雙頭劍的武器，能提升攻擊力,装备三把以上类别为双头剑的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7080800,Improved Attack Power with 3+ Thrusting Swords Equipped,裝備三把以上類別為刺劍的武器，能提升攻擊力,装备三把以上类别为刺剑的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7080900,Improved Attack Power with 3+ Heavy Thrusting Swords Equipped,裝備三把以上類別為重刺劍的武器，能提升攻擊力,装备三把以上类别为重刺剑的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7081000,Improved Attack Power with 3+ Axes Equipped,裝備三把以上類別為斧的武器，能提升攻擊力,装备三把以上类别为斧的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7081100,Improved Attack Power with 3+ Greataxes Equipped,裝備三把以上類別為大斧的武器，能提升攻擊力,装备三把以上类别为大斧的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7081200,Improved Attack Power with 3+ Hammers Equipped,裝備三把以上類別為槌的武器，能提升攻擊力,装备三把以上类别为槌的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7081300,Improved Attack Power with 3+ Great Hammers Equipped,裝備三把以上類別為大槌的武器，能提升攻擊力,装备三把以上类别为大槌的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7081400,Improved Attack Power with 3+ Flails Equipped,裝備三把以上類別為連枷的武器，能提升攻擊力,装备三把以上类别为连枷的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7081500,Improved Attack Power with 3+ Spears Equipped,裝備三把以上類別為矛的武器，能提升攻擊力,装备三把以上类别为矛的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7081700,Improved Attack Power with 3+ Great Spears Equipped,裝備三把以上類別為大矛的武器，能提升攻擊力,装备三把以上类别为大矛的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7081800,Improved Attack Power with 3+ Halberds Equipped,裝備三把以上類別為戟的武器，能提升攻擊力,装备三把以上类别为戟的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7081900,Improved Attack Power with 3+ Reapers Equipped,裝備三把以上類別為鐮刀的武器，能提升攻擊力,装备三把以上类别为镰刀的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7082000,Improved Attack Power with 3+ Fists Equipped,裝備三把以上類別為拳頭的武器，能提升攻擊力,装备三把以上类别为拳头的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7082100,Improved Attack Power with 3+ Claws Equipped,裝備三把以上類別為鉤爪的武器，能提升攻擊力,装备三把以上类别为钩爪的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7082200,Improved Attack Power with 3+ Whips Equipped,裝備三把以上類別為軟鞭的武器，能提升攻擊力,装备三把以上类别为软鞭的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7082300,Improved Attack Power with 3+ Colossal Weapons Equipped,裝備三把以上類別為特大武器的武器，能提升攻擊力,装备三把以上类别为特大武器的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7082400,Improved Attack Power with 3+ Bows Equipped,裝備三把以上類別為弓的武器，能提升攻擊力,装备三把以上类别为弓的武器，能提升攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7082500,Max FP Up with 3+ Staves Equipped,裝備三把以上類別為手杖的武器，能提升ＦＰ上限,装备三把以上类别为手杖的武器，能提升专注值上限,7082500,10,-1,0,0,normal normal_102 deepB deepC,All
+7082600,Max FP Up with 3+ Sacred Seals Equipped,裝備三把以上類別為聖印記的武器，能提升ＦＰ上限,装备三把以上类别为圣印记的武器，能提升专注值上限,7082500,10,-1,0,0,normal normal_102 deepB deepC,All
+7082700,Max HP Up with 3+ Small Shields Equipped,裝備三把以上類別為小盾的武器，能提升ＨＰ上限,装备三把以上类别为小盾的武器，能提升血量上限,7082700,10,-1,0,0,normal normal_102 deepB deepC,All
+7082800,Max HP Up with 3+ Medium Shields Equipped,裝備三把以上類別為中盾的武器，能提升ＨＰ上限,装备三把以上类别为中盾的武器，能提升血量上限,7082700,10,-1,0,0,normal normal_102 deepB deepC,All
+7082900,Max HP Up with 3+ Greatshields Equipped,裝備三把以上類別為大盾的武器，能提升ＨＰ上限,装备三把以上类别为大盾的武器，能提升血量上限,7082700,10,-1,0,0,normal normal_102 deepB deepC,All
+7090000,Defeating enemies fills more of the Art gauge,打倒敵人時，能累積絕活量表,打倒敌人时，能累积绝招量表,7090000,100,-1,0,0,normal normal_102 deepB deepC,All
+7090100,Defeating enemies restores HP for allies but not for self,打倒敵人時，除了自己恢復周圍我方人物的ＨＰ,打倒敌人时，除了自己恢复周围我方人物的血量,7090100,100,-1,0,0,normal normal_102 deepB deepC,All
+7090300,Defeating enemies near Totem Stela restores HP,在圖騰碑石周圍打倒敵人時，能恢復ＨＰ,在图腾碑石周围打倒敌人时，能恢复血量,900,1,-1,0,0,normal normal_102,All
+7100100,Stamina Recovery upon Landing Attacks,攻擊命中時，能恢復精力,攻击命中时，能恢复精力,7100100,100,-1,0,0,normal normal_102 deepB deepC,All
+7100110,Stamina Recovery upon Landing Attacks +1,攻擊命中時，能恢復精力＋１,攻击命中时，能恢复精力＋１,7100110,1,300,0,0,,All
+7110000,Increased rune acquisition for self and allies,增加自己與我方人物獲得的盧恩,增加自己与我方人物获得的卢恩,7110000,100,-1,0,0,normal normal_102 deepB deepC,All
+7120000,Starting armament deals magic damage,出擊時的武器，附加魔力屬性攻擊力,出击时的武器，附加魔力属性攻击力,200,100,100,0,0,normal normal_102,Wylder Guardian Ironeye Duchess Raider Revenant Executor Scholar Undertaker
+7120100,Starting armament deals fire damage,出擊時的武器，附加火屬性攻擊力,出击时的武器，附加火属性攻击力,200,100,100,0,0,normal normal_102,Wylder Guardian Ironeye Duchess Raider Revenant Executor Scholar Undertaker
+7120200,Starting armament deals lightning damage,出擊時的武器，附加雷屬性攻擊力,出击时的武器，附加雷属性攻击力,200,100,100,0,0,normal normal_102,Wylder Guardian Ironeye Duchess Raider Revenant Executor Scholar Undertaker
+7120300,Starting armament deals holy damage,出擊時的武器，附加聖屬性攻擊力,出击时的武器，附加圣属性攻击力,200,100,100,0,0,normal normal_102,Wylder Guardian Ironeye Duchess Raider Revenant Executor Scholar Undertaker
+7120400,Starting armament inflicts frost,出擊時的武器，附加異常狀態凍傷,出击时的武器，附加异常状态冻伤,200,100,100,0,0,normal normal_102,Wylder Guardian Ironeye Duchess Raider Revenant Executor Scholar Undertaker
+7120500,Starting armament inflicts poison,出擊時的武器，附加異常狀態中毒,出击时的武器，附加异常状态中毒,200,100,100,0,0,normal normal_102,Wylder Guardian Ironeye Duchess Raider Revenant Executor Scholar Undertaker
+7120600,Starting armament inflicts blood loss,出擊時的武器，附加異常狀態出血,出击时的武器，附加异常状态出血,200,100,100,0,0,normal normal_102,Wylder Guardian Ironeye Duchess Raider Revenant Executor Scholar Undertaker
+7120900,Stonesword Key in possession at start of expedition,出擊時，會持有「石劍鑰匙」,出击时，会持有“石剑钥匙”,7120900,100,900,0,0,normal normal_102 deepB deepC,All
+7121000,Small Pouch in possession at start of expedition,出擊時，會持有「小型隨身包包」,出击时，会持有“小型随身包包”,7121000,100,-1,0,0,normal normal_102 deepB deepC,All
+7121001,Small Pouch in possession at start of expedition,出擊時，會持有「小型隨身包包」,出击时，会持有“小型随身包包”,7121001,100,-1,0,0,,All
+7121100,Fire Pots in possession at start of expedition,出擊時，會持有「火焰壺」,出击时，会持有“火焰壶”,7121100,100,-1,0,0,normal normal_102,All
+7121200,Magic Pots in possession at start of expedition,出擊時，會持有「魔力壺」,出击时，会持有“魔力壶”,7121200,100,-1,0,0,normal normal_102,All
+7121300,Lightning Pots in possession at start of expedition,出擊時，會持有「雷電壺」,出击时，会持有“雷电壶”,7121300,100,-1,0,0,normal normal_102,All
+7121400,Holy Water Pots in possession at start of expedition,出擊時，會持有「聖水壺」,出击时，会持有“圣水壶”,7121400,100,-1,0,0,normal normal_102,All
+7121500,Poisonbone Darts in possession at start of expedition,出擊時，會持有「獸骨毒飛刀」,出击时，会持有“兽骨毒飞刀”,7121500,100,-1,0,0,normal normal_102,All
+7121600,Crystal Darts in possession at start of expedition,出擊時，會持有「結晶飛刀」,出击时，会持有“结晶飞刀”,7121600,100,-1,0,0,normal normal_102,All
+7121700,Throwing Daggers in possession at start of expedition,出擊時，會持有「投擲匕首」,出击时，会持有“投掷匕首”,7121700,100,-1,0,0,normal normal_102,All
+7121800,Glintstone Scraps in possession at start of expedition,出擊時，會持有「崩裂輝石」,出击时，会持有“崩裂辉石”,7121800,100,-1,0,0,normal normal_102,All
+7121900,Gravity Stone Chunks in possession at start of expedition,出擊時，會持有「塊狀重力石」,出击时，会持有“块状重力石”,7121900,100,-1,0,0,normal normal_102,All
+7122000,Bewitching Branches in possession at start of expedition,出擊時，會持有「魅惑樹枝」,出击时，会持有“魅惑树枝”,7122000,100,-1,0,0,normal normal_102,All
+7122100,Wraith Calling Bell in possession at start of expedition,出擊時，會持有「召咒魂鈴」,出击时，会持有“召咒魂铃”,7122100,100,-1,0,0,normal normal_102,All
+7122200,Fire Grease in possession at start of expedition,出擊時，會持有「火油脂」,出击时，会持有“火油脂”,7122200,100,-1,0,0,normal normal_102,All
+7122300,Magic Grease in possession at start of expedition,出擊時，會持有「魔力油脂」,出击时，会持有“魔力油脂”,7122300,100,-1,0,0,normal normal_102,All
+7122400,Lightning Grease in possession at start of expedition,出擊時，會持有「雷油脂」,出击时，会持有“雷油脂”,7122400,100,-1,0,0,normal normal_102,All
+7122500,Holy Grease in possession at start of expedition,出擊時，會持有「聖油脂」,出击时，会持有“圣油脂”,7122500,100,-1,0,0,normal normal_102,All
+7122600,Shield Grease in possession at start of expedition,出擊時，會持有「堅盾油脂」,出击时，会持有“坚盾油脂”,7122600,100,-1,0,0,normal normal_102,All
+7122700,Changes compatible armament's skill to Glintblade Phalanx at start of expedition,出擊時，武器戰技改為「輝劍圓陣」 ※僅限能使用的武器類別,出击时，武器战技改为“辉剑圆阵” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Guardian Duchess Executor Scholar
+7122800,Changes compatible armament's skill to Gravitas at start of expedition,出擊時，武器戰技改為「重力」 ※僅限能使用的武器類別,出击时，武器战技改为“重力” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Guardian Raider Executor Scholar Undertaker
+7122900,Changes compatible armament's skill to Flaming Strike at start of expedition,出擊時，武器戰技改為「炎擊」 ※僅限能使用的武器類別,出击时，武器战技改为“炎击” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Guardian Duchess Revenant Executor Scholar Undertaker
+7123000,Changes compatible armament's skill to Eruption at start of expedition,出擊時，武器戰技改為「熔岩火漿」 ※僅限能使用的武器類別,出击时，武器战技改为“熔岩火浆” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Raider
+7123100,Changes compatible armament's skill to Thunderbolt at start of expedition,出擊時，武器戰技改為「落雷」 ※僅限能使用的武器類別,出击时，武器战技改为“落雷” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Guardian Duchess Raider Revenant Executor Scholar Undertaker
+7123200,Changes compatible armament's skill to Lightning Slash at start of expedition,出擊時，武器戰技改為「雷擊斬」 ※僅限能使用的武器類別,出击时，武器战技改为“雷击斩” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Duchess Raider Executor Scholar Undertaker
+7123300,Changes compatible armament's skill to Sacred Blade at start of expedition,出擊時，武器戰技改為「神聖刀刃」 ※僅限能使用的武器類別,出击时，武器战技改为“神圣刀刃” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Guardian Duchess Raider Executor Scholar Undertaker
+7123400,Changes compatible armament's skill to Prayerful Strike at start of expedition,出擊時，武器戰技改為「祈禱一擊」 ※僅限能使用的武器類別,出击时，武器战技改为“祈祷一击” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Raider Undertaker
+7123500,Changes compatible armament's skill to Poisonous Mist at start of expedition,出擊時，武器戰技改為「毒霧」 ※僅限能使用的武器類別,出击时，武器战技改为“毒雾” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Guardian Duchess Raider Executor Scholar Undertaker
+7123600,Changes compatible armament's skill to Poison Moth Flight at start of expedition,出擊時，武器戰技改為「雙吻毒蛾」 ※僅限能使用的武器類別,出击时，武器战技改为“双吻毒蛾” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Duchess Executor Scholar
+7123700,Changes compatible armament's skill to Blood Blade at start of expedition,出擊時，武器戰技改為「血刃」 ※僅限能使用的武器類別,出击时，武器战技改为“血刃” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Duchess Executor Scholar
+7123800,Changes compatible armament's skill to Seppuku at start of expedition,出擊時，武器戰技改為「切腹」 ※僅限能使用的武器類別,出击时，武器战技改为“切腹” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Guardian Executor Scholar
+7123900,Changes compatible armament's skill to Chilling Mist at start of expedition,出擊時，武器戰技改為「寒氣凍霧」 ※僅限能使用的武器類別,出击时，武器战技改为“寒气冻雾” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Guardian Duchess Raider Executor Scholar Undertaker
+7124000,Changes compatible armament's skill to Hoarfrost Stomp at start of expedition,出擊時，武器戰技改為「凍霜踏地」 ※僅限能使用的武器類別,出击时，武器战技改为“冻霜踏地” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Guardian Duchess Raider Revenant Executor Scholar Undertaker
+7124100,Changes compatible armament's skill to White Shadow's Lure at start of expedition,出擊時，武器戰技改為「白影誘惑」 ※僅限能使用的武器類別,出击时，武器战技改为“白影诱惑” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Guardian Duchess Raider Revenant Executor Scholar Undertaker
+7124300,Changes compatible armament's skill to Endure at start of expedition,出擊時，武器戰技改為「忍耐」 ※僅限能使用的武器類別,出击时，武器战技改为“忍耐” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Guardian Duchess Raider Revenant Executor Scholar Undertaker
+7124400,Changes compatible armament's skill to Quickstep at start of expedition,出擊時，武器戰技改為「碎步」 ※僅限能使用的武器類別,出击时，武器战技改为“碎步” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Guardian Duchess Raider Revenant Executor Scholar Undertaker
+7124500,Changes compatible armament's skill to Storm Stomp at start of expedition,出擊時，武器戰技改為「風暴足」 ※僅限能使用的武器類別,出击时，武器战技改为“风暴足” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Guardian Duchess Raider Revenant Executor Scholar Undertaker
+7124600,Changes compatible armament's skill to Determination at start of expedition,出擊時，武器戰技改為「決心」 ※僅限能使用的武器類別,出击时，武器战技改为“决心” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Wylder Guardian Duchess Raider Revenant Executor Scholar Undertaker
+7124700,Changes compatible armament's skill to Rain of Arrows at start of expedition,出擊時，武器戰技改為「箭雨」 ※僅限能使用的武器類別,出击时，武器战技改为“箭雨” ※仅限能使用的武器类别,300,100,200,0,0,normal normal_102,Ironeye
+7126000,Starlight Shards in possession at start of expedition,出擊時，會持有「星光碎片」,出击时，会持有“星光碎片”,7126000,100,-1,0,0,normal normal_102,All
+7126001,Starlight Shards in possession at start of expedition,出擊時，會持有「星光碎片」,出击时，会持有“星光碎片”,7126001,100,-1,0,0,,All
+7126002,Starlight Shards in possession at start of expedition,出擊時，會持有「星光碎片」,出击时，会持有“星光碎片”,7126002,100,-1,0,0,,All
+7150000,Guard counter is given a boost based on current HP,防禦反擊成功時，能依照自己目前的ＨＰ提升傷害,防御反击成功时，能依照自己目前的血量提升伤害,100,100,-1,0,0,normal normal_102 deepB deepC,All
+7160000,HP Restoration upon Thrusting Counterattack,突刺反擊成功時，能恢復ＨＰ,突刺反击成功时，能恢复血量,7160000,100,-1,0,0,normal normal_102 deepB deepC,All
+7170100,Attacks Inflict Rot when Damage is Taken,受到損傷時，附加異常狀態腐敗,受到损伤时，附加异常状态腐败,-1,1,-1,0,0,,All
+7220000,[Revenant] Power up while fighting alongside family,【復仇者】與家人並肩戰鬥期間，能強化自身,【复仇者】与家人并肩战斗期间，能强化自身,900,1,-1,0,0,normal normal_102,Revenant
+7230000,Rune discount for shop purchases while on expedition,在出擊期間，減少於商店購物時所需的盧恩,在出击期间，减少于商店购物时所需的卢恩,7230000,100,-1,0,0,normal normal_102 deepB deepC,All
+7230001,Huge rune discount for shop purchases while on expedition,在出擊期間，大幅減少於商店購物時所需的盧恩,在出击期间，大幅减少于商店购物时所需的卢恩,7230001,1,-1,0,0,,All
+7240000,Improved Poise &amp; Damage Negation When Knocked Back by Damage,受到損傷並被彈飛時，能提升強韌度與減傷率,受到损伤并被弹飞时，能提升强韧度与减伤率,7240000,100,-1,0,0,normal normal_102 deepB deepC,All
+7260000,Attack power up when facing poison-afflicted enemy,對陷入中毒的敵人，能強化攻擊,对陷入中毒的敌人，能强化攻击,7260300,100,-1,0,0,normal normal_102 deepB deepC,All
+7260300,Attack power up when facing scarlet rot-afflicted enemy,對陷入猩紅腐敗的敵人，能強化攻擊,对陷入猩红腐败的敌人，能强化攻击,7260300,100,-1,0,0,normal normal_102 deepB deepC,All
+7260400,Attack power up when facing frostbite-afflicted enemy,對陷入凍傷的敵人，能強化攻擊,对陷入冻伤的敌人，能强化攻击,7260400,100,-1,0,0,normal normal_102 deepB deepC,All
+7260700,Frostbite in Vicinity Conceals Self,周圍人物陷入異常狀態凍傷時，能隱藏自己的身影,周围人物陷入异常状态冻伤时，能隐藏自己的身影,7260700,1,800,0,0,,All
+7260800,Poison &amp; Rot in Vicinity Increases Attack Power,周圍人物陷入中毒、腐敗時，能提升攻擊力,周围人物陷入中毒、腐败时，能提升攻击力,7260800,100,-1,0,0,,All
+7260900,Rot in Vicinity Causes Continuous HP Recovery,周圍陷入腐敗時，持續恢復ＨＰ,周围陷入腐败时，持续恢复血量,-1,1,-1,0,0,,All
+7270100,[Ironeye] +1 additional Character Skill use,【鐵之眼】技藝的使用次數＋１,【铁之眼】技艺的使用次数＋１,900,1,-1,0,0,normal normal_102,Ironeye
+7280000,[Ironeye] Extends duration of weak point,【鐵之眼】延長弱點顯露的時間,【铁之眼】延长弱点显露的时间,900,1,-1,0,0,normal normal_102,Ironeye
+7290000,[Duchess] Improved Character Skill Attack Power,【女爵】提升技藝造成的傷害,【女爵】提升技艺造成的伤害,900,1,-1,0,0,normal normal_102,Duchess
+7310000,[Raider] Duration of Ultimate Art extended,【無賴】延長絕活的有效時間,【无赖】延长绝招的有效时间,900,1,-1,0,0,normal normal_102,Raider
+7330000,Improved Dagger Attack Power,提升短劍的攻擊力,提升短剑的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7330100,Improved Straight Sword Attack Power,提升直劍的攻擊力,提升直剑的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7330200,Improved Greatsword Attack Power,提升大劍的攻擊力,提升大剑的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7330300,Improved Colossal Sword Attack Power,提升特大劍的攻擊力,提升特大剑的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7330400,Improved Curved Sword Attack Power,提升曲劍的攻擊力,提升曲剑的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7330500,Improved Curved Greatsword Attack Power,提升大曲劍的攻擊力,提升大曲剑的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7330600,Improved Katana Attack Power,提升刀的攻擊力,提升刀的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7330700,Improved Twinblade Attack Power,提升雙頭劍的攻擊力,提升双头剑的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7330800,Improved Thrusting Sword Attack Power,提升刺劍的攻擊力,提升刺剑的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7330900,Improved Heavy Thrusting Sword Attack Power,提升重刺劍的攻擊力,提升重刺剑的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7331000,Improved Axe Attack Power,提升斧的攻擊力,提升斧的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7331100,Improved Greataxe Attack Power,提升大斧的攻擊力,提升大斧的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7331200,Improved Hammer Attack Power,提升槌的攻擊力,提升槌的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7331300,Improved Great Hammer Attack Power,提升大槌的攻擊力,提升大槌的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7331400,Improved Flail Attack Power,提升連枷的攻擊力,提升连枷的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7331500,Improved Spear Attack Power,提升矛的攻擊力,提升矛的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7331700,Improved Great Spear Attack Power,提升大矛的攻擊力,提升大矛的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7331800,Improved Halberd Attack Power,提升戟的攻擊力,提升戟的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7331900,Improved Reaper Attack Power,提升鐮刀的攻擊力,提升镰刀的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7332000,Improved Fist Attack Power,提升拳頭的攻擊力,提升拳头的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7332100,Improved Claw Attack Power,提升鉤爪的攻擊力,提升钩爪的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7332200,Improved Whip Attack Power,提升軟鞭的攻擊力,提升软鞭的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7332300,Improved Colossal Weapon Attack Power,提升特大武器的攻擊力,提升特大武器的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7332400,Improved Bow Attack Power,提升弓的攻擊力,提升弓的攻击力,100,10,-1,0,0,normal normal_102 deepB deepC,All
+7340000,HP Restoration upon Dagger Attacks,以短劍攻擊時，恢復ＨＰ,以短剑攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7340100,HP Restoration upon Straight Sword Attacks,以直劍攻擊時，恢復ＨＰ,以直剑攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7340200,HP Restoration upon Greatsword Attacks,以大劍攻擊時，恢復ＨＰ,以大剑攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7340300,HP Restoration upon Colossal Sword Attacks,以特大劍攻擊時，恢復ＨＰ,以特大剑攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7340400,HP Restoration upon Curved Sword Attacks,以曲劍攻擊時，恢復ＨＰ,以曲剑攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7340500,HP Restoration upon Curved Greatsword Attacks,以大曲劍攻擊時，恢復ＨＰ,以大曲剑攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7340600,HP Restoration upon Katana Attacks,以刀攻擊時，恢復ＨＰ,以刀攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7340700,HP Restoration upon Twinblade Attacks,以雙頭劍攻擊時，恢復ＨＰ,以双头剑攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7340800,HP Restoration upon Thrusting Sword Attacks,以刺劍攻擊時，恢復ＨＰ,以刺剑攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7340900,HP Restoration upon Heavy Thrusting Sword Attacks,以重刺劍攻擊時，恢復ＨＰ,以重刺剑攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7341000,HP Restoration upon Axe Attacks,以斧攻擊時，恢復ＨＰ,以斧攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7341100,HP Restoration upon Greataxe Attacks,以大斧攻擊時，恢復ＨＰ,以大斧攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7341200,HP Restoration upon Hammer Attacks,以槌攻擊時，恢復ＨＰ,以槌攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7341300,HP Restoration upon Great Hammer Attacks,以大槌攻擊時，恢復ＨＰ,以大槌攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7341400,HP Restoration upon Flail Attacks,以連枷攻擊時，恢復ＨＰ,以连枷攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7341500,HP Restoration upon Spear Attacks,以矛攻擊時，恢復ＨＰ,以矛攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7341700,HP Restoration upon Great Spear Attacks,以大矛攻擊時，恢復ＨＰ,以大矛攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7341800,HP Restoration upon Halberd Attacks,以戟攻擊時，恢復ＨＰ,以戟攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7341900,HP Restoration upon Reaper Attacks,以鐮刀攻擊時，恢復ＨＰ,以镰刀攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7342000,HP Restoration upon Fist Attacks,以拳頭攻擊時，恢復ＨＰ,以拳头攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7342100,HP Restoration upon Claw Attacks,以鉤爪攻擊時，恢復ＨＰ,以钩爪攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7342200,HP Restoration upon Whip Attacks,以軟鞭攻擊時，恢復ＨＰ,以软鞭攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7342300,HP Restoration upon Colossal Weapon Attacks,以特大武器攻擊時，恢復ＨＰ,以特大武器攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7342400,HP Restoration upon Bow Attacks,以弓攻擊時，恢復ＨＰ,以弓攻击时，恢复血量,7340000,10,-1,0,0,normal normal_102 deepB deepC,All
+7350000,FP Restoration upon Dagger Attacks,以短劍攻擊時，恢復ＦＰ,以短剑攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7350100,FP Restoration upon Straight Sword Attacks,以直劍攻擊時，恢復ＦＰ,以直剑攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7350200,FP Restoration upon Greatsword Attacks,以大劍攻擊時，恢復ＦＰ,以大剑攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7350300,FP Restoration upon Colossal Sword Attacks,以特大劍攻擊時，恢復ＦＰ,以特大剑攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7350400,FP Restoration upon Curved Sword Attacks,以曲劍攻擊時，恢復ＦＰ,以曲剑攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7350500,FP Restoration upon Curved Greatsword Attacks,以大曲劍攻擊時，恢復ＦＰ,以大曲剑攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7350600,FP Restoration upon Katana Attacks,以刀攻擊時，恢復ＦＰ,以刀攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7350700,FP Restoration upon Twinblade Attacks,以雙頭劍攻擊時，恢復ＦＰ,以双头剑攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7350800,FP Restoration upon Thrusting Sword Attacks,以刺劍攻擊時，恢復ＦＰ,以刺剑攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7350900,FP Restoration upon Heavy Thrusting Sword Attacks,以重刺劍攻擊時，恢復ＦＰ,以重刺剑攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7351000,FP Restoration upon Axe Attacks,以斧攻擊時，恢復ＦＰ,以斧攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7351100,FP Restoration upon Greataxe Attacks,以大斧攻擊時，恢復ＦＰ,以大斧攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7351200,FP Restoration upon Hammer Attacks,以槌攻擊時，恢復ＦＰ,以槌攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7351300,FP Restoration upon Great Hammer Attacks,以大槌攻擊時，恢復ＦＰ,以大槌攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7351400,FP Restoration upon Flail Attacks,以連枷攻擊時，恢復ＦＰ,以连枷攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7351500,FP Restoration upon Spear Attacks,以矛攻擊時，恢復ＦＰ,以矛攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7351700,FP Restoration upon Great Spear Attacks,以大矛攻擊時，恢復ＦＰ,以大矛攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7351800,FP Restoration upon Halberd Attacks,以戟攻擊時，恢復ＦＰ,以戟攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7351900,FP Restoration upon Reaper Attacks,以鐮刀攻擊時，恢復ＦＰ,以镰刀攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7352000,FP Restoration upon Fist Attacks,以拳頭攻擊時，恢復ＦＰ,以拳头攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7352100,FP Restoration upon Claw Attacks,以鉤爪攻擊時，恢復ＦＰ,以钩爪攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7352200,FP Restoration upon Whip Attacks,以軟鞭攻擊時，恢復ＦＰ,以软鞭攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7352300,FP Restoration upon Colossal Weapon Attacks,以特大武器攻擊時，恢復ＦＰ,以特大武器攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7352400,FP Restoration upon Bow Attacks,以弓攻擊時，恢復ＦＰ,以弓攻击时，恢复专注值,7350000,10,-1,0,0,normal normal_102 deepB deepC,All
+7360600,Changes compatible armament's sorcery to Magic Glintblade at start of expedition,出擊時，武器魔法改為「魔法輝劍」 ※僅限能使用的武器類別,出击时，武器魔法改为“魔法辉剑” ※仅限能使用的武器类别,300,100,200,0,0,normal,Recluse
+7360900,Changes compatible armament's sorcery to Carian Greatsword at start of expedition,出擊時，武器魔法改為「卡利亞大劍」 ※僅限能使用的武器類別,出击时，武器魔法改为“卡利亚大剑” ※仅限能使用的武器类别,300,100,200,0,0,normal,Recluse
+7361200,Changes compatible armament's sorcery to Night Shard at start of expedition,出擊時，武器魔法改為「黑夜魔礫」 ※僅限能使用的武器類別,出击时，武器魔法改为“黑夜魔砾” ※仅限能使用的武器类别,300,100,200,0,0,normal,Recluse
+7361300,Changes compatible armament's sorcery to Magma Shot at start of expedition,出擊時，武器魔法改為「熔岩球」 ※僅限能使用的武器類別,出击时，武器魔法改为“熔岩球” ※仅限能使用的武器类别,300,100,200,0,0,normal,Recluse
+7362100,Changes compatible armament's sorcery to Briars of Punishment at start of expedition,出擊時，武器魔法改為「責罰荊棘」 ※僅限能使用的武器類別,出击时，武器魔法改为“责罚荆棘” ※仅限能使用的武器类别,300,100,200,0,0,normal,Recluse
+7370300,Changes compatible armament's incantation to Wrath of Gold at start of expedition,出擊時，武器禱告改為「黃金之怒」 ※僅限能使用的武器類別,出击时，武器祷告改为“黄金之怒” ※仅限能使用的武器类别,300,100,200,0,0,normal,Revenant
+7370400,Changes compatible armament's incantation to Lightning Spear at start of expedition,出擊時，武器禱告改為「雷電槍」 ※僅限能使用的武器類別,出击时，武器祷告改为“雷电枪” ※仅限能使用的武器类别,300,100,200,0,0,normal,Revenant
+7370600,"Changes compatible armament's incantation to O, Flame! at start of expedition",出擊時，武器禱告改為「火焰啊！」 ※僅限能使用的武器類別,出击时，武器祷告改为“火焰啊！” ※仅限能使用的武器类别,300,100,200,0,0,normal,Revenant
+7370900,Changes compatible armament's incantation to Beast Claw at start of expedition,出擊時，武器禱告改為「獸爪」 ※僅限能使用的武器類別,出击时，武器祷告改为“兽爪” ※仅限能使用的武器类别,300,100,200,0,0,normal,Revenant
+7371500,Changes compatible armament's incantation to Dragonfire at start of expedition,出擊時，武器禱告改為「龍焰」 ※僅限能使用的武器類別,出击时，武器祷告改为“龙焰” ※仅限能使用的武器类别,300,100,200,0,0,normal,Revenant

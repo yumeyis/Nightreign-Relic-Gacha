@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-win/
+*.egg-info/
+
+# Build output
+build/
+dist/
+
+# Local, user-specific runtime files
+settings.json
+Backup/
+logs/
+*.vanilla.bak
+*.tmp
+
+# Local AI-assistant notes (kept out of the published repository)
+CLAUDE.md
+
+# Reference checkouts (e.g. Smithbox) are not part of this repository
+Reference/
+
+# Game files must never be committed
+regulation.bin
+*.sl2
+*.co2
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
