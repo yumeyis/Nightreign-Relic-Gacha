@@ -15,7 +15,7 @@
 ![UI: PySide6](https://img.shields.io/badge/UI-PySide6%20%2F%20Qt%206-41CD52?logo=qt&logoColor=white)
 ![Game: v1.03 + DLC](https://img.shields.io/badge/game%20data-v1.03%20%2B%20DLC-c9a45c)
 
-<img src="docs/images/screenshot-normal.png" alt="遺物詞條抽選：一般遺物與模擬結果" width="860">
+<img src="docs/images/zh-TW/screenshot-normal.png" alt="遺物詞條抽選：一般遺物與模擬結果" width="860">
 
 </div>
 
@@ -69,7 +69,7 @@
 
 | 詞條選擇視窗 | 深夜遺物與負面詞條 |
 |---|---|
-| <img src="docs/images/screenshot-picker.png" alt="詞條選擇視窗" width="420"> | <img src="docs/images/screenshot-deep.png" alt="深夜遺物模擬" width="420"> |
+| <img src="docs/images/zh-TW/screenshot-picker.png" alt="詞條選擇視窗" width="420"> | <img src="docs/images/zh-TW/screenshot-deep.png" alt="深夜遺物模擬" width="420"> |
 
 </details>
 

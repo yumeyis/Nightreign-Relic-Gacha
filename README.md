@@ -15,7 +15,7 @@ by writing the roll tables straight into the running game (like Smithbox's F5 pa
 ![UI: PySide6](https://img.shields.io/badge/UI-PySide6%20%2F%20Qt%206-41CD52?logo=qt&logoColor=white)
 ![Game: v1.03 + DLC](https://img.shields.io/badge/game%20data-v1.03%20%2B%20DLC-c9a45c)
 
-<img src="docs/images/screenshot-normal.png" alt="Relic selector — normal relic with simulation results" width="860">
+<img src="docs/images/en/screenshot-normal.png" alt="Relic selector — normal relic with simulation results" width="860">
 
 </div>
 
@@ -65,7 +65,7 @@ by writing the roll tables straight into the running game (like Smithbox's F5 pa
 
 | Effect picker | Deep of Night relic with curses |
 |---|---|
-| <img src="docs/images/screenshot-picker.png" alt="Effect picker dialog" width="420"> | <img src="docs/images/screenshot-deep.png" alt="Deep relic simulation" width="420"> |
+| <img src="docs/images/en/screenshot-picker.png" alt="Effect picker dialog" width="420"> | <img src="docs/images/en/screenshot-deep.png" alt="Deep relic simulation" width="420"> |
 
 </details>
 
