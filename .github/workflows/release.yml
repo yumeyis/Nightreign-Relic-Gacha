@@ -38,7 +38,7 @@ jobs:
           python tools/build_windows.py
           mkdir -p out
           mv dist/NightreignRelicGacha-win64.zip "out/NightreignRelicGacha-${GITHUB_REF_NAME}-win64.zip"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: portable
           path: out/*
@@ -68,7 +68,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force out | Out-Null
           Move-Item dist\RelicGacha.exe "out\NightreignRelicGacha-$env:GITHUB_REF_NAME-win64.exe"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: exe
           path: out/*
