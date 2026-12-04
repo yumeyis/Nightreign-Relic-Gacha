@@ -42,7 +42,7 @@ by writing the roll tables straight into the running game (like Smithbox's F5 pa
 - **Effect picker** for normal and Deep of Night relics — search by Traditional Chinese, English, Simplified Chinese or ID,
   filter by hero; conflicting effects are greyed out with the reason.
 - **English / 繁體中文 interface** — follows the system language on first start (English when it cannot be
-  determined), switchable from the language box next to the effect filters; the choice is remembered in
+  determined), switchable from the language box in the top-right corner; the choice is remembered in
   `settings.json`. Effect names follow the interface language.
 - **Instant legality check** against the game's rules (rollable pool, duplicate IDs, compatibility groups, curse rules,
   per-source availability, DLC) and a preview of the **in-game display order**. Once your `regulation.bin` is loaded,
@@ -81,9 +81,8 @@ by writing the roll tables straight into the running game (like Smithbox's F5 pa
    Verify downloads with `SHA256SUMS.txt`. The files are not code-signed, so Windows SmartScreen may show
    *"Windows protected your PC"* — choose *More info → Run anyway*.
 2. Start the app.
-3. The *寫入 (Write)* tab detects the game's `Game\regulation.bin` — press **載入 (Load)**.
-4. Choose effects → check **✓ 合法 (legal)** → **模擬結果 (Simulate)** → **寫入遊戲記憶體 (Write to game memory)**
-   or **匯出 (Export)**.
+3. The *Write* tab detects the game's `Game\regulation.bin` — press **Load**.
+4. Choose effects → check **✓ Legal** → **▶ Simulate** → **⚡ Write to game memory (live)** or **💾 Export**.
 5. Buy Scenic Flatstones / finish an expedition and enjoy your relic. Restart the game to undo live changes.
 
 | Single exe | Portable folder | Purpose |
@@ -97,8 +96,8 @@ Startup errors are written to `logs\error.log` (next to the exe, or `app\logs\` 
 
 > [!NOTE]
 > Live writing needs the game started **without EAC** and loaded into the Roundtable Hold. The tool checks the
-> EAC service and process list first and **refuses to touch the game while EAC is running** (see *遊戲&EAC狀態偵測 /
-> Game & EAC status* or `regtool eac` for the diagnosis). If you get `OpenProcess failed`, run the launcher as administrator.
+> EAC service and process list first and **refuses to touch the game while EAC is running** (see *Game & EAC status*
+> or `regtool eac` for the diagnosis). If you get `OpenProcess failed`, run the launcher as administrator.
 
 ## Usage
 
@@ -108,7 +107,7 @@ Startup errors are written to `logs\error.log` (next to the exe, or `app\logs\` 
 3. **Choose scopes** — shop (1.03 / 1.02 pool), expedition rewards, deep relics (1.02 A+B / 1.03 A+C).
 4. **Simulate** to see the outcome for every relic size or deep template.
 5. **Write**:
-   - **Live** — patches the running game's memory. Restart the game (or press *Restore*) to undo.
+   - **Live** — patches the running game's memory. Restart the game (or press *Restore game memory*) to undo.
    - **Export** — saves a modded `regulation.bin`; load it with a mod loader such as me3 instead of overwriting the game file.
 6. **Backups** — before the first write of each session the tool copies `Game\regulation.bin` and
    `%APPDATA%\Nightreign` to `Backup\<timestamp>\` next to the launcher (with a SHA-256 manifest). Use *Back up now*
