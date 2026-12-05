@@ -12,6 +12,7 @@ from pathlib import Path
 from . import backup as bk
 from . import savefile
 from .audit import audit_save, load_relic_index
+from .categories import GROUPS as CATEGORY_GROUPS
 from . import i18n
 from .i18n import t
 from .param import AttachEffectTableParam, ParamError
@@ -375,8 +376,9 @@ class RelicService:
             except ServiceError as e:
                 info = f"⚠ {e}"
         keys = ("id", "name_zh_tw", "name_en", "name_zh_cn", "compatibilityId", "sortId", "pools",
-                "isCurse", "needsCurse", "heroes")
+                "isCurse", "needsCurse", "heroes", "categories")
         return {"effects": [{k: e[k] for k in keys} for e in self.idx.values()],
+                "categoryGroups": [[t(g), [[k, t(label)] for k, label in items]] for g, items in CATEGORY_GROUPS],
                 "groups": {g: t(v[1]) for g, v in FAMILY_GROUPS.items()},
                 "normalGroups": NORMAL_GROUPS, "deepGroups": DEEP_GROUPS,
                 "settings": self.settings, "baseInfo": info, "baseLoaded": self._base is not None,

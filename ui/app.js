@@ -9,7 +9,7 @@ const HEROES = [
 const slotInfo = (mode, i) => mode === "normal" ? [t("細膩／端正／遼闊都會有"), t("端正／遼闊會有"), t("只有遼闊會有")][i] : "";
 
 const S = {
-  effects: [], idx: new Map(), mode: "normal", dlc: true, lang: "en", catalog: {}, hero: "",
+  effects: [], idx: new Map(), mode: "normal", dlc: true, lang: "en", catalog: {}, hero: "", categoryGroups: [],
   slots: [null, null, null], curses: [null, null, null],
   groups: { shop103: true, shop102: true, reward: true, deep102: true, deep103: true },
   groupLabels: {}, normalGroups: [], deepGroups: [],
@@ -25,7 +25,7 @@ function t(text, params) {
 }
 
 const DYNAMIC_CONTAINERS = new Set([
-  "slots", "checks", "order", "groups", "hero", "preset-select", "lang",
+  "slots", "checks", "order", "groups", "preset-select", "lang",
   "messages", "backup-info", "backup-list", "base-info", "live-hint", "audit", "save-files",
   "verdict", "base-badge", "disc-title", "disc-text", "disc-short",
   "confirm-title", "confirm-msg",
@@ -121,6 +121,8 @@ const nameOf = (e) => (e && (S.lang === "en" ? (e.name_en || e.name_zh_tw) : (e.
 const otherName = (e) => (S.lang === "en" ? e.name_zh_tw : e.name_en) || "";
 const heroName = (h) => (S.lang === "en" ? h : (HEROES.find((x) => x[0] === h) || [h, h])[1]);
 const isHeroEffect = (e) => e.heroes.length > 0 && e.heroes.length < 10;
+// Nightfarer filter: "" = all, "_common" = effects every Nightfarer can roll, else that Nightfarer's effects
+const heroMatch = (e, hero) => !hero || (hero === "_common" ? !isHeroEffect(e) : e.heroes.length < 10 && e.heroes.includes(hero));
 const heroTag = (e) => isHeroEffect(e) ? e.heroes.map(heroName).join("/") : "";
 
 function positivePool() {
@@ -156,9 +158,10 @@ function conflictReason(e, skip) {
 }
 
 // ------------------------------------------------------------------ combo box
-function combo({ value, placeholder, options, onPick, showPoolFilter = false }) {
+// showHeroFilter: Nightfarer filter (S.hero, kept across pickers) next to the category filter
+function combo({ value, placeholder, options, onPick, showPoolFilter = false, showHeroFilter = false }) {
   const box = el("div", { class: "combo" });
-  let open = false, active = 0, poolFilter = "all", input, list, countEl, onOutside = null;
+  let open = false, active = 0, poolFilter = "all", catFilter = "", catOpts = [], input, list, countEl, onOutside = null;
   const cur = value !== null ? S.idx.get(value) : null;
 
   const closed = () => el("div", {
@@ -175,6 +178,7 @@ function combo({ value, placeholder, options, onPick, showPoolFilter = false }) 
     if (open) return;
     open = true;
     poolFilter = "all";
+    catFilter = "";
     box.replaceChildren();
     input = el("input", { placeholder: t("搜尋名稱、英文、ID 或空白分隔多關鍵字…") });
     const searchClear = el("button", {
@@ -185,6 +189,35 @@ function combo({ value, placeholder, options, onPick, showPoolFilter = false }) 
 
     const chips = [];
     const ddBar = el("div", { class: "dd-bar" });
+    const ddLeft = el("div", { class: "dd-left" });
+    if (showHeroFilter) {
+      const heroSel = el("select", {
+        class: "cat-sel", title: t("角色"),
+        onchange: (ev) => { S.hero = ev.target.value; active = 0; render(); input.focus(); },
+      }, el("option", { value: "" }, t("全部角色")),
+      el("option", { value: "_common" }, t("通用詞條")),
+      ...HEROES.map(([en]) => el("option", { value: en }, t("【{hero}】專屬", { hero: heroName(en) }))));
+      heroSel.value = S.hero;
+      ddLeft.append(heroSel);
+    }
+    // category filter: only categories that have an effect in this picker; counts follow the other filters
+    const all = options();
+    const present = new Set(all.flatMap(({ e }) => e.categories || []));
+    catOpts = [];
+    const groups = S.categoryGroups.map(([group, items]) => {
+      const opts = items.filter(([key]) => present.has(key)).map(([key, label]) => {
+        const o = el("option", { value: key }, label);
+        catOpts.push([key, label, o]);
+        return o;
+      });
+      return opts.length ? el("optgroup", { label: group }, ...opts) : null;
+    }).filter(Boolean);
+    const catSel = el("select", {
+      class: "cat-sel", title: t("分類"),
+      onchange: (ev) => { catFilter = ev.target.value; active = 0; render(); input.focus(); },
+    }, el("option", { value: "" }, t("全部分類")), ...groups);
+    ddLeft.append(catSel);
+    ddBar.append(ddLeft);
     if (showPoolFilter) {
       const chipWrap = el("div", { class: "dd-chips" });
       for (const [key, label] of [["all", t("全部")], ["a", t("A池·需詛咒")], ["bc", t("B/C池")]]) {
@@ -201,7 +234,7 @@ function combo({ value, placeholder, options, onPick, showPoolFilter = false }) 
         chips.push([key, chip]);
         chipWrap.append(chip);
       }
-      ddBar.append(chipWrap);
+      ddLeft.append(chipWrap);
     }
     countEl = el("span", {});
     ddBar.append(countEl);
@@ -240,9 +273,16 @@ function combo({ value, placeholder, options, onPick, showPoolFilter = false }) 
   }
   function render() {
     const tokens = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const rows = options().filter(({ e }) => {
+    const base = options().filter(({ e }) => {
       if (poolFilter === "a" && !e.needsCurse) return false;
       if (poolFilter === "bc" && e.needsCurse) return false;
+      return !showHeroFilter || heroMatch(e, S.hero);
+    });
+    for (const [key, label, o] of catOpts) {
+      o.textContent = `${label} (${base.filter(({ e }) => (e.categories || []).includes(key)).length})`;
+    }
+    const rows = base.filter(({ e }) => {
+      if (catFilter && !(e.categories || []).includes(catFilter)) return false;
       if (!tokens.length) return true;
       const hay = `${e.id} ${e.name_zh_tw || ""} ${e.name_en || ""} ${e.name_zh_cn || ""}`.toLowerCase();
       return tokens.every((tok) => hay.includes(tok));
@@ -272,7 +312,6 @@ function effectTags(e) {
 
 function slotOptions(i) {
   return () => positivePool()
-    .filter((e) => !S.hero || (S.hero === "_common" ? !isHeroEffect(e) : e.heroes.length < 10 && e.heroes.includes(S.hero)))
     .map((e) => ({ e, reason: conflictReason(e, { kind: "slot", i }), tags: effectTags(e) }));
 }
 function curseOptions(i) {
@@ -351,16 +390,6 @@ async function deletePreset() {
 }
 
 // ------------------------------------------------------------------ render
-function renderHeroSelect() {
-  const heroSel = $("#hero");
-  heroSel.replaceChildren(
-    el("option", { value: "" }, t("全部角色")),
-    el("option", { value: "_common" }, t("通用詞條")),
-    ...HEROES.map(([en]) => el("option", { value: en }, t("【{hero}】專屬", { hero: heroName(en) })))
-  );
-  heroSel.value = S.hero;
-}
-
 function renderSlots() {
   const wrap = $("#slots");
   wrap.replaceChildren();
@@ -376,7 +405,7 @@ function renderSlots() {
           el("button", { title: t("往下移（降低優先順序）"), disabled: i === 2, onclick: () => swap(i, i + 1) }, "↓"))),
       combo({
         value: id, placeholder: t("選擇{title}", { title }), options: slotOptions(i),
-        showPoolFilter: S.mode === "deep",
+        showPoolFilter: S.mode === "deep", showHeroFilter: true,
         onPick: (v) => { S.slots[i] = v; if (v !== null && !S.idx.get(v).needsCurse) S.curses[i] = null; changed(); },
       }));
     // empty slots only offer a curse once something is chosen (keeps the empty deep form uncluttered)
@@ -694,11 +723,11 @@ async function switchLanguage(code) {
     S.lang = d.language;
     S.catalog = d.catalog || {};
     S.groupLabels = d.groups;
+    S.categoryGroups = d.categoryGroups || [];
     S.baseLoaded = Boolean(d.baseLoaded);
     applyStaticTranslations();
     $("#base-info").textContent = d.baseInfo || t("尚未載入。即時寫入與匯出需要原版 regulation.bin（遊戲資料夾 Game\\regulation.bin）。");
     updateBaseBadge();
-    renderHeroSelect();
     renderPresets();
     renderBackup(d.backup);
     setupDisclaimer(d.disclaimer);
@@ -727,6 +756,7 @@ async function init() {
   S.lang = d.language; S.catalog = d.catalog || {};
   applyStaticTranslations();
   S.effects = d.effects; S.idx = new Map(d.effects.map((e) => [e.id, e]));
+  S.categoryGroups = d.categoryGroups || [];
   S.groupLabels = d.groups; S.normalGroups = d.normalGroups; S.deepGroups = d.deepGroups;
   S.presets = d.settings.presets || [];
   S.baseLoaded = Boolean(d.baseLoaded);
@@ -736,9 +766,7 @@ async function init() {
   $("#base-info").textContent = d.baseInfo || t("尚未載入。即時寫入與匯出需要原版 regulation.bin（遊戲資料夾 Game\\regulation.bin）。");
   updateBaseBadge();
 
-  renderHeroSelect();
   $("#lang").replaceChildren(...Object.entries(d.languages).map(([code, label]) => el("option", { value: code, selected: code === S.lang }, label)));
-  $("#hero").onchange = (ev) => { S.hero = ev.target.value; };
   $("#lang").onchange = (ev) => switchLanguage(ev.target.value);
   $("#dlc").onchange = (ev) => { S.dlc = ev.target.checked; changed(); };
 

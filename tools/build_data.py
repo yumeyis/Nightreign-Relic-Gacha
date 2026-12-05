@@ -12,10 +12,14 @@ is the field current Smithbox calls `effectSortId` (the sort key). Here it is ex
 import csv
 import json
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from nrrelic.categories import classify  # noqa: E402
+
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data"
 LANGS = {"en": "en_US", "zh_tw": "zh_TW", "zh_cn": "zh_CN"}
@@ -154,6 +158,7 @@ def main():
             "needsCurse": eid in pool_sets["deepA"] and not deep_free,
             "pools": pools,
             "heroes": [h for h in HEROES if r.get(f"allow{h}") == "1"],
+            "categories": classify(names["zh_tw"], not pools, eid in pool_sets["curse"]),   # see nrrelic/categories.py
         })
     effects.sort(key=lambda e: e["id"])
 
@@ -176,11 +181,12 @@ def main():
     with open(OUT / "effects.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["id", "name_en", "name_zh_tw", "name_zh_cn", "compatibilityId", "sortId",
-                    "exclusivityId", "isCurse", "needsCurse", "pools", "heroes"])
+                    "exclusivityId", "isCurse", "needsCurse", "pools", "heroes", "categories"])
         for x in effects:
             w.writerow([x["id"], x["name_en"], x["name_zh_tw"], x["name_zh_cn"], x["compatibilityId"],
                         x["sortId"], x["exclusivityId"], int(x["isCurse"]), int(x["needsCurse"]),
-                        " ".join(x["pools"]), " ".join(x["heroes"]) if len(x["heroes"]) < 10 else "All"])
+                        " ".join(x["pools"]), " ".join(x["heroes"]) if len(x["heroes"]) < 10 else "All",
+                        " ".join(x["categories"])])
 
     print(f"relics: {len(relics)}  effects: {len(effects)}  tables: {len(pools_out)}")
     for k, s in pool_sets.items():

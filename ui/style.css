@@ -98,6 +98,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, .combo .sel:foc
 .combo .dd-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 9px;
   background: #151519; border-bottom: 1px solid #24242b; font-size: 11px; color: var(--dim); flex-wrap: wrap; }
 .combo .dd-chips { display: flex; gap: 4px; }
+.combo .dd-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.combo .cat-sel { padding: 2px 6px; font-size: 11px; max-width: 220px; }
 .combo .chip { padding: 2px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--line); background: transparent; color: var(--dim); }
 .combo .chip.on { background: #3a2f17; border-color: var(--gold); color: var(--gold2); }
 .combo .list { max-height: 320px; overflow: auto; }

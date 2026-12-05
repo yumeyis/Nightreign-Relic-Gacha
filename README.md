@@ -40,7 +40,8 @@ by writing the roll tables straight into the running game (like Smithbox's F5 pa
 ## Features
 
 - **Effect picker** for normal and Deep of Night relics — search by Traditional Chinese, English, Simplified Chinese or ID,
-  filter by hero; conflicting effects are greyed out with the reason.
+  filter by hero and by category (Attributes, Attack Power, Starting Armament, …) at the same time; conflicting
+  effects are greyed out with the reason.
 - **English / 繁體中文 interface** — follows the system language on first start (English when it cannot be
   determined), switchable from the language box in the top-right corner; the choice is remembered in
   `settings.json`. Effect names follow the interface language.

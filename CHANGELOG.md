@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+- The Nightfarer filter moved from the toolbar into the effect picker; the choice is kept for the next picker.
+
 ### Added
 - *Save check* tab (desktop and browser UI): reads `NR0000.sl2` / `.co2` read-only and lists the illegal relics of
   every character slot — invalid / collection-record relic IDs, unknown effects, effects outside the relic's pool,
@@ -13,6 +16,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   row, modified unique relics and duplicate unique relics (2070 only as a warning). Sold-relic leftovers are skipped.
 - `docs/save-audit.md`: save format, the checks, and research on what else can make a relic illegal.
 - `data/relics.json` is bundled in the portable zip and the single exe (used by the save check).
+- Effect picker (desktop and browser UI): category filter modeled on the in-game relic filter — General tabs
+  (Attributes, Attack Power, …, Starting Item (Tear), Team Members), character- / armament-specific with all 32
+  armament types, demerits, plus "unique relics only" — side by side with the Nightfarer filter; both combine with
+  the search text, and the category counts follow the Nightfarer / pool filter. The General tabs use the entries
+  captured from the game; the remaining families are inferred from the effect name (`nrrelic/categories.py`,
+  stored as `categories` in `data/effects.json`).
 
 ## [1.0.0] - 2026-12-04
 

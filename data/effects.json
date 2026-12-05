@@ -22,6 +22,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration",
+   "unique"
   ]
  },
  {
@@ -47,6 +51,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack",
+   "unique"
   ]
  },
  {
@@ -72,6 +80,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack",
+   "unique"
   ]
  },
  {
@@ -88,6 +100,10 @@
   "pools": [],
   "heroes": [
    "Wylder"
+  ],
+  "categories": [
+   "character",
+   "unique"
   ]
  },
  {
@@ -104,6 +120,10 @@
   "pools": [],
   "heroes": [
    "Wylder"
+  ],
+  "categories": [
+   "character",
+   "unique"
   ]
  },
  {
@@ -120,6 +140,10 @@
   "pools": [],
   "heroes": [
    "Guardian"
+  ],
+  "categories": [
+   "character",
+   "unique"
   ]
  },
  {
@@ -136,6 +160,10 @@
   "pools": [],
   "heroes": [
    "Revenant"
+  ],
+  "categories": [
+   "character",
+   "unique"
   ]
  },
  {
@@ -152,6 +180,10 @@
   "pools": [],
   "heroes": [
    "Recluse"
+  ],
+  "categories": [
+   "character",
+   "unique"
   ]
  },
  {
@@ -168,6 +200,10 @@
   "pools": [],
   "heroes": [
    "Scholar"
+  ],
+  "categories": [
+   "character",
+   "unique"
   ]
  },
  {
@@ -193,6 +229,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack",
+   "unique"
   ]
  },
  {
@@ -220,6 +260,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -247,6 +290,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -274,6 +320,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -301,6 +350,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -328,6 +380,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -355,6 +410,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -382,6 +440,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -409,6 +470,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -436,6 +500,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -463,6 +530,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -490,6 +560,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -517,6 +590,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -544,6 +620,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -571,6 +650,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -598,6 +680,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -625,6 +710,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -652,6 +740,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -679,6 +770,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -707,6 +801,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance"
   ]
  },
  {
@@ -732,6 +829,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance",
+   "unique"
   ]
  },
  {
@@ -760,6 +861,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance"
   ]
  },
  {
@@ -785,6 +889,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance",
+   "unique"
   ]
  },
  {
@@ -813,6 +921,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance"
   ]
  },
  {
@@ -838,6 +949,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance",
+   "unique"
   ]
  },
  {
@@ -866,6 +981,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance"
   ]
  },
  {
@@ -891,6 +1009,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance",
+   "unique"
   ]
  },
  {
@@ -919,6 +1041,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance"
   ]
  },
  {
@@ -944,6 +1069,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance",
+   "unique"
   ]
  },
  {
@@ -972,6 +1101,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance"
   ]
  },
  {
@@ -997,6 +1129,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance",
+   "unique"
   ]
  },
  {
@@ -1025,6 +1161,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance"
   ]
  },
  {
@@ -1050,6 +1189,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance",
+   "unique"
   ]
  },
  {
@@ -1077,6 +1220,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration"
   ]
  },
  {
@@ -1104,6 +1250,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration"
   ]
  },
  {
@@ -1132,6 +1281,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration"
   ]
  },
  {
@@ -1159,6 +1311,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "skill"
   ]
  },
  {
@@ -1186,6 +1341,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "skill"
   ]
  },
  {
@@ -1213,6 +1371,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -1240,6 +1401,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -1268,6 +1432,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration"
   ]
  },
  {
@@ -1295,6 +1462,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -1322,6 +1492,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -1350,6 +1523,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -1378,6 +1554,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -1406,6 +1585,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -1434,6 +1616,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -1462,6 +1647,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -1490,6 +1678,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -1518,6 +1709,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -1546,6 +1740,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -1573,6 +1770,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "skill"
   ]
  },
  {
@@ -1600,6 +1800,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration"
   ]
  },
  {
@@ -1627,6 +1830,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action"
   ]
  },
  {
@@ -1654,6 +1860,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action"
   ]
  },
  {
@@ -1681,6 +1890,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action"
   ]
  },
  {
@@ -1708,6 +1920,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action"
   ]
  },
  {
@@ -1735,6 +1950,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action"
   ]
  },
  {
@@ -1762,6 +1980,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action"
   ]
  },
  {
@@ -1781,6 +2002,9 @@
   ],
   "heroes": [
    "Wylder"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -1800,6 +2024,9 @@
   ],
   "heroes": [
    "Guardian"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -1819,6 +2046,9 @@
   ],
   "heroes": [
    "Ironeye"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -1838,6 +2068,9 @@
   ],
   "heroes": [
    "Duchess"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -1857,6 +2090,9 @@
   ],
   "heroes": [
    "Raider"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -1876,6 +2112,9 @@
   ],
   "heroes": [
    "Revenant"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -1895,6 +2134,9 @@
   ],
   "heroes": [
    "Recluse"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -1914,6 +2156,9 @@
   ],
   "heroes": [
    "Executor"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -1932,6 +2177,9 @@
   ],
   "heroes": [
    "Scholar"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -1950,6 +2198,9 @@
   ],
   "heroes": [
    "Undertaker"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -1978,6 +2229,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action"
   ]
  },
  {
@@ -2005,6 +2259,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action"
   ]
  },
  {
@@ -2033,6 +2290,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action"
   ]
  },
  {
@@ -2060,6 +2320,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action"
   ]
  },
  {
@@ -2087,6 +2350,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -2114,6 +2380,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -2141,6 +2410,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -2169,6 +2441,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration"
   ]
  },
  {
@@ -2197,6 +2472,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -2224,6 +2502,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -2251,6 +2532,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -2278,6 +2562,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -2305,6 +2592,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -2333,6 +2623,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -2360,6 +2653,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -2387,6 +2683,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -2415,6 +2714,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -2442,6 +2744,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -2469,6 +2774,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -2497,6 +2805,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -2524,6 +2835,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -2551,6 +2865,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -2579,6 +2896,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration"
   ]
  },
  {
@@ -2607,6 +2927,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -2635,6 +2958,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -2663,6 +2989,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -2691,6 +3020,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -2719,6 +3051,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -2747,6 +3082,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -2775,6 +3113,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -2803,6 +3144,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -2831,6 +3175,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -2859,6 +3206,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -2887,6 +3237,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -2915,6 +3268,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -2943,6 +3299,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -2971,6 +3330,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -2999,6 +3361,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -3027,6 +3392,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -3055,6 +3423,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -3083,6 +3454,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -3111,6 +3485,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -3139,6 +3516,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -3167,6 +3547,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -3195,6 +3578,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -3223,6 +3609,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_tear"
   ]
  },
  {
@@ -3251,6 +3640,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -3279,6 +3671,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -3307,6 +3702,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -3335,6 +3733,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -3363,6 +3764,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -3391,6 +3795,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -3420,6 +3827,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:dagger"
   ]
  },
  {
@@ -3449,6 +3860,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:straight_sword"
   ]
  },
  {
@@ -3478,6 +3893,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:greatsword"
   ]
  },
  {
@@ -3507,6 +3926,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:colossal_sword"
   ]
  },
  {
@@ -3536,6 +3959,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:curved_sword"
   ]
  },
  {
@@ -3565,6 +3992,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:curved_greatsword"
   ]
  },
  {
@@ -3594,6 +4025,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:katana"
   ]
  },
  {
@@ -3623,6 +4058,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:twinblade"
   ]
  },
  {
@@ -3652,6 +4091,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:thrusting_sword"
   ]
  },
  {
@@ -3681,6 +4124,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:heavy_thrusting_sword"
   ]
  },
  {
@@ -3710,6 +4157,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:axe"
   ]
  },
  {
@@ -3739,6 +4190,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:greataxe"
   ]
  },
  {
@@ -3768,6 +4223,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:hammer"
   ]
  },
  {
@@ -3797,6 +4256,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:great_hammer"
   ]
  },
  {
@@ -3826,6 +4289,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:flail"
   ]
  },
  {
@@ -3855,6 +4322,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:spear"
   ]
  },
  {
@@ -3884,6 +4355,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:great_spear"
   ]
  },
  {
@@ -3913,6 +4388,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:halberd"
   ]
  },
  {
@@ -3942,6 +4421,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:reaper"
   ]
  },
  {
@@ -3971,6 +4454,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:fist"
   ]
  },
  {
@@ -4000,6 +4487,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:claw"
   ]
  },
  {
@@ -4029,6 +4520,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:whip"
   ]
  },
  {
@@ -4058,6 +4553,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:colossal_weapon"
   ]
  },
  {
@@ -4087,6 +4586,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:bow"
   ]
  },
  {
@@ -4116,6 +4619,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:greatbow"
   ]
  },
  {
@@ -4145,6 +4652,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:crossbow"
   ]
  },
  {
@@ -4174,6 +4685,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:ballista"
   ]
  },
  {
@@ -4203,6 +4718,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:small_shield"
   ]
  },
  {
@@ -4232,6 +4751,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:medium_shield"
   ]
  },
  {
@@ -4261,6 +4784,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:greatshield"
   ]
  },
  {
@@ -4290,6 +4817,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:staff"
   ]
  },
  {
@@ -4319,6 +4850,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:seal"
   ]
  },
  {
@@ -4344,6 +4879,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "unique"
   ]
  },
  {
@@ -4363,6 +4902,9 @@
   ],
   "heroes": [
    "Wylder"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4382,6 +4924,9 @@
   ],
   "heroes": [
    "Wylder"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4401,6 +4946,9 @@
   ],
   "heroes": [
    "Guardian"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4420,6 +4968,9 @@
   ],
   "heroes": [
    "Guardian"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4439,6 +4990,9 @@
   ],
   "heroes": [
    "Ironeye"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4458,6 +5012,9 @@
   ],
   "heroes": [
    "Ironeye"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4477,6 +5034,9 @@
   ],
   "heroes": [
    "Duchess"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4496,6 +5056,9 @@
   ],
   "heroes": [
    "Duchess"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4515,6 +5078,9 @@
   ],
   "heroes": [
    "Raider"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4534,6 +5100,9 @@
   ],
   "heroes": [
    "Raider"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4553,6 +5122,9 @@
   ],
   "heroes": [
    "Revenant"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4572,6 +5144,9 @@
   ],
   "heroes": [
    "Revenant"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4591,6 +5166,9 @@
   ],
   "heroes": [
    "Recluse"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4610,6 +5188,9 @@
   ],
   "heroes": [
    "Recluse"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4629,6 +5210,9 @@
   ],
   "heroes": [
    "Executor"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4648,6 +5232,9 @@
   ],
   "heroes": [
    "Executor"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4666,6 +5253,9 @@
   ],
   "heroes": [
    "Scholar"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4684,6 +5274,9 @@
   ],
   "heroes": [
    "Scholar"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4702,6 +5295,9 @@
   ],
   "heroes": [
    "Undertaker"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4720,6 +5316,9 @@
   ],
   "heroes": [
    "Undertaker"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -4747,6 +5346,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_negation"
   ]
  },
  {
@@ -4774,6 +5376,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_negation"
   ]
  },
  {
@@ -4801,6 +5406,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_negation"
   ]
  },
  {
@@ -4828,6 +5436,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_negation"
   ]
  },
  {
@@ -4855,6 +5466,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_negation"
   ]
  },
  {
@@ -4882,6 +5496,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_negation"
   ]
  },
  {
@@ -4909,6 +5526,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_negation"
   ]
  },
  {
@@ -4936,6 +5556,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_attributes"
   ]
  },
  {
@@ -4963,6 +5586,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_attributes"
   ]
  },
  {
@@ -4990,6 +5616,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_attributes"
   ]
  },
  {
@@ -5017,6 +5646,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_attributes"
   ]
  },
  {
@@ -5044,6 +5676,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_attributes"
   ]
  },
  {
@@ -5071,6 +5706,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_action"
   ]
  },
  {
@@ -5098,6 +5736,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_action"
   ]
  },
  {
@@ -5125,6 +5766,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_action"
   ]
  },
  {
@@ -5152,6 +5796,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_attributes"
   ]
  },
  {
@@ -5179,6 +5826,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_attributes"
   ]
  },
  {
@@ -5206,6 +5856,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_negation"
   ]
  },
  {
@@ -5233,6 +5886,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_negation"
   ]
  },
  {
@@ -5260,6 +5916,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_negation"
   ]
  },
  {
@@ -5287,6 +5946,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_action"
   ]
  },
  {
@@ -5314,6 +5976,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_action"
   ]
  },
  {
@@ -5341,6 +6006,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_action"
   ]
  },
  {
@@ -5368,6 +6036,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "demerit_attributes"
   ]
  },
  {
@@ -5396,6 +6067,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5424,6 +6098,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5452,6 +6129,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5477,6 +6157,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes",
+   "unique"
   ]
  },
  {
@@ -5505,6 +6189,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5533,6 +6220,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5561,6 +6251,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5586,6 +6279,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes",
+   "unique"
   ]
  },
  {
@@ -5614,6 +6311,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5642,6 +6342,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5670,6 +6373,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5695,6 +6401,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes",
+   "unique"
   ]
  },
  {
@@ -5723,6 +6433,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5751,6 +6464,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5779,6 +6495,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5807,6 +6526,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5835,6 +6557,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5863,6 +6588,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5891,6 +6619,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5919,6 +6650,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5947,6 +6681,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -5975,6 +6712,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -6003,6 +6743,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -6031,6 +6774,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -6059,6 +6805,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -6087,6 +6836,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -6115,6 +6867,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -6143,6 +6898,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "skill"
   ]
  },
  {
@@ -6171,6 +6929,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "skill"
   ]
  },
  {
@@ -6199,6 +6960,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "skill"
   ]
  },
  {
@@ -6227,6 +6991,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "skill"
   ]
  },
  {
@@ -6255,6 +7022,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "skill"
   ]
  },
  {
@@ -6283,6 +7053,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "skill"
   ]
  },
  {
@@ -6311,6 +7084,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -6339,6 +7115,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -6369,6 +7148,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -6394,6 +7176,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration",
+   "unique"
   ]
  },
  {
@@ -6422,6 +7208,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -6450,6 +7239,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -6480,6 +7272,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -6505,6 +7300,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack",
+   "unique"
   ]
  },
  {
@@ -6533,6 +7332,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -6561,6 +7363,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -6591,6 +7396,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -6619,6 +7427,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -6647,6 +7458,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -6677,6 +7491,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -6705,6 +7522,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -6733,6 +7553,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -6763,6 +7586,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -6791,6 +7617,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -6819,6 +7648,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -6849,6 +7681,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -6879,6 +7714,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -6909,6 +7747,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -6939,6 +7780,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -6969,6 +7813,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -6999,6 +7846,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance"
   ]
  },
  {
@@ -7029,6 +7879,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance"
   ]
  },
  {
@@ -7059,6 +7912,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance"
   ]
  },
  {
@@ -7089,6 +7945,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance"
   ]
  },
  {
@@ -7119,6 +7978,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance"
   ]
  },
  {
@@ -7149,6 +8011,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance"
   ]
  },
  {
@@ -7179,6 +8044,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "resistance"
   ]
  },
  {
@@ -7209,6 +8077,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration"
   ]
  },
  {
@@ -7237,6 +8108,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -7262,6 +8136,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack",
+   "unique"
   ]
  },
  {
@@ -7290,6 +8168,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -7315,6 +8196,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack",
+   "unique"
   ]
  },
  {
@@ -7340,6 +8225,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation",
+   "unique"
   ]
  },
  {
@@ -7365,6 +8254,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation",
+   "unique"
   ]
  },
  {
@@ -7390,6 +8283,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "sorcery",
+   "unique"
   ]
  },
  {
@@ -7415,6 +8312,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration",
+   "unique"
   ]
  },
  {
@@ -7440,6 +8341,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack",
+   "unique"
   ]
  },
  {
@@ -7465,6 +8370,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack",
+   "unique"
   ]
  },
  {
@@ -7495,6 +8404,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "team"
   ]
  },
  {
@@ -7514,6 +8426,9 @@
   ],
   "heroes": [
    "Wylder"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -7533,6 +8448,9 @@
   ],
   "heroes": [
    "Duchess"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -7552,6 +8470,9 @@
   ],
   "heroes": [
    "Revenant"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -7571,6 +8492,9 @@
   ],
   "heroes": [
    "Guardian"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -7590,6 +8514,9 @@
   ],
   "heroes": [
    "Revenant"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -7609,6 +8536,9 @@
   ],
   "heroes": [
    "Guardian"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -7628,6 +8558,9 @@
   ],
   "heroes": [
    "Executor"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -7647,6 +8580,9 @@
   ],
   "heroes": [
    "Guardian"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -7677,6 +8613,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration"
   ]
  },
  {
@@ -7707,6 +8646,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -7726,6 +8668,9 @@
   ],
   "heroes": [
    "Wylder"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -7754,6 +8699,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "environment"
   ]
  },
  {
@@ -7784,6 +8732,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration"
   ]
  },
  {
@@ -7814,6 +8765,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "skill"
   ]
  },
  {
@@ -7844,6 +8798,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action"
   ]
  },
  {
@@ -7874,6 +8831,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "skill"
   ]
  },
  {
@@ -7904,6 +8864,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -7923,6 +8886,9 @@
   ],
   "heroes": [
    "Revenant"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -7942,6 +8908,9 @@
   ],
   "heroes": [
    "Raider"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -7961,6 +8930,9 @@
   ],
   "heroes": [
    "Duchess"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -7991,6 +8963,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action"
   ]
  },
  {
@@ -8019,6 +8994,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -8038,6 +9016,9 @@
   ],
   "heroes": [
    "Wylder"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8057,6 +9038,9 @@
   ],
   "heroes": [
    "Duchess"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8076,6 +9060,9 @@
   ],
   "heroes": [
    "Recluse"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8095,6 +9082,9 @@
   ],
   "heroes": [
    "Recluse"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8114,6 +9104,9 @@
   ],
   "heroes": [
    "Wylder"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8133,6 +9126,9 @@
   ],
   "heroes": [
    "Guardian"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8152,6 +9148,9 @@
   ],
   "heroes": [
    "Recluse"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8171,6 +9170,9 @@
   ],
   "heroes": [
    "Executor"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8190,6 +9192,9 @@
   ],
   "heroes": [
    "Executor"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8209,6 +9214,9 @@
   ],
   "heroes": [
    "Ironeye"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8228,6 +9236,9 @@
   ],
   "heroes": [
    "Ironeye"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8258,6 +9269,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration"
   ]
  },
  {
@@ -8283,6 +9297,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action",
+   "unique"
   ]
  },
  {
@@ -8308,6 +9326,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action",
+   "unique"
   ]
  },
  {
@@ -8333,6 +9355,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration",
+   "unique"
   ]
  },
  {
@@ -8358,6 +9384,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration",
+   "unique"
   ]
  },
  {
@@ -8383,6 +9413,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action",
+   "unique"
   ]
  },
  {
@@ -8408,6 +9442,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack",
+   "unique"
   ]
  },
  {
@@ -8433,6 +9471,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack",
+   "unique"
   ]
  },
  {
@@ -8458,6 +9500,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration",
+   "unique"
   ]
  },
  {
@@ -8488,6 +9534,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration"
   ]
  },
  {
@@ -8506,6 +9555,9 @@
   ],
   "heroes": [
    "Scholar"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8524,6 +9576,9 @@
   ],
   "heroes": [
    "Scholar"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8542,6 +9597,9 @@
   ],
   "heroes": [
    "Scholar"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8560,6 +9618,9 @@
   ],
   "heroes": [
    "Scholar"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8578,6 +9639,9 @@
   ],
   "heroes": [
    "Undertaker"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8596,6 +9660,9 @@
   ],
   "heroes": [
    "Undertaker"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8614,6 +9681,9 @@
   ],
   "heroes": [
    "Undertaker"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8632,6 +9702,9 @@
   ],
   "heroes": [
    "Undertaker"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -8657,6 +9730,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack",
+   "unique"
   ]
  },
  {
@@ -8682,6 +9759,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack",
+   "unique"
   ]
  },
  {
@@ -8707,6 +9788,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action",
+   "unique"
   ]
  },
  {
@@ -8737,6 +9822,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -8767,6 +9855,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -8797,6 +9888,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -8822,6 +9916,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack",
+   "unique"
   ]
  },
  {
@@ -8852,6 +9950,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -8882,6 +9983,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -8912,6 +10016,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -8940,6 +10047,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -8970,6 +10080,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -9000,6 +10113,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "sorcery"
   ]
  },
  {
@@ -9030,6 +10146,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "sorcery"
   ]
  },
  {
@@ -9060,6 +10179,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "sorcery"
   ]
  },
  {
@@ -9090,6 +10212,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "sorcery"
   ]
  },
  {
@@ -9120,6 +10245,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "sorcery"
   ]
  },
  {
@@ -9150,6 +10278,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "sorcery"
   ]
  },
  {
@@ -9180,6 +10311,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "sorcery"
   ]
  },
  {
@@ -9210,6 +10344,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "incantation"
   ]
  },
  {
@@ -9240,6 +10377,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "incantation"
   ]
  },
  {
@@ -9270,6 +10410,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "incantation"
   ]
  },
  {
@@ -9300,6 +10443,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "incantation"
   ]
  },
  {
@@ -9330,6 +10476,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "incantation"
   ]
  },
  {
@@ -9360,6 +10509,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "incantation"
   ]
  },
  {
@@ -9390,6 +10542,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "incantation"
   ]
  },
  {
@@ -9420,6 +10575,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "team"
   ]
  },
  {
@@ -9450,6 +10608,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "team"
   ]
  },
  {
@@ -9478,6 +10639,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -9506,6 +10670,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attributes"
   ]
  },
  {
@@ -9534,6 +10701,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -9564,6 +10734,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "environment"
   ]
  },
  {
@@ -9594,6 +10767,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:dagger"
   ]
  },
  {
@@ -9624,6 +10801,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:straight_sword"
   ]
  },
  {
@@ -9654,6 +10835,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:greatsword"
   ]
  },
  {
@@ -9684,6 +10869,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:colossal_sword"
   ]
  },
  {
@@ -9714,6 +10903,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:curved_sword"
   ]
  },
  {
@@ -9744,6 +10937,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:curved_greatsword"
   ]
  },
  {
@@ -9774,6 +10971,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:katana"
   ]
  },
  {
@@ -9804,6 +11005,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:twinblade"
   ]
  },
  {
@@ -9834,6 +11039,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:thrusting_sword"
   ]
  },
  {
@@ -9864,6 +11073,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:heavy_thrusting_sword"
   ]
  },
  {
@@ -9894,6 +11107,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:axe"
   ]
  },
  {
@@ -9924,6 +11141,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:greataxe"
   ]
  },
  {
@@ -9954,6 +11175,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:hammer"
   ]
  },
  {
@@ -9984,6 +11209,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:great_hammer"
   ]
  },
  {
@@ -10014,6 +11243,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:flail"
   ]
  },
  {
@@ -10044,6 +11277,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:spear"
   ]
  },
  {
@@ -10074,6 +11311,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:great_spear"
   ]
  },
  {
@@ -10104,6 +11345,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:halberd"
   ]
  },
  {
@@ -10134,6 +11379,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:reaper"
   ]
  },
  {
@@ -10164,6 +11413,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:fist"
   ]
  },
  {
@@ -10194,6 +11447,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:claw"
   ]
  },
  {
@@ -10224,6 +11481,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:whip"
   ]
  },
  {
@@ -10254,6 +11515,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:colossal_weapon"
   ]
  },
  {
@@ -10284,6 +11549,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:bow"
   ]
  },
  {
@@ -10314,6 +11583,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:staff"
   ]
  },
  {
@@ -10344,6 +11617,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:seal"
   ]
  },
  {
@@ -10374,6 +11651,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:small_shield"
   ]
  },
  {
@@ -10404,6 +11685,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:medium_shield"
   ]
  },
  {
@@ -10434,6 +11719,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:greatshield"
   ]
  },
  {
@@ -10464,6 +11753,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "skill"
   ]
  },
  {
@@ -10494,6 +11786,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "team"
   ]
  },
  {
@@ -10522,6 +11817,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration"
   ]
  },
  {
@@ -10552,6 +11850,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration"
   ]
  },
  {
@@ -10577,6 +11878,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration",
+   "unique"
   ]
  },
  {
@@ -10607,6 +11912,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "team"
   ]
  },
  {
@@ -10634,6 +11942,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_imbue"
   ]
  },
  {
@@ -10661,6 +11972,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_imbue"
   ]
  },
  {
@@ -10688,6 +12002,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_imbue"
   ]
  },
  {
@@ -10715,6 +12032,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_imbue"
   ]
  },
  {
@@ -10742,6 +12062,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_imbue"
   ]
  },
  {
@@ -10769,6 +12092,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_imbue"
   ]
  },
  {
@@ -10796,6 +12122,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_imbue"
   ]
  },
  {
@@ -10826,6 +12155,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -10856,6 +12188,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -10881,6 +12216,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item",
+   "unique"
   ]
  },
  {
@@ -10909,6 +12248,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -10937,6 +12279,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -10965,6 +12310,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -10993,6 +12341,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -11021,6 +12372,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -11049,6 +12403,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -11077,6 +12434,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -11105,6 +12465,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -11133,6 +12496,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -11161,6 +12527,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -11189,6 +12558,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -11217,6 +12589,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -11245,6 +12620,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -11273,6 +12651,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -11301,6 +12682,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -11329,6 +12713,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -11352,6 +12739,9 @@
    "Duchess",
    "Executor",
    "Scholar"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11376,6 +12766,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11401,6 +12794,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11421,6 +12817,9 @@
   "heroes": [
    "Wylder",
    "Raider"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11447,6 +12846,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11471,6 +12873,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11496,6 +12901,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11516,6 +12924,9 @@
   "heroes": [
    "Raider",
    "Undertaker"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11541,6 +12952,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11562,6 +12976,9 @@
    "Duchess",
    "Executor",
    "Scholar"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11583,6 +13000,9 @@
    "Duchess",
    "Executor",
    "Scholar"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11605,6 +13025,9 @@
    "Guardian",
    "Executor",
    "Scholar"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11630,6 +13053,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11656,6 +13082,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11682,6 +13111,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11708,6 +13140,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11734,6 +13169,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11760,6 +13198,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11786,6 +13227,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11805,6 +13249,9 @@
   ],
   "heroes": [
    "Ironeye"
+  ],
+  "categories": [
+   "start_skill"
   ]
  },
  {
@@ -11833,6 +13280,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item"
   ]
  },
  {
@@ -11858,6 +13308,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item",
+   "unique"
   ]
  },
  {
@@ -11883,6 +13337,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "start_item",
+   "unique"
   ]
  },
  {
@@ -11913,6 +13371,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "attack"
   ]
  },
  {
@@ -11943,6 +13404,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration"
   ]
  },
  {
@@ -11968,6 +13432,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action",
+   "unique"
   ]
  },
  {
@@ -11987,6 +13455,9 @@
   ],
   "heroes": [
    "Revenant"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -12017,6 +13488,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "environment"
   ]
  },
  {
@@ -12042,6 +13516,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "environment",
+   "unique"
   ]
  },
  {
@@ -12072,6 +13550,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "negation"
   ]
  },
  {
@@ -12102,6 +13583,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action"
   ]
  },
  {
@@ -12132,6 +13616,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action"
   ]
  },
  {
@@ -12162,6 +13649,9 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action"
   ]
  },
  {
@@ -12187,6 +13677,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action",
+   "unique"
   ]
  },
  {
@@ -12212,6 +13706,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "action",
+   "unique"
   ]
  },
  {
@@ -12237,6 +13735,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "restoration",
+   "unique"
   ]
  },
  {
@@ -12256,6 +13758,9 @@
   ],
   "heroes": [
    "Ironeye"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -12275,6 +13780,9 @@
   ],
   "heroes": [
    "Ironeye"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -12294,6 +13802,9 @@
   ],
   "heroes": [
    "Duchess"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -12313,6 +13824,9 @@
   ],
   "heroes": [
    "Raider"
+  ],
+  "categories": [
+   "character"
   ]
  },
  {
@@ -12343,6 +13857,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:dagger"
   ]
  },
  {
@@ -12373,6 +13891,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:straight_sword"
   ]
  },
  {
@@ -12403,6 +13925,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:greatsword"
   ]
  },
  {
@@ -12433,6 +13959,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:colossal_sword"
   ]
  },
  {
@@ -12463,6 +13993,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:curved_sword"
   ]
  },
  {
@@ -12493,6 +14027,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:curved_greatsword"
   ]
  },
  {
@@ -12523,6 +14061,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:katana"
   ]
  },
  {
@@ -12553,6 +14095,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:twinblade"
   ]
  },
  {
@@ -12583,6 +14129,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:thrusting_sword"
   ]
  },
  {
@@ -12613,6 +14163,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:heavy_thrusting_sword"
   ]
  },
  {
@@ -12643,6 +14197,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:axe"
   ]
  },
  {
@@ -12673,6 +14231,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:greataxe"
   ]
  },
  {
@@ -12703,6 +14265,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:hammer"
   ]
  },
  {
@@ -12733,6 +14299,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:great_hammer"
   ]
  },
  {
@@ -12763,6 +14333,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:flail"
   ]
  },
  {
@@ -12793,6 +14367,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:spear"
   ]
  },
  {
@@ -12823,6 +14401,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:great_spear"
   ]
  },
  {
@@ -12853,6 +14435,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:halberd"
   ]
  },
  {
@@ -12883,6 +14469,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:reaper"
   ]
  },
  {
@@ -12913,6 +14503,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:fist"
   ]
  },
  {
@@ -12943,6 +14537,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:claw"
   ]
  },
  {
@@ -12973,6 +14571,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:whip"
   ]
  },
  {
@@ -13003,6 +14605,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:colossal_weapon"
   ]
  },
  {
@@ -13033,6 +14639,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:bow"
   ]
  },
  {
@@ -13063,6 +14673,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:dagger"
   ]
  },
  {
@@ -13093,6 +14707,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:straight_sword"
   ]
  },
  {
@@ -13123,6 +14741,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:greatsword"
   ]
  },
  {
@@ -13153,6 +14775,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:colossal_sword"
   ]
  },
  {
@@ -13183,6 +14809,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:curved_sword"
   ]
  },
  {
@@ -13213,6 +14843,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:curved_greatsword"
   ]
  },
  {
@@ -13243,6 +14877,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:katana"
   ]
  },
  {
@@ -13273,6 +14911,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:twinblade"
   ]
  },
  {
@@ -13303,6 +14945,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:thrusting_sword"
   ]
  },
  {
@@ -13333,6 +14979,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:heavy_thrusting_sword"
   ]
  },
  {
@@ -13363,6 +15013,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:axe"
   ]
  },
  {
@@ -13393,6 +15047,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:greataxe"
   ]
  },
  {
@@ -13423,6 +15081,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:hammer"
   ]
  },
  {
@@ -13453,6 +15115,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:great_hammer"
   ]
  },
  {
@@ -13483,6 +15149,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:flail"
   ]
  },
  {
@@ -13513,6 +15183,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:spear"
   ]
  },
  {
@@ -13543,6 +15217,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:great_spear"
   ]
  },
  {
@@ -13573,6 +15251,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:halberd"
   ]
  },
  {
@@ -13603,6 +15285,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:reaper"
   ]
  },
  {
@@ -13633,6 +15319,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:fist"
   ]
  },
  {
@@ -13663,6 +15353,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:claw"
   ]
  },
  {
@@ -13693,6 +15387,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:whip"
   ]
  },
  {
@@ -13723,6 +15421,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:colossal_weapon"
   ]
  },
  {
@@ -13753,6 +15455,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:bow"
   ]
  },
  {
@@ -13783,6 +15489,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:dagger"
   ]
  },
  {
@@ -13813,6 +15523,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:straight_sword"
   ]
  },
  {
@@ -13843,6 +15557,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:greatsword"
   ]
  },
  {
@@ -13873,6 +15591,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:colossal_sword"
   ]
  },
  {
@@ -13903,6 +15625,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:curved_sword"
   ]
  },
  {
@@ -13933,6 +15659,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:curved_greatsword"
   ]
  },
  {
@@ -13963,6 +15693,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:katana"
   ]
  },
  {
@@ -13993,6 +15727,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:twinblade"
   ]
  },
  {
@@ -14023,6 +15761,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:thrusting_sword"
   ]
  },
  {
@@ -14053,6 +15795,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:heavy_thrusting_sword"
   ]
  },
  {
@@ -14083,6 +15829,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:axe"
   ]
  },
  {
@@ -14113,6 +15863,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:greataxe"
   ]
  },
  {
@@ -14143,6 +15897,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:hammer"
   ]
  },
  {
@@ -14173,6 +15931,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:great_hammer"
   ]
  },
  {
@@ -14203,6 +15965,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:flail"
   ]
  },
  {
@@ -14233,6 +15999,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:spear"
   ]
  },
  {
@@ -14263,6 +16033,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:great_spear"
   ]
  },
  {
@@ -14293,6 +16067,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:halberd"
   ]
  },
  {
@@ -14323,6 +16101,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:reaper"
   ]
  },
  {
@@ -14353,6 +16135,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:fist"
   ]
  },
  {
@@ -14383,6 +16169,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:claw"
   ]
  },
  {
@@ -14413,6 +16203,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:whip"
   ]
  },
  {
@@ -14443,6 +16237,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:colossal_weapon"
   ]
  },
  {
@@ -14473,6 +16271,10 @@
    "Executor",
    "Scholar",
    "Undertaker"
+  ],
+  "categories": [
+   "weapon",
+   "weapon:bow"
   ]
  },
  {
@@ -14491,6 +16293,9 @@
   ],
   "heroes": [
    "Recluse"
+  ],
+  "categories": [
+   "start_spell"
   ]
  },
  {
@@ -14509,6 +16314,9 @@
   ],
   "heroes": [
    "Recluse"
+  ],
+  "categories": [
+   "start_spell"
   ]
  },
  {
@@ -14527,6 +16335,9 @@
   ],
   "heroes": [
    "Recluse"
+  ],
+  "categories": [
+   "start_spell"
   ]
  },
  {
@@ -14545,6 +16356,9 @@
   ],
   "heroes": [
    "Recluse"
+  ],
+  "categories": [
+   "start_spell"
   ]
  },
  {
@@ -14563,6 +16377,9 @@
   ],
   "heroes": [
    "Recluse"
+  ],
+  "categories": [
+   "start_spell"
   ]
  },
  {
@@ -14581,6 +16398,9 @@
   ],
   "heroes": [
    "Revenant"
+  ],
+  "categories": [
+   "start_spell"
   ]
  },
  {
@@ -14599,6 +16419,9 @@
   ],
   "heroes": [
    "Revenant"
+  ],
+  "categories": [
+   "start_spell"
   ]
  },
  {
@@ -14617,6 +16440,9 @@
   ],
   "heroes": [
    "Revenant"
+  ],
+  "categories": [
+   "start_spell"
   ]
  },
  {
@@ -14635,6 +16461,9 @@
   ],
   "heroes": [
    "Revenant"
+  ],
+  "categories": [
+   "start_spell"
   ]
  },
  {
@@ -14653,6 +16482,9 @@
   ],
   "heroes": [
    "Revenant"
+  ],
+  "categories": [
+   "start_spell"
   ]
  }
 ]

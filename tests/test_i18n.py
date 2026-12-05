@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 import nrrelic.service as svc
-from nrrelic import i18n, rules, tables
+from nrrelic import categories, i18n, rules, tables
 from nrrelic.i18n_en import EN
 from tests.fixture import build_regulation
 
@@ -35,6 +35,8 @@ def python_keys() -> set[str]:
         keys.add(f.label)
     keys.update(tables.NORMAL_FAMILIES["shop102"].shapes)
     keys.update(v[1] for v in rules.FAMILY_GROUPS.values())
+    keys.update(label for _, label in categories.CATEGORIES)
+    keys.update(group for group, _ in categories.GROUPS)
     return keys
 
 

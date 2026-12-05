@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
 )
 
 from . import i18n
+from .categories import CATEGORIES, GROUPS as CATEGORY_GROUPS
 from .i18n import t
 from .paths import LOG_DIR
 from .service import RelicService, ServiceError
@@ -304,14 +305,26 @@ class EffectItemDelegate(QStyledItemDelegate):
         painter.restore()
 
 
+def hero_match(e: dict, hero: str) -> bool:
+    """Nightfarer filter: "" = all, "_common" = effects every Nightfarer can roll, else that Nightfarer's effects."""
+    if not hero:
+        return True
+    if hero == "_common":
+        return not 0 < len(e["heroes"]) < 10
+    return len(e["heroes"]) < 10 and hero in e["heroes"]
+
+
 class EffectPicker(QDialog):
     def __init__(self, parent, title: str, rows: list[tuple[dict, str, list[tuple[str, str]]]], name_of,
-                 show_pool_filter: bool = False):
+                 show_pool_filter: bool = False, hero: str | None = None):
+        """hero: initial Nightfarer filter; None hides the Nightfarer filter (curse picker). The final choice is
+        in `self.hero` so the caller can keep it for the next picker."""
         super().__init__(parent)
         self.setWindowTitle(title)
         self.resize(760, 580)
         self.rows, self.name_of, self.chosen = rows, name_of, None
         self.pool_filter = "all"
+        self.hero = hero or ""
         lay = QVBoxLayout(self)
         lay.setSpacing(8)
 
@@ -320,6 +333,30 @@ class EffectPicker(QDialog):
         lay.addWidget(self.search)
 
         meta_bar = QHBoxLayout()
+        self.cmb_hero = QComboBox()
+        self.cmb_hero.addItem(t("全部角色"), "")
+        self.cmb_hero.addItem(t("通用詞條"), "_common")
+        for en, _zh in HEROES:
+            self.cmb_hero.addItem(t("【{hero}】專屬", hero=hero_name(en)), en)
+        self.cmb_hero.setCurrentIndex(max(0, self.cmb_hero.findData(self.hero)))
+        self.cmb_hero.currentIndexChanged.connect(self._hero_changed)
+        self.cmb_hero.setVisible(hero is not None)
+        meta_bar.addWidget(self.cmb_hero)
+        self.cmb_cat = QComboBox()
+        self.cmb_cat.addItem(t("全部分類"), "")
+        present = {k for e, _, _ in rows for k in e.get("categories", ())}
+        for group, items in CATEGORY_GROUPS:   # only categories that have an effect in this picker, under group headers
+            items = [(k, label) for k, label in items if k in present]
+            if not items:
+                continue
+            self.cmb_cat.addItem(f"— {t(group)} —", None)
+            self.cmb_cat.model().item(self.cmb_cat.count() - 1).setEnabled(False)
+            for key, label in items:
+                self.cmb_cat.addItem(t(label), key)
+        self.cmb_cat.setMaxVisibleItems(30)
+        self._cat_labels = {key: t(label) for key, label in CATEGORIES}
+        self.cmb_cat.currentIndexChanged.connect(self.refill)
+        meta_bar.addWidget(self.cmb_cat)
         self._filter_btns: list[tuple[str, QPushButton]] = []
         if show_pool_filter:
             for key, label in (("all", t("全部")), ("a", t("A池·需詛咒")), ("bc", t("B/C池"))):
@@ -360,6 +397,28 @@ class EffectPicker(QDialog):
             b.setChecked(k == key)
         self.refill()
 
+    def _hero_changed(self):
+        self.hero = self.cmb_hero.currentData()
+        self.refill()
+
+    def _base_match(self, e: dict) -> bool:
+        """Nightfarer + pool filters (everything except the category and the search text)."""
+        if self.pool_filter == "a" and not e.get("needsCurse"):
+            return False
+        if self.pool_filter == "bc" and e.get("needsCurse"):
+            return False
+        return hero_match(e, self.hero)
+
+    def _update_cat_counts(self):
+        """Category counts follow the Nightfarer / pool filters, so the two filters can be combined at a glance."""
+        base = [e for e, _, _ in self.rows if self._base_match(e)]
+        for i in range(1, self.cmb_cat.count()):
+            key = self.cmb_cat.itemData(i)
+            if key is None:                    # group header
+                continue
+            n = sum(1 for e in base if key in e.get("categories", ()))
+            self.cmb_cat.setItemText(i, f"\u3000{self._cat_labels[key]} ({n})")
+
     def eventFilter(self, obj, ev):          # arrow keys in the search box move the list selection
         if obj is self.search and ev.type() == QEvent.KeyPress and ev.key() in (Qt.Key_Up, Qt.Key_Down):
             self.list.keyPressEvent(ev)
@@ -368,13 +427,15 @@ class EffectPicker(QDialog):
 
     def refill(self):
         tokens = self.search.text().strip().lower().split()
+        cat = self.cmb_cat.currentData()
+        self._update_cat_counts()
         self.list.clear()
         first = None
         shown = 0
         for e, reason, tags in self.rows:
-            if self.pool_filter == "a" and not e.get("needsCurse"):
+            if cat and cat not in e.get("categories", ()):
                 continue
-            if self.pool_filter == "bc" and e.get("needsCurse"):
+            if not self._base_match(e):
                 continue
             if tokens:
                 hay = " ".join(str(x).lower() for x in (e["id"], e.get("name_zh_tw") or "", e.get("name_en") or "", e.get("name_zh_cn") or ""))
@@ -587,16 +648,7 @@ class MainWindow(QMainWindow):
         bar.addSpacing(12)
         self.cb_dlc = QCheckBox(t("已擁有 DLC"), checked=self.dlc)
         self.cb_dlc.toggled.connect(self._dlc_changed)
-        self.cmb_hero = QComboBox()
-        self.cmb_hero.addItem(t("全部角色"), "")
-        self.cmb_hero.addItem(t("通用詞條"), "_common")
-        for en, _zh in HEROES:
-            self.cmb_hero.addItem(t("【{hero}】專屬", hero=hero_name(en)), en)
-        self.cmb_hero.setCurrentIndex(max(0, self.cmb_hero.findData(self.hero)))
-        self.cmb_hero.currentIndexChanged.connect(lambda: setattr(self, "hero", self.cmb_hero.currentData()))
         bar.addWidget(self.cb_dlc)
-        bar.addSpacing(8)
-        bar.addWidget(self.cmb_hero)
         bar.addStretch()
         v.addLayout(bar)
 
@@ -977,14 +1029,14 @@ class MainWindow(QMainWindow):
             title = t("選擇詞條 {n} 的負面詞條", n=i + 1)
         else:
             effs = self.pool_effects()
-            if self.hero == "_common":
-                effs = [e for e in effs if not 0 < len(e["heroes"]) < 10]
-            elif self.hero:
-                effs = [e for e in effs if len(e["heroes"]) < 10 and self.hero in e["heroes"]]
             rows = [(e, self.conflict_reason(e, ("slot", i)), self.tags(e)) for e in sorted(effs, key=lambda e: e["id"])]
             title = t("選擇{title}", title=f"e{i + 1}" if self.mode == "normal" else t("詞條 {n}", n=i + 1))
-        dlg = EffectPicker(self, title, rows, self.name_of, show_pool_filter=(not curse and self.mode == "deep"))
-        if dlg.exec() and dlg.chosen is not None:
+        dlg = EffectPicker(self, title, rows, self.name_of, show_pool_filter=(not curse and self.mode == "deep"),
+                           hero=None if curse else self.hero)
+        accepted = dlg.exec()
+        if not curse:
+            self.hero = dlg.hero                # the Nightfarer filter carries over to the next picker
+        if accepted and dlg.chosen is not None:
             (self.set_curse if curse else self.set_slot)(i, dlg.chosen)
 
     def set_slot(self, i, eid):
