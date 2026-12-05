@@ -158,10 +158,13 @@ function conflictReason(e, skip) {
 }
 
 // ------------------------------------------------------------------ combo box
-// showHeroFilter: Nightfarer filter (S.hero, kept across pickers) next to the category filter
+// showHeroFilter: Nightfarer filter (S.hero, kept across pickers) next to the pool filter & category sidebar
 function combo({ value, placeholder, options, onPick, showPoolFilter = false, showHeroFilter = false }) {
   const box = el("div", { class: "combo" });
-  let open = false, active = 0, poolFilter = "all", catFilter = "", catOpts = [], input, list, countEl, onOutside = null;
+  let open = false, active = 0, poolFilter = "all", catFilter = "", weaponsOpen = false;
+  let input, list, countEl, resetBtn, heroSel = null, onOutside = null;
+  let catEntries = []; // { key, btn, cntEl }
+  let weaponHdrCnt = null;
   const cur = value !== null ? S.idx.get(value) : null;
 
   const closed = () => el("div", {
@@ -172,57 +175,52 @@ function combo({ value, placeholder, options, onPick, showPoolFilter = false, sh
     },
   },
   cur ? el("span", {}, nameOf(cur), el("span", { class: "sub" }, `  #${cur.id}`)) : el("span", { class: "ph" }, placeholder),
-  cur ? el("button", { class: "ghost clear-btn", title: t("清除"), onclick: (ev) => { ev.stopPropagation(); onPick(null); } }, "✕") : "▾");
+  cur ? el("button", { type: "button", class: "ghost clear-btn", title: t("清除"), onclick: (ev) => { ev.stopPropagation(); onPick(null); } }, "✕") : "▾");
 
   function openList() {
     if (open) return;
     open = true;
     poolFilter = "all";
     catFilter = "";
+    weaponsOpen = false;
+    catEntries = [];
+    weaponHdrCnt = null;
     box.replaceChildren();
+
     input = el("input", { placeholder: t("搜尋名稱、英文、ID 或空白分隔多關鍵字…") });
     const searchClear = el("button", {
-      class: "ghost search-clear hidden", title: t("清除"),
-      onclick: () => { input.value = ""; active = 0; render(); input.focus(); },
+      type: "button", class: "ghost search-clear hidden", title: t("清除"),
+      onclick: () => { input.value = ""; searchClear.classList.add("hidden"); active = 0; render(); input.focus(); },
     }, "✕");
     const searchWrap = el("div", { class: "search-wrap" }, input, searchClear);
 
     const chips = [];
     const ddBar = el("div", { class: "dd-bar" });
     const ddLeft = el("div", { class: "dd-left" });
+    heroSel = null;
     if (showHeroFilter) {
-      const heroSel = el("select", {
-        class: "cat-sel", title: t("角色"),
-        onchange: (ev) => { S.hero = ev.target.value; active = 0; render(); input.focus(); },
+      heroSel = el("select", {
+        class: "cat-sel" + (S.hero ? " active" : ""), title: t("角色"),
+        onchange: (ev) => {
+          S.hero = ev.target.value;
+          heroSel.classList.toggle("active", Boolean(S.hero));
+          active = 0;
+          render();
+          input.focus();
+        },
       }, el("option", { value: "" }, t("全部角色")),
       el("option", { value: "_common" }, t("通用詞條")),
       ...HEROES.map(([en]) => el("option", { value: en }, t("【{hero}】專屬", { hero: heroName(en) }))));
       heroSel.value = S.hero;
-      ddLeft.append(heroSel);
+      ddLeft.append(el("span", { class: "dd-lbl" }, t("角色")), heroSel);
     }
-    // category filter: only categories that have an effect in this picker; counts follow the other filters
-    const all = options();
-    const present = new Set(all.flatMap(({ e }) => e.categories || []));
-    catOpts = [];
-    const groups = S.categoryGroups.map(([group, items]) => {
-      const opts = items.filter(([key]) => present.has(key)).map(([key, label]) => {
-        const o = el("option", { value: key }, label);
-        catOpts.push([key, label, o]);
-        return o;
-      });
-      return opts.length ? el("optgroup", { label: group }, ...opts) : null;
-    }).filter(Boolean);
-    const catSel = el("select", {
-      class: "cat-sel", title: t("分類"),
-      onchange: (ev) => { catFilter = ev.target.value; active = 0; render(); input.focus(); },
-    }, el("option", { value: "" }, t("全部分類")), ...groups);
-    ddLeft.append(catSel);
-    ddBar.append(ddLeft);
+
     if (showPoolFilter) {
       const chipWrap = el("div", { class: "dd-chips" });
       for (const [key, label] of [["all", t("全部")], ["a", t("A池·需詛咒")], ["bc", t("B/C池")]]) {
         const chip = el("button", {
-          class: "chip" + (key === "all" ? " on" : ""),
+          type: "button",
+          class: "chip" + (key === "a" ? " a" : "") + (key === "all" ? " on" : ""),
           onclick: () => {
             poolFilter = key;
             chips.forEach(([k, b]) => b.classList.toggle("on", k === key));
@@ -234,12 +232,74 @@ function combo({ value, placeholder, options, onPick, showPoolFilter = false, sh
         chips.push([key, chip]);
         chipWrap.append(chip);
       }
-      ddLeft.append(chipWrap);
+      ddLeft.append(el("span", { class: "dd-lbl" }, t("詞條池")), chipWrap);
     }
-    countEl = el("span", {});
-    ddBar.append(countEl);
+
+    resetBtn = el("button", {
+      type: "button", class: "dd-reset hidden",
+      onclick: () => {
+        input.value = "";
+        searchClear.classList.add("hidden");
+        if (showHeroFilter) {
+          S.hero = "";
+          if (heroSel) { heroSel.value = ""; heroSel.classList.remove("active"); }
+        }
+        poolFilter = "all";
+        chips.forEach(([k, b]) => b.classList.toggle("on", k === "all"));
+        catFilter = "";
+        active = 0;
+        render();
+        input.focus();
+      },
+    }, t("重設篩選"));
+    countEl = el("span", { class: "dd-count" });
+    const ddRight = el("div", { class: "dd-right" }, resetBtn, countEl);
+    ddBar.append(ddLeft, ddRight);
+
+    // category sidebar: only categories that have an effect in this picker; counts follow the other filters
+    const catsPane = el("div", { class: "dd-cats" });
+    const addCatBtn = (key, label) => {
+      const cntEl = el("span", { class: "dd-cat-cnt" }, "0");
+      const btn = el("button", {
+        type: "button",
+        class: "dd-cat-btn" + (key === catFilter ? " on" : ""),
+        onclick: () => { catFilter = key; active = 0; render(); input.focus(); },
+      }, el("span", { class: "dd-cat-lbl" }, label), cntEl);
+      catEntries.push({ key, btn, cntEl });
+      return btn;
+    };
+    catsPane.append(addCatBtn("", t("全部分類")));
+
+    const all = options();
+    const present = new Set(all.flatMap(({ e }) => e.categories || []));
+    for (const [group, items] of S.categoryGroups) {
+      const visible = items.filter(([key]) => present.has(key));
+      if (!visible.length) continue;
+      const isWeapons = visible.every(([k]) => k.startsWith("weapon:"));
+      if (isWeapons) {
+        const chevron = el("span", { class: "dd-chev" }, weaponsOpen ? "▾" : "▸");
+        weaponHdrCnt = el("span", { class: "dd-cat-cnt" }, "0");
+        const grpWrap = el("div", { class: "dd-cat-group" + (weaponsOpen ? "" : " hidden") });
+        const hdr = el("button", {
+          type: "button", class: "dd-cat-hdr collapsible",
+          onclick: () => {
+            weaponsOpen = !weaponsOpen;
+            chevron.textContent = weaponsOpen ? "▾" : "▸";
+            grpWrap.classList.toggle("hidden", !weaponsOpen);
+            input.focus();
+          },
+        }, chevron, el("span", { class: "dd-cat-lbl" }, group), weaponHdrCnt);
+        for (const [key, label] of visible) grpWrap.append(addCatBtn(key, label));
+        catsPane.append(hdr, grpWrap);
+      } else {
+        catsPane.append(el("div", { class: "dd-cat-hdr" }, group));
+        for (const [key, label] of visible) catsPane.append(addCatBtn(key, label));
+      }
+    }
+
     list = el("div", { class: "list" });
-    const dropdown = el("div", { class: "dropdown" }, ddBar, list);
+    const ddBody = el("div", { class: "dd-body" }, catsPane, list);
+    const dropdown = el("div", { class: "dropdown" }, ddBar, ddBody);
     box.append(searchWrap, dropdown);
 
     input.addEventListener("input", () => {
@@ -278,9 +338,20 @@ function combo({ value, placeholder, options, onPick, showPoolFilter = false, sh
       if (poolFilter === "bc" && e.needsCurse) return false;
       return !showHeroFilter || heroMatch(e, S.hero);
     });
-    for (const [key, label, o] of catOpts) {
-      o.textContent = `${label} (${base.filter(({ e }) => (e.categories || []).includes(key)).length})`;
+    for (const { key, btn, cntEl } of catEntries) {
+      const n = key ? base.filter(({ e }) => (e.categories || []).includes(key)).length : base.length;
+      cntEl.textContent = String(n);
+      btn.classList.toggle("on", key === catFilter);
+      btn.classList.toggle("zero", n === 0 && key !== catFilter);
     }
+    if (weaponHdrCnt) {
+      const wCnt = base.filter(({ e }) => (e.categories || []).some((k) => k.startsWith("weapon:"))).length;
+      weaponHdrCnt.textContent = String(wCnt);
+    }
+
+    const hasActive = Boolean(tokens.length || (showHeroFilter && S.hero) || catFilter || poolFilter !== "all");
+    resetBtn.classList.toggle("hidden", !hasActive);
+
     const rows = base.filter(({ e }) => {
       if (catFilter && !(e.categories || []).includes(catFilter)) return false;
       if (!tokens.length) return true;
@@ -291,8 +362,13 @@ function combo({ value, placeholder, options, onPick, showPoolFilter = false, sh
     list.replaceChildren(...rows.slice(0, 300).map(({ e, reason, tags }) => el("div", {
       class: "opt" + (reason ? " dis" : ""), title: reason || "",
       onclick: () => { if (!reason) { close(); onPick(e.id); } },
-    }, el("div", {}, nameOf(e), ...tags),
-       el("div", { class: "sub" }, `#${e.id}  ${otherName(e)}${reason ? "  — " + reason : ""}`))));
+    },
+    el("div", { class: "opt-head" },
+      el("span", { class: "opt-name" }, nameOf(e)),
+      tags.length ? el("span", { class: "opt-tags" }, ...tags) : null),
+    el("div", { class: "sub" },
+      `#${e.id}${otherName(e) ? "  " + otherName(e) : ""}`,
+      reason ? el("span", { class: "tag a" }, reason) : null))));
     if (!rows.length) list.append(el("div", { class: "opt dis" }, t("沒有符合的詞條")));
     if (rows.length > 300) list.append(el("div", { class: "opt dis" }, t("還有 {n} 條，請輸入關鍵字縮小範圍", { n: rows.length - 300 })));
     mark([...list.querySelectorAll(".opt:not(.dis)")]);

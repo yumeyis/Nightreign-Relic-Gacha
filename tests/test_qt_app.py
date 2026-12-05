@@ -155,13 +155,16 @@ class QtAppTests(unittest.TestCase):
                 w.set_slot(2, 7000002)
                 self.assertTrue(w.sim_stale.isVisibleTo(w))
 
-                # EffectPicker multi-keyword search & pool filter
+                # EffectPicker multi-keyword search, pool filter, category sidebar & reset
                 w.set_mode("deep")
                 rows = [(e, "", w.tags(e)) for e in sorted(w.pool_effects(), key=lambda x: x["id"])]
-                dlg = qa.EffectPicker(w, "test", rows, w.name_of, show_pool_filter=True)
+                dlg = qa.EffectPicker(w, "test", rows, w.name_of, show_pool_filter=True, hero="")
+                dlg.show()
+                app.processEvents()
                 dlg.search.setText("短劍 恢復")
                 self.assertGreater(dlg.list.count(), 0)
                 self.assertIsNotNone(dlg.list.item(0).data(qa.ROLE_ID))
+                self.assertTrue(dlg.b_reset.isVisibleTo(dlg))
                 dlg.search.setText("zzz_nonexistent_effect_xyz")
                 self.assertEqual(dlg.list.count(), 1)
                 self.assertIsNone(dlg.list.item(0).data(qa.ROLE_ID))
@@ -171,6 +174,53 @@ class QtAppTests(unittest.TestCase):
                 for row_i in range(min(10, dlg.list.count())):
                     eid = dlg.list.item(row_i).data(qa.ROLE_ID)
                     self.assertTrue(w.idx[eid]["needsCurse"])
+
+                # Category sidebar selection
+                dlg._set_pool_filter("all")
+                total_all = dlg.list.count()
+                dlg.set_category("attack")
+                self.assertEqual(dlg.cat, "attack")
+                self.assertGreater(dlg.list.count(), 0)
+                self.assertLess(dlg.list.count(), total_all)
+                self.assertEqual(dlg.cat_list.currentItem().data(qa.CAT_ROLE_KEY), "attack")
+                for row_i in range(min(10, dlg.list.count())):
+                    eid = dlg.list.item(row_i).data(qa.ROLE_ID)
+                    self.assertIn("attack", w.idx[eid]["categories"])
+
+                # Collapsible weapon-types group
+                self.assertFalse(dlg._weapons_expanded)
+                self.assertTrue(dlg._weapon_items)
+                self.assertTrue(all(it.isHidden() for it in dlg._weapon_items))
+                dlg._toggle_weapons()
+                self.assertTrue(dlg._weapons_expanded)
+                self.assertFalse(any(it.isHidden() for it in dlg._weapon_items))
+                dlg._toggle_weapons()
+                self.assertFalse(dlg._weapons_expanded)
+                dlg.set_category("weapon:dagger")
+                self.assertTrue(dlg._weapons_expanded)
+                self.assertGreater(dlg.list.count(), 0)
+                for row_i in range(dlg.list.count()):
+                    eid = dlg.list.item(row_i).data(qa.ROLE_ID)
+                    self.assertIn("weapon:dagger", w.idx[eid]["categories"])
+
+                # Nightfarer filter + reset
+                dlg.set_category("")
+                dlg.cmb_hero.setCurrentIndex(dlg.cmb_hero.findData("Wylder"))
+                self.assertEqual(dlg.hero, "Wylder")
+                self.assertGreater(dlg.list.count(), 0)
+                for row_i in range(dlg.list.count()):
+                    eid = dlg.list.item(row_i).data(qa.ROLE_ID)
+                    self.assertIn("Wylder", w.idx[eid]["heroes"])
+                dlg.search.setText("物理")
+                dlg._set_pool_filter("bc")
+                dlg._reset_filters()
+                self.assertEqual(dlg.search.text(), "")
+                self.assertEqual(dlg.hero, "")
+                self.assertEqual(dlg.cat, "")
+                self.assertEqual(dlg.pool_filter, "all")
+                self.assertFalse(dlg.b_reset.isVisibleTo(dlg))
+                self.assertEqual(dlg.list.count(), total_all)
+                app.processEvents()
                 dlg.close()
                 w.close()
 

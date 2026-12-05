@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
 )
 
 from . import i18n
-from .categories import CATEGORIES, GROUPS as CATEGORY_GROUPS
+from .categories import GROUPS as CATEGORY_GROUPS
 from .i18n import t
 from .paths import LOG_DIR
 from .service import RelicService, ServiceError
@@ -48,6 +48,12 @@ ROLE_NAME = Qt.UserRole + 1
 ROLE_SUB = Qt.UserRole + 2
 ROLE_TAGS = Qt.UserRole + 3
 ROLE_REASON = Qt.UserRole + 4
+
+CAT_ROLE_KIND = Qt.UserRole + 10
+CAT_ROLE_KEY = Qt.UserRole + 11
+CAT_ROLE_LABEL = Qt.UserRole + 12
+CAT_ROLE_COUNT = Qt.UserRole + 13
+CAT_ROLE_EXPANDED = Qt.UserRole + 14
 
 QSS = f"""
 QWidget {{ background: #121214; color: #e6e2d8; font-size: 10pt; }}
@@ -83,6 +89,16 @@ QPushButton#modeLeft {{ border-top-right-radius: 0; border-bottom-right-radius: 
 QPushButton#modeRight {{ border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; padding: 6px 14px; }}
 QPushButton#modeLeft:checked, QPushButton#modeRight:checked, QPushButton#filterChip:checked {{ background: #3a2f17; border-color: {GOLD}; color: {GOLD2}; font-weight: 600; }}
 QPushButton#filterChip {{ padding: 4px 10px; border-radius: 12px; font-size: 9pt; }}
+QPushButton#filterChip[pool="a"]:checked {{ background: #331818; border-color: #b54f47; color: #f0a8a0; }}
+QFrame#pickerFilterCard {{ background: #151518; border: 1px solid #2c2c33; border-radius: 10px; }}
+QLineEdit#pickerSearch {{ padding: 8px 12px; font-size: 10.5pt; border-radius: 7px; }}
+QLabel#filterLabel {{ color: {DIM}; font-size: 9pt; font-weight: 600; }}
+QComboBox#filterCombo[active="true"] {{ border-color: {GOLD}; color: {GOLD2}; }}
+QPushButton#resetFilterBtn {{ background: transparent; border: 1px solid #4a3d20; color: {GOLD}; border-radius: 11px; padding: 3px 10px; font-size: 9pt; }}
+QPushButton#resetFilterBtn:hover:!disabled {{ background: #2a2416; border-color: {GOLD2}; color: {GOLD2}; }}
+QFrame#catSidebar {{ background: #121215; border: 1px solid #2c2c33; border-radius: 8px; }}
+QListWidget#catList {{ background: transparent; border: none; padding: 4px; outline: 0; }}
+QListWidget#catList::item {{ padding: 0; border: none; }}
 QLineEdit, QComboBox, QListWidget, QTextBrowser {{ background: #0f0f12; border: 1px solid #2c2c33; border-radius: 6px; padding: 5px 8px; }}
 QLineEdit:focus, QComboBox:focus, QListWidget:focus {{ border-color: {GOLD}; }}
 QComboBox {{ padding-right: 22px; }}
@@ -195,14 +211,120 @@ TAG_COLORS = {
 }
 
 
+class CategoryItemDelegate(QStyledItemDelegate):
+    """Renders category headers, collapsible group headers, and category items with count pills."""
+
+    def sizeHint(self, option, index):
+        kind = index.data(CAT_ROLE_KIND) or "cat"
+        h = 26 if kind == "header" else (30 if kind == "collapsible" else 28)
+        return QSize(max(120, option.rect.width()), h)
+
+    def paint(self, painter, option, index):
+        kind = index.data(CAT_ROLE_KIND) or "cat"
+        label = index.data(CAT_ROLE_LABEL) or ""
+        count = index.data(CAT_ROLE_COUNT)
+        expanded = bool(index.data(CAT_ROLE_EXPANDED))
+        selected = bool(option.state & QStyle.State_Selected)
+        hovered = bool(option.state & QStyle.State_MouseOver)
+        r = option.rect
+
+        painter.save()
+        painter.setRenderHint(QPainter.Antialiasing, True)
+
+        if kind == "header":
+            f_hdr = QFont(option.font)
+            f_hdr.setPointSizeF(max(7.8, f_hdr.pointSizeF() - 1.5))
+            f_hdr.setBold(True)
+            painter.setFont(f_hdr)
+            painter.setPen(QColor(GOLD))
+            painter.drawText(r.adjusted(10, 5, -10, -2), Qt.AlignVCenter | Qt.AlignLeft, label)
+            painter.setPen(QColor("#23232a"))
+            painter.drawLine(r.left() + 8, r.bottom(), r.right() - 8, r.bottom())
+            painter.restore()
+            return
+
+        if kind == "collapsible":
+            if hovered:
+                painter.setPen(Qt.NoPen)
+                painter.setBrush(QColor("#1b1914"))
+                painter.drawRoundedRect(r.adjusted(2, 1, -2, -1), 5, 5)
+            f_hdr = QFont(option.font)
+            f_hdr.setPointSizeF(max(8.0, f_hdr.pointSizeF() - 0.8))
+            f_hdr.setBold(True)
+            f_cnt = QFont(option.font)
+            f_cnt.setPointSizeF(max(7.5, f_cnt.pointSizeF() - 1.8))
+            fm_cnt = QFontMetrics(f_cnt)
+            pill_w = 0
+            if count is not None:
+                cnt_text = str(count)
+                pill_w = max(24, fm_cnt.horizontalAdvance(cnt_text) + 12)
+                pill_rect = QRect(r.right() - pill_w - 8, r.top() + (r.height() - 18) // 2, pill_w, 18)
+                painter.setPen(QPen(QColor("#2c2c33"), 1))
+                painter.setBrush(QColor("#1a1a1f"))
+                painter.drawRoundedRect(pill_rect, 9, 9)
+                painter.setFont(f_cnt)
+                painter.setPen(QColor(DIM))
+                painter.drawText(pill_rect, Qt.AlignCenter, cnt_text)
+            painter.setFont(f_hdr)
+            painter.setPen(QColor(GOLD2 if hovered else GOLD))
+            chevron = "▾" if expanded else "▸"
+            text_w = max(40, r.width() - (pill_w + 26 if pill_w else 18))
+            txt = QFontMetrics(f_hdr).elidedText(f"{chevron} {label}", Qt.ElideRight, text_w)
+            painter.drawText(r.adjusted(8, 0, -(pill_w + 14) if pill_w else -8, 0), Qt.AlignVCenter | Qt.AlignLeft, txt)
+            painter.restore()
+            return
+
+        if count == 0 and not selected:
+            painter.setOpacity(0.40)
+
+        if selected:
+            painter.setPen(Qt.NoPen)
+            painter.setBrush(QColor("#2a2416"))
+            painter.drawRoundedRect(r.adjusted(2, 1, -2, -1), 5, 5)
+            painter.fillRect(QRect(r.left() + 2, r.top() + 4, 3, r.height() - 8), QColor(GOLD))
+        elif hovered:
+            painter.setPen(Qt.NoPen)
+            painter.setBrush(QColor("#1b1914"))
+            painter.drawRoundedRect(r.adjusted(2, 1, -2, -1), 5, 5)
+
+        f_main = QFont(option.font)
+        f_main.setPointSizeF(max(8.5, f_main.pointSizeF() - 0.5))
+        if selected:
+            f_main.setBold(True)
+        f_cnt = QFont(option.font)
+        f_cnt.setPointSizeF(max(7.5, f_cnt.pointSizeF() - 1.8))
+        fm_cnt = QFontMetrics(f_cnt)
+
+        pill_w = 0
+        if count is not None:
+            cnt_text = str(count)
+            pill_w = max(24, fm_cnt.horizontalAdvance(cnt_text) + 12)
+            pill_rect = QRect(r.right() - pill_w - 8, r.top() + (r.height() - 18) // 2, pill_w, 18)
+            painter.setPen(QPen(QColor("#6b5a2e" if selected else "#2c2c33"), 1))
+            painter.setBrush(QColor("#3a2f17" if selected else "#1a1a1f"))
+            painter.drawRoundedRect(pill_rect, 9, 9)
+            painter.setFont(f_cnt)
+            painter.setPen(QColor(GOLD2 if selected else DIM))
+            painter.drawText(pill_rect, Qt.AlignCenter, cnt_text)
+
+        painter.setFont(f_main)
+        painter.setPen(QColor(GOLD2 if selected else "#e6e2d8"))
+        left_pad = 12
+        right_pad = (pill_w + 14) if pill_w else 8
+        text_rect = QRect(r.left() + left_pad, r.top(), max(40, r.width() - left_pad - right_pad), r.height())
+        elided = QFontMetrics(f_main).elidedText(label, Qt.ElideRight, text_rect.width())
+        painter.drawText(text_rect, Qt.AlignVCenter | Qt.AlignLeft, elided)
+        painter.restore()
+
+
 class EffectItemDelegate(QStyledItemDelegate):
-    """Renders effect name, colored pool/hero badges, and muted secondary metadata."""
+    """Renders effect name, right-aligned colored pool/hero badges, and muted secondary metadata."""
 
     PAD_X = 10
     PAD_Y = 7
 
     def _layout_metrics(self, option, index):
-        avail = max(320, option.rect.width() - self.PAD_X * 2) if option.rect.width() > 0 else 640
+        avail = max(320, option.rect.width() - self.PAD_X * 2) if option.rect.width() > 0 else 600
         f_main = QFont(option.font)
         f_sub = QFont(option.font)
         f_sub.setPointSizeF(max(8.0, f_main.pointSizeF() - 1.3))
@@ -215,23 +337,43 @@ class EffectItemDelegate(QStyledItemDelegate):
         tags = index.data(ROLE_TAGS) or []
 
         fm_tag = QFontMetrics(f_tag)
-        tag_widths = sum(fm_tag.horizontalAdvance(lbl) + 16 for lbl, _ in tags)
-        name_w = max(160, avail - min(tag_widths, avail // 2))
+        tag_widths = [fm_tag.horizontalAdvance(lbl) + 12 for lbl, _ in tags]
+        total_tags_w = sum(tag_widths) + max(0, len(tag_widths) - 1) * 5 if tag_widths else 0
+        reserved_tag_w = min(total_tags_w + 10, avail // 2) if total_tags_w else 0
+        name_w = max(140, avail - reserved_tag_w)
         fm_main = QFontMetrics(f_main)
         name_rect = fm_main.boundingRect(QRect(0, 0, name_w, 1000), Qt.TextWordWrap, name)
 
-        sub_text = sub + (f"   — {reason}" if reason else "")
         fm_sub = QFontMetrics(f_sub)
-        sub_rect = fm_sub.boundingRect(QRect(0, 0, avail, 1000), Qt.TextWordWrap, sub_text) if sub_text else QRect(0, 0, 0, 0)
-        return avail, f_main, f_sub, f_tag, name, sub, reason, tags, name_rect, sub_rect
+        sub_rect = fm_sub.boundingRect(QRect(0, 0, avail, 1000), Qt.TextWordWrap, sub) if sub else QRect(0, 0, 0, 0)
+        reason_pill_w = (fm_tag.horizontalAdvance(reason) + 14) if reason else 0
+        reason_pill_h = (fm_tag.height() + 4) if reason else 0
+        sub_w = fm_sub.horizontalAdvance(sub) if sub else 0
+        reason_inline = bool(sub and reason and (sub_w + 10 + reason_pill_w <= avail))
+        reason_rect = QRect(0, 0, min(avail, reason_pill_w), reason_pill_h)
+        if reason and not reason_inline and reason_pill_w > avail:
+            reason_rect = fm_tag.boundingRect(QRect(0, 0, avail - 12, 1000), Qt.TextWordWrap, reason)
+            reason_rect.setHeight(reason_rect.height() + 4)
+        return (avail, f_main, f_sub, f_tag, name, sub, reason, tags, tag_widths, total_tags_w,
+                name_w, name_rect, sub_rect, reason_pill_w, reason_pill_h, reason_inline, reason_rect)
 
     def sizeHint(self, option, index):
-        _, _, _, _, _, _, _, _, name_rect, sub_rect = self._layout_metrics(option, index)
-        h = self.PAD_Y * 2 + max(20, name_rect.height()) + (4 + sub_rect.height() if sub_rect.height() > 0 else 0)
+        (_, _, _, _, _, sub, reason, _, _, _, _, name_rect, sub_rect,
+         _, reason_pill_h, reason_inline, reason_rect) = self._layout_metrics(option, index)
+        sub_h = sub_rect.height() if sub else 0
+        if reason:
+            if reason_inline:
+                sub_h = max(sub_h, reason_pill_h)
+            elif sub:
+                sub_h = sub_h + 4 + reason_rect.height()
+            else:
+                sub_h = reason_rect.height()
+        h = self.PAD_Y * 2 + max(20, name_rect.height()) + (4 + sub_h if sub_h > 0 else 0)
         return QSize(option.rect.width(), h)
 
     def paint(self, painter, option, index):
-        avail, f_main, f_sub, f_tag, name, sub, reason, tags, name_rect, sub_rect = self._layout_metrics(option, index)
+        (avail, f_main, f_sub, f_tag, name, sub, reason, tags, tag_widths, total_tags_w,
+         name_w, name_rect, sub_rect, reason_pill_w, reason_pill_h, reason_inline, reason_rect) = self._layout_metrics(option, index)
         painter.save()
         painter.setRenderHint(QPainter.Antialiasing, True)
         r = option.rect
@@ -258,49 +400,53 @@ class EffectItemDelegate(QStyledItemDelegate):
 
         painter.setFont(f_main)
         painter.setPen(QColor(GOLD2 if selected else "#e6e2d8"))
-        draw_name_rect = QRect(x, y, name_rect.width(), name_rect.height())
+        draw_name_rect = QRect(x, y, name_w, name_rect.height())
         painter.drawText(draw_name_rect, Qt.TextWordWrap, name)
 
-        # Draw tags inline after name (or aligned right if wrapped)
-        tx = x + min(QFontMetrics(f_main).horizontalAdvance(name), name_rect.width()) + 8
-        ty = y + 2
-        painter.setFont(f_tag)
-        fm_tag = QFontMetrics(f_tag)
-        for lbl, kind in tags:
-            tw = fm_tag.horizontalAdvance(lbl) + 12
+        # Draw tags right-aligned on the first line so wrapped names never collide with badges
+        if tags:
+            tx = max(x + name_w + 8, r.right() - self.PAD_X - total_tags_w)
+            ty = y + 2
+            painter.setFont(f_tag)
+            fm_tag = QFontMetrics(f_tag)
             th = fm_tag.height() + 4
-            if tx + tw > r.right() - self.PAD_X:
-                break
-            bdr, bg, fg = TAG_COLORS.get(kind, TAG_COLORS["bc"])
-            tr = QRect(tx, ty, tw, th)
-            painter.setPen(QPen(QColor(bdr), 1))
-            painter.setBrush(QColor(bg))
-            painter.drawRoundedRect(tr, 4, 4)
-            painter.setPen(QColor(fg))
-            painter.drawText(tr, Qt.AlignCenter, lbl)
-            tx += tw + 5
+            for (lbl, kind), tw in zip(tags, tag_widths):
+                if tx + tw > r.right() - self.PAD_X + 1:
+                    break
+                bdr, bg, fg = TAG_COLORS.get(kind, TAG_COLORS["bc"])
+                tr = QRect(tx, ty, tw, th)
+                painter.setPen(QPen(QColor(bdr), 1))
+                painter.setBrush(QColor(bg))
+                painter.drawRoundedRect(tr, 4, 4)
+                painter.setPen(QColor(fg))
+                painter.drawText(tr, Qt.AlignCenter, lbl)
+                tx += tw + 5
 
         if sub or reason:
-            sy = y + max(20, name_rect.height()) + 3
+            sy = y + max(20, name_rect.height()) + 4
             painter.setFont(f_sub)
             fm_sub = QFontMetrics(f_sub)
-            if sub and not reason:
+            if sub:
                 painter.setPen(QColor(DIM))
                 painter.drawText(QRect(x, sy, avail, sub_rect.height() + 4), Qt.TextWordWrap, sub)
-            elif sub and reason:
-                full = f"{sub}   — {reason}"
-                sub_w = fm_sub.horizontalAdvance(sub + "   ")
-                if sub_w + fm_sub.horizontalAdvance("— " + reason) <= avail:
-                    painter.setPen(QColor(DIM))
-                    painter.drawText(x, sy + fm_sub.ascent(), sub)
-                    painter.setPen(QColor(BAD))
-                    painter.drawText(x + sub_w, sy + fm_sub.ascent(), "— " + reason)
+            if reason:
+                if reason_inline:
+                    px = x + fm_sub.horizontalAdvance(sub) + 10
+                    py = sy + max(0, (sub_rect.height() - reason_pill_h) // 2)
                 else:
-                    painter.setPen(QColor(BAD))
-                    painter.drawText(QRect(x, sy, avail, sub_rect.height() + 4), Qt.TextWordWrap, full)
-            else:
-                painter.setPen(QColor(BAD))
-                painter.drawText(QRect(x, sy, avail, sub_rect.height() + 4), Qt.TextWordWrap, reason)
+                    px = x
+                    py = sy + (sub_rect.height() + 4 if sub else 0)
+                pw = min(avail, reason_pill_w)
+                ph = reason_rect.height()
+                pr = QRect(px, py, pw, ph)
+                bdr, bg, fg = TAG_COLORS["a"]
+                painter.setFont(f_tag)
+                painter.setPen(QPen(QColor(bdr), 1))
+                painter.setBrush(QColor(bg))
+                painter.drawRoundedRect(pr, 4, 4)
+                painter.setPen(QColor(fg))
+                flags = Qt.AlignCenter if reason_pill_w <= avail else (Qt.AlignVCenter | Qt.AlignLeft | Qt.TextWordWrap)
+                painter.drawText(pr.adjusted(6, 0, -6, 0), flags, reason)
 
         painter.restore()
 
@@ -321,61 +467,95 @@ class EffectPicker(QDialog):
         in `self.hero` so the caller can keep it for the next picker."""
         super().__init__(parent)
         self.setWindowTitle(title)
-        self.resize(760, 580)
+        self.resize(880, 620)
+        self.setMinimumSize(700, 480)
         self.rows, self.name_of, self.chosen = rows, name_of, None
         self.pool_filter = "all"
         self.hero = hero or ""
-        lay = QVBoxLayout(self)
-        lay.setSpacing(8)
+        self.cat = ""
+        self._weapons_expanded = False
+        self._cat_items: dict[str, QListWidgetItem] = {}
+        self._weapon_items: list[QListWidgetItem] = []
+        self._weapon_header: QListWidgetItem | None = None
 
-        self.search = QLineEdit(placeholderText=t("搜尋名稱、英文、ID 或空白分隔多關鍵字…（↑↓ 選擇，Enter 確定）"))
+        lay = QVBoxLayout(self)
+        lay.setSpacing(10)
+
+        filter_card = QFrame(objectName="pickerFilterCard")
+        fc_lay = QVBoxLayout(filter_card)
+        fc_lay.setContentsMargins(10, 10, 10, 10)
+        fc_lay.setSpacing(8)
+
+        self.search = QLineEdit(
+            objectName="pickerSearch",
+            placeholderText=t("搜尋名稱、英文、ID 或空白分隔多關鍵字…（↑↓ 選擇，Enter 確定）"),
+        )
         self.search.setClearButtonEnabled(True)
-        lay.addWidget(self.search)
+        fc_lay.addWidget(self.search)
 
         meta_bar = QHBoxLayout()
-        self.cmb_hero = QComboBox()
+        meta_bar.setSpacing(8)
+        hero_lbl = QLabel(t("角色"), objectName="filterLabel")
+        hero_lbl.setVisible(hero is not None)
+        meta_bar.addWidget(hero_lbl)
+        self.cmb_hero = QComboBox(objectName="filterCombo")
         self.cmb_hero.addItem(t("全部角色"), "")
         self.cmb_hero.addItem(t("通用詞條"), "_common")
         for en, _zh in HEROES:
             self.cmb_hero.addItem(t("【{hero}】專屬", hero=hero_name(en)), en)
         self.cmb_hero.setCurrentIndex(max(0, self.cmb_hero.findData(self.hero)))
+        self.cmb_hero.setProperty("active", bool(self.hero))
+        _repolish(self.cmb_hero)
         self.cmb_hero.currentIndexChanged.connect(self._hero_changed)
         self.cmb_hero.setVisible(hero is not None)
         meta_bar.addWidget(self.cmb_hero)
-        self.cmb_cat = QComboBox()
-        self.cmb_cat.addItem(t("全部分類"), "")
-        present = {k for e, _, _ in rows for k in e.get("categories", ())}
-        for group, items in CATEGORY_GROUPS:   # only categories that have an effect in this picker, under group headers
-            items = [(k, label) for k, label in items if k in present]
-            if not items:
-                continue
-            self.cmb_cat.addItem(f"— {t(group)} —", None)
-            self.cmb_cat.model().item(self.cmb_cat.count() - 1).setEnabled(False)
-            for key, label in items:
-                self.cmb_cat.addItem(t(label), key)
-        self.cmb_cat.setMaxVisibleItems(30)
-        self._cat_labels = {key: t(label) for key, label in CATEGORIES}
-        self.cmb_cat.currentIndexChanged.connect(self.refill)
-        meta_bar.addWidget(self.cmb_cat)
+
         self._filter_btns: list[tuple[str, QPushButton]] = []
         if show_pool_filter:
+            meta_bar.addWidget(QLabel(t("詞條池"), objectName="filterLabel"))
             for key, label in (("all", t("全部")), ("a", t("A池·需詛咒")), ("bc", t("B/C池"))):
                 btn = QPushButton(label, objectName="filterChip", checkable=True, checked=(key == "all"))
+                btn.setProperty("pool", key)
                 btn.clicked.connect(lambda _=False, k=key: self._set_pool_filter(k))
                 meta_bar.addWidget(btn)
                 self._filter_btns.append((key, btn))
+
         meta_bar.addStretch()
-        self.count_lbl = QLabel(objectName="dim")
+        self.b_reset = QPushButton(t("重設篩選"), objectName="resetFilterBtn")
+        self.b_reset.clicked.connect(self._reset_filters)
+        self.b_reset.setVisible(False)
+        meta_bar.addWidget(self.b_reset)
+        self.count_lbl = QLabel(objectName="badgeDim")
         meta_bar.addWidget(self.count_lbl)
-        lay.addLayout(meta_bar)
+        fc_lay.addLayout(meta_bar)
+        lay.addWidget(filter_card)
+
+        body = QHBoxLayout()
+        body.setSpacing(10)
+
+        sidebar = QFrame(objectName="catSidebar")
+        sidebar.setFixedWidth(232)
+        sb_lay = QVBoxLayout(sidebar)
+        sb_lay.setContentsMargins(0, 0, 0, 0)
+        self.cat_list = QListWidget(objectName="catList")
+        self.cat_list.setItemDelegate(CategoryItemDelegate(self.cat_list))
+        self.cat_list.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.cat_list.setMouseTracking(True)
+        self._build_category_sidebar()
+        self.cat_list.itemClicked.connect(self._on_cat_clicked)
+        self.cat_list.currentItemChanged.connect(self._on_cat_current_changed)
+        sb_lay.addWidget(self.cat_list)
+        body.addWidget(sidebar, 0)
 
         self.list = QListWidget()
         self.list.setItemDelegate(EffectItemDelegate(self.list))
         self.list.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.list.setMouseTracking(True)
-        lay.addWidget(self.list, 1)
+        body.addWidget(self.list, 1)
+        lay.addLayout(body, 1)
 
         foot = QHBoxLayout()
+        foot.addWidget(QLabel(t("↑↓ 移動　Enter 選擇　Esc 取消"), objectName="dim"))
         foot.addStretch()
         b_cancel = QPushButton(t("取消"))
         b_ok = QPushButton(t("確定"), objectName="primary")
@@ -391,6 +571,126 @@ class EffectPicker(QDialog):
         self.search.installEventFilter(self)
         self.refill()
 
+    def _build_category_sidebar(self):
+        self.cat_list.clear()
+        self._cat_items.clear()
+        self._weapon_items.clear()
+        self._weapon_header = None
+
+        all_it = QListWidgetItem()
+        all_it.setData(CAT_ROLE_KIND, "cat")
+        all_it.setData(CAT_ROLE_KEY, "")
+        all_it.setData(CAT_ROLE_LABEL, t("全部分類"))
+        all_it.setData(CAT_ROLE_COUNT, len(self.rows))
+        self.cat_list.addItem(all_it)
+        self._cat_items[""] = all_it
+
+        present = {k for e, _, _ in self.rows for k in e.get("categories", ())}
+        for group, items in CATEGORY_GROUPS:
+            visible_items = [(k, label) for k, label in items if k in present]
+            if not visible_items:
+                continue
+            is_weapons = all(k.startswith("weapon:") for k, _ in visible_items)
+            if is_weapons:
+                hdr = QListWidgetItem()
+                hdr.setData(CAT_ROLE_KIND, "collapsible")
+                hdr.setData(CAT_ROLE_KEY, None)
+                hdr.setData(CAT_ROLE_LABEL, t(group))
+                hdr.setData(CAT_ROLE_COUNT, 0)
+                hdr.setData(CAT_ROLE_EXPANDED, self._weapons_expanded)
+                hdr.setFlags(hdr.flags() & ~Qt.ItemIsSelectable)
+                self.cat_list.addItem(hdr)
+                self._weapon_header = hdr
+                for key, label in visible_items:
+                    it = QListWidgetItem()
+                    it.setData(CAT_ROLE_KIND, "cat")
+                    it.setData(CAT_ROLE_KEY, key)
+                    it.setData(CAT_ROLE_LABEL, t(label))
+                    it.setData(CAT_ROLE_COUNT, 0)
+                    self.cat_list.addItem(it)
+                    it.setHidden(not self._weapons_expanded)
+                    self._cat_items[key] = it
+                    self._weapon_items.append(it)
+            else:
+                hdr = QListWidgetItem()
+                hdr.setData(CAT_ROLE_KIND, "header")
+                hdr.setData(CAT_ROLE_KEY, None)
+                hdr.setData(CAT_ROLE_LABEL, t(group))
+                hdr.setFlags(hdr.flags() & ~Qt.ItemIsEnabled & ~Qt.ItemIsSelectable)
+                self.cat_list.addItem(hdr)
+                for key, label in visible_items:
+                    it = QListWidgetItem()
+                    it.setData(CAT_ROLE_KIND, "cat")
+                    it.setData(CAT_ROLE_KEY, key)
+                    it.setData(CAT_ROLE_LABEL, t(label))
+                    it.setData(CAT_ROLE_COUNT, 0)
+                    self.cat_list.addItem(it)
+                    self._cat_items[key] = it
+
+        self.cat_list.blockSignals(True)
+        self.cat_list.setCurrentItem(all_it)
+        self.cat_list.blockSignals(False)
+
+    def _toggle_weapons(self):
+        self._weapons_expanded = not self._weapons_expanded
+        if self._weapon_header is not None:
+            self._weapon_header.setData(CAT_ROLE_EXPANDED, self._weapons_expanded)
+        for it in self._weapon_items:
+            it.setHidden(not self._weapons_expanded)
+        self.cat_list.blockSignals(True)
+        active_it = self._cat_items.get(self.cat) or self._cat_items.get("")
+        if active_it is not None:
+            self.cat_list.setCurrentItem(active_it)
+        self.cat_list.blockSignals(False)
+        self.cat_list.viewport().update()
+
+    def _on_cat_clicked(self, item: QListWidgetItem):
+        kind = item.data(CAT_ROLE_KIND)
+        if kind == "collapsible":
+            self._toggle_weapons()
+        elif kind == "cat":
+            key = item.data(CAT_ROLE_KEY) or ""
+            if key != self.cat:
+                self.set_category(key)
+
+    def _on_cat_current_changed(self, cur: QListWidgetItem | None, _prev: QListWidgetItem | None):
+        if cur is not None and cur.data(CAT_ROLE_KIND) == "cat":
+            key = cur.data(CAT_ROLE_KEY) or ""
+            if key != self.cat:
+                self.cat = key
+                self.refill()
+
+    def set_category(self, key: str):
+        self.cat = key
+        if key.startswith("weapon:") and not self._weapons_expanded:
+            self._weapons_expanded = True
+            if self._weapon_header is not None:
+                self._weapon_header.setData(CAT_ROLE_EXPANDED, True)
+            for it in self._weapon_items:
+                it.setHidden(False)
+        it = self._cat_items.get(key) or self._cat_items.get("")
+        if it is not None:
+            self.cat_list.blockSignals(True)
+            self.cat_list.setCurrentItem(it)
+            self.cat_list.blockSignals(False)
+        self.refill()
+
+    def _reset_filters(self):
+        self.search.blockSignals(True)
+        self.search.setText("")
+        self.search.blockSignals(False)
+        self.cmb_hero.blockSignals(True)
+        self.cmb_hero.setCurrentIndex(0)
+        self.cmb_hero.blockSignals(False)
+        self.hero = ""
+        self.cmb_hero.setProperty("active", False)
+        _repolish(self.cmb_hero)
+        self.pool_filter = "all"
+        for k, b in self._filter_btns:
+            b.setChecked(k == "all")
+        self.set_category("")
+        self.search.setFocus()
+
     def _set_pool_filter(self, key: str):
         self.pool_filter = key
         for k, b in self._filter_btns:
@@ -399,6 +699,8 @@ class EffectPicker(QDialog):
 
     def _hero_changed(self):
         self.hero = self.cmb_hero.currentData()
+        self.cmb_hero.setProperty("active", bool(self.hero))
+        _repolish(self.cmb_hero)
         self.refill()
 
     def _base_match(self, e: dict) -> bool:
@@ -412,12 +714,15 @@ class EffectPicker(QDialog):
     def _update_cat_counts(self):
         """Category counts follow the Nightfarer / pool filters, so the two filters can be combined at a glance."""
         base = [e for e, _, _ in self.rows if self._base_match(e)]
-        for i in range(1, self.cmb_cat.count()):
-            key = self.cmb_cat.itemData(i)
-            if key is None:                    # group header
-                continue
-            n = sum(1 for e in base if key in e.get("categories", ()))
-            self.cmb_cat.setItemText(i, f"\u3000{self._cat_labels[key]} ({n})")
+        for key, it in self._cat_items.items():
+            if key == "":
+                it.setData(CAT_ROLE_COUNT, len(base))
+            else:
+                it.setData(CAT_ROLE_COUNT, sum(1 for e in base if key in e.get("categories", ())))
+        if self._weapon_header is not None:
+            w_cnt = sum(1 for e in base if any(k.startswith("weapon:") for k in e.get("categories", ())))
+            self._weapon_header.setData(CAT_ROLE_COUNT, w_cnt)
+        self.cat_list.viewport().update()
 
     def eventFilter(self, obj, ev):          # arrow keys in the search box move the list selection
         if obj is self.search and ev.type() == QEvent.KeyPress and ev.key() in (Qt.Key_Up, Qt.Key_Down):
@@ -427,8 +732,10 @@ class EffectPicker(QDialog):
 
     def refill(self):
         tokens = self.search.text().strip().lower().split()
-        cat = self.cmb_cat.currentData()
+        cat = self.cat
         self._update_cat_counts()
+        has_active = bool(tokens or self.hero or cat or self.pool_filter != "all")
+        self.b_reset.setVisible(has_active)
         self.list.clear()
         first = None
         shown = 0
