@@ -13,7 +13,7 @@ const S = {
   slots: [null, null, null], curses: [null, null, null],
   groups: { shop103: true, shop102: true, reward: true, deep102: true, deep103: true },
   groupLabels: {}, normalGroups: [], deepGroups: [],
-  presets: [], check: null, lastSim: null, simStale: false, baseLoaded: false, liveSupported: false,
+  presets: [], check: null, lastSim: null, audit: null, simStale: false, baseLoaded: false, liveSupported: false,
 };
 
 // UI language: source strings are Traditional Chinese; /api/init sends the English table when the language is English
@@ -26,7 +26,7 @@ function t(text, params) {
 
 const DYNAMIC_CONTAINERS = new Set([
   "slots", "checks", "order", "groups", "hero", "preset-select", "lang",
-  "messages", "backup-info", "backup-list", "base-info", "live-hint",
+  "messages", "backup-info", "backup-list", "base-info", "live-hint", "audit", "save-files",
   "verdict", "base-badge", "disc-title", "disc-text", "disc-short",
   "confirm-title", "confirm-msg",
 ]);
@@ -530,6 +530,62 @@ async function run(btn, fn) {
   finally { b.textContent = old; b.disabled = false; updateButtons(); }
 }
 
+// ------------------------------------------------------------------ save audit (read-only)
+const RELIC_COLORS = { 0: "#d0574a", 1: "#5a8fd8", 2: "#d8b84a", 3: "#5fb36a" };
+
+function renderSaveFiles(files) {
+  $("#save-files").replaceChildren(...files.map((f) => el("option", { value: f })));
+  if (!$("#save-path").value && files.length) $("#save-path").value = files[0];
+}
+
+function renderAudit() {
+  const res = S.audit;
+  if (!res) return;
+  const onlyBad = $("#audit-bad-only").checked;
+  const box = $("#audit");
+  const out = [el("p", {}, t("存檔："), el("code", {}, res.path))];
+  if (!res.slots.length) out.push(el("p", { class: "warn" }, t("存檔中沒有角色欄位")));
+  const curseDiv = (c) => el("div", { class: "cur" }, `　└ ${c.name} `, el("span", { class: "sub" }, String(c.id)));
+  for (const s of res.slots) {
+    const cls = s.bad ? "bad" : s.warn ? "warn" : "ok";
+    out.push(el("h4", {}, t("欄位 {n}：{name}", { n: s.index + 1, name: s.name }), "　",
+      el("span", { class: cls }, t("{total} 件遺物，不合法 {bad} 件、需注意 {warn} 件", s))));
+    if (!s.checksumOk) out.push(el("div", { class: "warn" }, "⚠ " + t("此欄位的 MD5 校驗不符（存檔可能損壞或被修改過）")));
+    if (s.note) out.push(el("div", { class: "warn" }, "⚠ " + t("找不到背包清單，已列出所有遺物紀錄（可能包含已賣掉的遺物）")));
+    const rows = s.relics.filter((r) => r.status !== "ok" || !onlyBad);
+    if (!rows.length) {
+      out.push(!s.bad && !s.warn ? el("div", { class: "ok" }, "✓ " + t("沒有發現不合法的遺物"))
+        : el("div", { class: "hint" }, t("（沒有符合條件的遺物）")));
+      continue;
+    }
+    const tb = el("table", { class: "audit-table" });
+    for (const r of rows) {
+      const mark = { ok: ["ok", "✓"], warn: ["warn", "⚠"], bad: ["bad", "✗"] }[r.status];
+      const effs = [];
+      r.effects.forEach((e, i) => {
+        effs.push(el("div", {}, `${e.name} `, el("span", { class: "sub" }, String(e.id))));
+        if (r.curses[i]) effs.push(curseDiv(r.curses[i]));
+      });
+      r.curses.slice(r.effects.length).forEach((c) => { if (c) effs.push(curseDiv(c)); });
+      tb.append(el("tr", {},
+        el("td", { class: mark[0] }, mark[1]),
+        el("td", {}, el("span", { style: `color:${RELIC_COLORS[r.color] || "#8d8a82"}` }, "● "), `${r.name} `,
+          el("span", { class: "sub" }, String(r.id)), r.deep ? el("span", { class: "tag-deep" }, " " + t("深夜")) : "", r.favorite ? " ★" : ""),
+        el("td", {}, effs.length ? effs : "—"),
+        el("td", {}, r.issues.map((i) => el("div", { class: i.level === "error" ? "bad" : "warn" }, (i.level === "error" ? "✗ " : "⚠ ") + i.msg)))));
+    }
+    out.push(tb);
+    if (s.leftovers) out.push(el("div", { class: "hint" }, t("另有 {n} 筆已不在背包中的遺物紀錄（賣掉或分解後殘留），已略過", { n: s.leftovers })));
+  }
+  box.replaceChildren(...out);
+}
+
+async function runAudit() {
+  S.audit = await api("/api/save/audit", { path: $("#save-path").value });
+  renderAudit();
+  msg(t("存檔檢查：{total} 件遺物，不合法 {bad} 件、需注意 {warn} 件", S.audit), S.audit.bad ? "err" : S.audit.warn ? "warn" : "ok");
+}
+
 // ------------------------------------------------------------------ backup
 function renderBackup(b) {
   if (!b) return;
@@ -647,6 +703,10 @@ async function switchLanguage(code) {
     renderBackup(d.backup);
     setupDisclaimer(d.disclaimer);
     renderSlots();
+    if (S.audit) {
+      try { S.audit = await api("/api/save/audit", { path: S.audit.path }); renderAudit(); }
+      catch (e) { S.audit = null; $("#audit").replaceChildren(); }
+    }
     if (chosenIds().effects.length) {
       S.check = await api("/api/check", request());
     }
@@ -763,6 +823,14 @@ async function init() {
       showWarnings(r.warnings); msg("✓ " + r.message); refreshBackup();
     });
   };
+  $("#btn-audit").onclick = () => run("#btn-audit", runAudit);
+  $("#btn-save-detect").onclick = () => run("#btn-save-detect", async () => {
+    const r = await api("/api/save/files", {});
+    renderSaveFiles(r.files);
+    if (r.files.length) $("#save-path").value = r.files[0];
+    else msg(t("找不到遊戲存檔（%APPDATA%\\Nightreign）"), "warn");
+  });
+  $("#audit-bad-only").onchange = renderAudit;
   $("#btn-live-restore").onclick = () => run("#btn-live-restore", async () => msg("✓ " + (await api("/api/live/restore", {})).message));
   $("#btn-live-status").onclick = () => run("#btn-live-status", async () => {
     const r = await api("/api/live/status", {});
@@ -771,6 +839,7 @@ async function init() {
 
   renderPresets();
   renderBackup(d.backup);
+  renderSaveFiles(d.saveFiles || []);
   setupDisclaimer(d.disclaimer);
   renderSlots(); renderCheck(); updateButtons();
 }

@@ -54,6 +54,9 @@ by writing the roll tables straight into the running game (like Smithbox's F5 pa
 - **Live write into the running game** (Python port of Smithbox's *Param Reloader*): no file is overwritten and a
   game restart restores everything. Every row is verified against your `regulation.bin` before anything is written.
 - **Export a modded `regulation.bin`** for mod loaders such as me3 (AES-256-CBC + DCX_ZSTD + BND4, edited in place).
+- **Save check** (read-only) — reads `NR0000.sl2` and lists every relic that is illegal (bad relic ID, effects
+  outside the pool, duplicates / compatibility groups, wrong order, curse pairing, modified or duplicated unique relics),
+  per character slot.
 - **Automatic backups** of the game's `regulation.bin` and your save folder (`%APPDATA%\Nightreign`) before the first
   write; the Steam install and save location are detected automatically.
 - **Two Windows releases** — a single `.exe`, or a portable folder; no Python or Visual C++ runtime needed either way. A browser-based UI is included too.
@@ -112,6 +115,8 @@ Startup errors are written to `logs\error.log` (next to the exe, or `app\logs\` 
 6. **Backups** — before the first write of each session the tool copies `Game\regulation.bin` and
    `%APPDATA%\Nightreign` to `Backup\<timestamp>\` next to the launcher (with a SHA-256 manifest). Use *Back up now*
    for a manual backup.
+7. **Save check** — on the *Save check* tab, pick your `NR0000.sl2` (detected automatically) and press *Check save*.
+   The save is only read; illegal relics are listed per character slot with the reasons.
 
 ## Relic rules documentation
 
@@ -126,6 +131,7 @@ Everything the tool knows is documented and sourced (in Traditional Chinese):
 | [unique-relics.md](docs/unique-relics.md) | Unique / fixed-effect relics and illegal ID ranges |
 | [effect-mechanics.md](docs/effect-mechanics.md) | Compatibility groups, sort order, non-stacking groups, hero-only effects, vessel slots |
 | [relic-tables.md](docs/relic-tables.md) | Table catalogue, forcing strategy, regtool & live editing |
+| [save-audit.md](docs/save-audit.md) | Reading relics from a save, the save check, and what else makes a relic illegal |
 | [relic-list.md](docs/relic-list.md) | Every relic and effect in EN / 繁中 / 简中 (generated) |
 
 ## Development
@@ -177,6 +183,8 @@ Bug reports, rule corrections and pull requests are welcome — see [CONTRIBUTIN
 - [sganggs/nightreign-relic-checker](https://github.com/sganggs/nightreign-relic-checker), [dremary/Night-vassal](https://github.com/dremary/Night-vassal),
   [goblock2021/RelicPicker](https://github.com/goblock2021/RelicPicker), [my-missy.com](https://my-missy.com/nightreign-relics)
   and the community wikis — research references.
+- [Aaryam-S/Nightreign-Relic-Manager](https://github.com/Aaryam-S/Nightreign-Relic-Manager), [cetusk/ERN_RelicForge](https://github.com/cetusk/ERN_RelicForge)
+  and [HogChampTV/nightreign-relic-optimizer](https://github.com/HogChampTV/nightreign-relic-optimizer) — save format references (facts only).
 
 ## Disclaimer
 

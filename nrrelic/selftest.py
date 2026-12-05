@@ -36,6 +36,12 @@ def _checks():
     assert r["ok"], r
     yield "legality check", "ok"
 
+    from .audit import audit_relic, load_relic_index
+    from .savefile import SaveRelic
+    ridx = load_relic_index()
+    assert audit_relic(SaveRelic(0xC0000001, 1000002, [7010500, 7340000, 7000002], [-1] * 3), ridx, idx) == []
+    yield "save audit", f"{len(ridx)} relics"
+
     assert (UI_DIR / "index.html").is_file() and (UI_DIR / "app.js").is_file(), UI_DIR
     yield "web ui files", str(UI_DIR)
 

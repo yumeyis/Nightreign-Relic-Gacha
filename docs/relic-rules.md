@@ -13,6 +13,7 @@
 > | [unique-relics.md](unique-relics.md) | 唯一／固定詞條遺物與非法 ID 範圍 |
 > | [effect-mechanics.md](effect-mechanics.md) | 詞條機制：完整互斥組目錄、sortId、不可疊加組（exclusivityId）、角色限定、容器顏色槽 |
 > | [relic-tables.md](relic-tables.md) | 抽取表目錄、強制詞條的作法、regtool／選擇器的使用 |
+| [save-audit.md](save-audit.md) | 從存檔讀取遺物、「存檔檢查」分頁的檢查項目，以及詞條組成與排序以外的非法條件 |
 
 ---
 

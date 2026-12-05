@@ -500,6 +500,7 @@ class MainWindow(QMainWindow):
         self.groups = {g: True for g in self.data["groups"]}
         self.presets: list[dict] = list(self.data["settings"].get("presets", []))
         self.check_res = None
+        self.audit_res: dict | None = None
         self._last_sim: dict | None = None
         self.pool = QThreadPool.globalInstance()
         self.busy = False
@@ -757,6 +758,37 @@ class MainWindow(QMainWindow):
         self.sim.setHtml(f"<p style='color:{DIM}'>{t('按「模擬結果」查看每種遺物會抽出什麼。')}</p>")
         sv.addWidget(self.sim, 1)
         tabs.addTab(self.sim_tab, t("模擬結果"))
+
+        # --- save audit tab (read-only)
+        a = QWidget()
+        av = QVBoxLayout(a)
+        av.setContentsMargins(6, 6, 6, 6)
+        av.setSpacing(6)
+        ah = QHBoxLayout()
+        self.cmb_save = QComboBox()
+        self.cmb_save.setEditable(True)
+        self.cmb_save.lineEdit().setPlaceholderText(t(r"例：%APPDATA%\Nightreign\<SteamID>\NR0000.sl2"))
+        b_save_browse = QPushButton(t("瀏覽…"), objectName="ghost")
+        b_save_detect = QPushButton(t("偵測"), objectName="ghost")
+        self.b_audit = QPushButton(t("🔍 檢查存檔"), objectName="primary")
+        b_save_browse.clicked.connect(self._browse_save)
+        b_save_detect.clicked.connect(lambda: self._detect_saves())
+        self.b_audit.clicked.connect(self._audit)
+        for x in (self.cmb_save, b_save_browse, b_save_detect, self.b_audit):
+            ah.addWidget(x, 1 if x is self.cmb_save else 0)
+        av.addLayout(ah)
+        oh = QHBoxLayout()
+        self.cb_audit_bad = QCheckBox(t("只列出有問題的遺物"))
+        self.cb_audit_bad.setChecked(True)
+        self.cb_audit_bad.toggled.connect(lambda _on: self._render_audit_view())
+        oh.addWidget(self.cb_audit_bad)
+        oh.addWidget(QLabel(t("只讀取存檔，不會修改。依本工具內建的遊戲資料判斷，結果僅供參考。"), objectName="hint", wordWrap=True), 1)
+        av.addLayout(oh)
+        self.audit_view = QTextBrowser()
+        self.audit_view.setHtml(f"<p style='color:{DIM}'>{t('選擇存檔後按「檢查存檔」，列出存檔中不合法的遺物。')}</p>")
+        av.addWidget(self.audit_view, 1)
+        tabs.addTab(a, t("存檔檢查"))
+        self._detect_saves(quiet=True)
 
         # --- backup tab
         b = QWidget()
@@ -1029,7 +1061,8 @@ class MainWindow(QMainWindow):
             return
         self.svc.save_settings({"language": code})
         self.svc.lang = i18n.set_language(code)
-        saved = (self.ed_reg.text(), self.ed_out.text(), self.log.toHtml(), self.tabs.currentIndex(), self.cb_auto.isChecked())
+        saved = (self.ed_reg.text(), self.ed_out.text(), self.log.toHtml(), self.tabs.currentIndex(), self.cb_auto.isChecked(),
+                 self.cmb_save.currentText(), self.cb_audit_bad.isChecked())
         self.data = self.svc.init()
         self._build()
         self.ed_reg.setText(saved[0])
@@ -1039,6 +1072,14 @@ class MainWindow(QMainWindow):
         self.cb_auto.blockSignals(True)
         self.cb_auto.setChecked(saved[4])
         self.cb_auto.blockSignals(False)
+        self.cmb_save.setEditText(saved[5])
+        self.cb_audit_bad.setChecked(saved[6])
+        if self.audit_res is not None:        # audit texts are language dependent: re-read
+            try:
+                self.audit_res = self.svc.audit_save(self.audit_res["path"])
+                self._render_audit_view()
+            except ServiceError:
+                self.audit_res = None
         self._last_sim = None                       # simulation labels were produced in the old language
         self.sim_stale.setVisible(False)
         self.render_backup(self.svc.backup_status())
@@ -1206,6 +1247,85 @@ class MainWindow(QMainWindow):
         if p:
             self.ed_reg.setText(p)
             self._load_reg()
+
+    # ------------------------------------------------------------- save audit
+    def _detect_saves(self, quiet: bool = False):
+        cur = self.cmb_save.currentText()
+        files = self.svc.save_files()
+        self.cmb_save.clear()
+        self.cmb_save.addItems(files)
+        if cur:
+            self.cmb_save.setEditText(cur)
+        elif not files and not quiet:
+            self.msg(t("找不到遊戲存檔（%APPDATA%\\Nightreign）"), "warn")
+
+    def _browse_save(self):
+        p, _ = QFileDialog.getOpenFileName(self, t("選擇存檔"), self.cmb_save.currentText(),
+                                           t("Nightreign 存檔 (*.sl2 *.co2);;所有檔案 (*)"))
+        if p:
+            self.cmb_save.setEditText(p)
+            self._audit()
+
+    def _audit(self):
+        self.run(self.b_audit, self.svc.audit_save, self.render_audit, self.cmb_save.currentText())
+
+    def render_audit(self, res: dict | None):
+        self.audit_res = res
+        self._render_audit_view()
+        if res is not None:
+            kind = "err" if res["bad"] else "warn" if res["warn"] else "ok"
+            self.msg(t("存檔檢查：{total} 件遺物，不合法 {bad} 件、需注意 {warn} 件", **{k: res[k] for k in ("total", "bad", "warn")}), kind)
+
+    def _render_audit_view(self):
+        res = self.audit_res
+        if res is None:
+            return
+        only_bad = self.cb_audit_bad.isChecked()
+        esc = html.escape
+        colors = {0: "#d0574a", 1: "#5a8fd8", 2: "#d8b84a", 3: "#5fb36a"}
+        out = [f"<p>{t('存檔：')}<code>{esc(res['path'])}</code></p>"]
+        if not res["slots"]:
+            out.append(f"<p style='color:{WARN}'>{t('存檔中沒有角色欄位')}</p>")
+        for s in res["slots"]:
+            head = t("欄位 {n}：{name}", n=s["index"] + 1, name=s["name"])
+            cnt = t("{total} 件遺物，不合法 {bad} 件、需注意 {warn} 件", total=s["total"], bad=s["bad"], warn=s["warn"])
+            col = BAD if s["bad"] else WARN if s["warn"] else OK
+            out.append(f"<h3 style='color:{GOLD2};margin:10px 0 2px'>{esc(head)}　<span style='color:{col};font-size:10pt'>{esc(cnt)}</span></h3>")
+            notes = []
+            if not s["checksumOk"]:
+                notes.append(t("此欄位的 MD5 校驗不符（存檔可能損壞或被修改過）"))
+            if s["note"]:
+                notes.append(t("找不到背包清單，已列出所有遺物紀錄（可能包含已賣掉的遺物）"))
+            for n in notes:
+                out.append(f"<div style='color:{WARN}'>⚠ {esc(n)}</div>")
+            rows = [r for r in s["relics"] if r["status"] != "ok" or not only_bad]
+            if not rows:
+                out.append(f"<div style='color:{OK}'>✓ {t('沒有發現不合法的遺物')}</div>" if not s["bad"] and not s["warn"]
+                           else f"<div style='color:{DIM}'>{t('（沒有符合條件的遺物）')}</div>")
+                continue
+            out.append("<table width='100%' cellspacing=0 cellpadding=4>")
+            for r in rows:
+                mark = {"ok": (OK, "✓"), "warn": (WARN, "⚠"), "bad": (BAD, "✗")}[r["status"]]
+                dot = f"<span style='color:{colors.get(r['color'], DIM)}'>●</span> "
+                tags = (f" <span style='color:{BLUE}'>{t('深夜')}</span>" if r["deep"] else "") + (" ★" if r["favorite"] else "")
+                effs = []
+                for i, e in enumerate(r["effects"]):
+                    effs.append(f"<div>{esc(e['name'])} <span style='color:{DIM}'>{e['id']}</span></div>")
+                    c = r["curses"][i] if i < len(r["curses"]) else None
+                    if c:
+                        effs.append(f"<div style='color:#e89a91'>　└ {esc(c['name'])} <span style='color:{DIM}'>{c['id']}</span></div>")
+                for c in r["curses"][len(r["effects"]):]:
+                    if c:
+                        effs.append(f"<div style='color:#e89a91'>　└ {esc(c['name'])} <span style='color:{DIM}'>{c['id']}</span></div>")
+                iss = "".join(f"<div style='color:{BAD if i['level'] == 'error' else WARN}'>{'✗' if i['level'] == 'error' else '⚠'} {esc(i['msg'])}</div>"
+                              for i in r["issues"])
+                out.append(f"<tr><td valign=top style='color:{mark[0]}'>{mark[1]}</td>"
+                           f"<td valign=top width='28%'>{dot}{esc(r['name'])} <span style='color:{DIM}'>{r['id']}</span>{tags}</td>"
+                           f"<td valign=top width='36%'>{''.join(effs) or '—'}</td><td valign=top>{iss}</td></tr>")
+            out.append("</table>")
+            if s["leftovers"]:
+                out.append(f"<div style='color:{DIM}'>{t('另有 {n} 筆已不在背包中的遺物紀錄（賣掉或分解後殘留），已略過', n=s['leftovers'])}</div>")
+        self.audit_view.setHtml("".join(out))
 
     def _browse_out(self):
         p, _ = QFileDialog.getSaveFileName(self, t("另存 regulation.bin"), self.ed_out.text() or "regulation.bin", "regulation.bin (*.bin)")

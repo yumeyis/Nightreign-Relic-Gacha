@@ -87,6 +87,39 @@ class QtAppTests(unittest.TestCase):
                 self.assertNotIn("deepMode", w.request())
                 w.close()
 
+    def test_save_audit_tab(self):
+        from tests.save_fixture import build_save, slot_plain
+        app = QApplication.instance() or QApplication([])
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            save = d / "NR0000.sl2"
+            save.write_bytes(build_save({0: slot_plain([(1000002, [7010500, 7080000, 6630000], ()),
+                                                        (1000002, [6630000, 7080000, 7010500], ())], name="Tarnished")}))
+            (d / "settings.json").write_text('{"autoBackup": false, "language": "zh_tw"}')
+            with mock.patch.object(svc, "SETTINGS", d / "settings.json"), \
+                    mock.patch.object(svc, "BACKUP_DIR", d / "Backup"), \
+                    mock.patch("nrrelic.backup.detect_regulation", return_value=[]), \
+                    mock.patch("nrrelic.backup.detect_save_dirs", return_value=[d]):
+                w = qa.MainWindow()
+                self.assertEqual(w.cmb_save.currentText(), str(save))        # detected on start
+                w._audit()
+                end = time.time() + 30
+                while w.busy and time.time() < end:
+                    app.processEvents()
+                    time.sleep(0.02)
+                text = w.audit_view.toPlainText()
+                self.assertIn("Tarnished", text)
+                self.assertIn("不合法 1 件", text)
+                self.assertIn("順序錯誤", text)
+                self.assertEqual(text.count("遼闊的火燃情景"), 1)              # the legal one is filtered out
+                w.cb_audit_bad.setChecked(False)
+                self.assertEqual(w.audit_view.toPlainText().count("遼闊的火燃情景"), 2)
+                w.cmb_lang.setCurrentIndex(w.cmb_lang.findData("en"))        # results are re-read in English
+                self.assertIn("Grand Burning Scene", w.audit_view.toPlainText())
+                self.assertFalse(w.cb_audit_bad.isChecked())
+                self.assertEqual(w.cmb_save.currentText(), str(save))
+                w.close()
+
     def test_presets_picker_and_stale_sim(self):
         app = QApplication.instance() or QApplication([])
         with tempfile.TemporaryDirectory() as d:

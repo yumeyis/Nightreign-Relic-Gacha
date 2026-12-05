@@ -11,6 +11,7 @@ from nrrelic import __version__  # noqa: E402
 
 datas = [
     (str(ROOT / "data" / "effects.json"), "data"),
+    (str(ROOT / "data" / "relics.json"), "data"),
     (str(ROOT / "ui"), "ui"),
     (str(ROOT / "LICENSE"), "."),
     (str(ROOT / "THIRD_PARTY_NOTICES.md"), "."),

@@ -45,6 +45,7 @@
   - 會互斥或重複的詞條會變灰，並標示原因。
 - **繁體中文／English 介面**：第一次啟動時依系統語言自動選擇（無法判別時用英文），可在右上角的語言選單切換；
   選擇會記錄在 `settings.json`。詞條名稱跟隨介面語言。
+- **存檔檢查**（唯讀）：讀取 `NR0000.sl2`，依角色欄位列出所有不合法的遺物（遺物 ID 非法、詞條不在池內、重複／互斥、順序錯誤、負面詞條配對、唯一遺物被修改或重複持有）。
 - **即時合法性檢查**：
   - 檢查詞條是否可抽、ID 是否重複、互斥組、負面詞條規則、各遺物來源能否抽到、DLC。
   - 預覽遊戲中的排列順序。
@@ -116,6 +117,7 @@
 6. **備份**：
    - 每次開啟工具後的第一次寫入前，會把 `Game\regulation.bin` 和 `%APPDATA%\Nightreign` 複製到啟動檔旁的 `Backup\<日期時間>\`，並附上 SHA-256 清單。
    - 也可隨時按「立即備份」。
+7. **存檔檢查**：在「存檔檢查」分頁選擇 `NR0000.sl2`（會自動偵測），按「檢查存檔」。只讀取存檔，不合法的遺物會依角色欄位列出原因。
 
 ## 遺物規則文件
 
@@ -128,6 +130,7 @@
 | [unique-relics.md](docs/unique-relics.md) | 唯一／固定詞條遺物與非法 ID 範圍 |
 | [effect-mechanics.md](docs/effect-mechanics.md) | 互斥組、排序、不可疊加組、角色限定、容器顏色槽 |
 | [relic-tables.md](docs/relic-tables.md) | 抽取表目錄、強制詞條的作法、regtool 與即時寫入 |
+| [save-audit.md](docs/save-audit.md) | 從存檔讀取遺物、存檔檢查，以及詞條以外的非法條件 |
 | [relic-list.md](docs/relic-list.md) | 所有遺物與詞條的英文、繁中、簡中名稱（自動產生） |
 
 ## 開發
@@ -180,6 +183,7 @@
 - [Smithbox](https://github.com/vawser/Smithbox)（GPL-3.0）：param 定義與欄位說明、SoulsFormats，以及本工具移植的 Param Reloader。
 - [BlueWhiteCloud/nightreign-relic-build-tool](https://github.com/BlueWhiteCloud/nightreign-relic-build-tool)、[alfizari/Elden-Ring-Nightreign-Save-Editor](https://github.com/alfizari/Elden-Ring-Nightreign-Save-Editor)（MIT）：param 與文字資料。
 - [sganggs/nightreign-relic-checker](https://github.com/sganggs/nightreign-relic-checker)、[dremary/Night-vassal](https://github.com/dremary/Night-vassal)、[goblock2021/RelicPicker](https://github.com/goblock2021/RelicPicker)、[my-missy.com](https://my-missy.com/nightreign-relics) 與各社群 wiki：研究參考。
+- [Aaryam-S/Nightreign-Relic-Manager](https://github.com/Aaryam-S/Nightreign-Relic-Manager)、[cetusk/ERN_RelicForge](https://github.com/cetusk/ERN_RelicForge)、[HogChampTV/nightreign-relic-optimizer](https://github.com/HogChampTV/nightreign-relic-optimizer)：存檔格式參考（只採用事實）。
 
 ## 免責聲明
 

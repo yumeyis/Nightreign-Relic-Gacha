@@ -11,6 +11,8 @@ API (JSON):
   POST /api/live/status     {}                                              -> attach to game, diff vs baseline
   POST /api/live/force      {...}                                           -> write plan into game memory
   POST /api/live/restore    {}                                              -> restore relic tables in memory
+  POST /api/save/files      {}                                              -> detected NR0000.sl2 / .co2
+  POST /api/save/audit      {path}                                          -> read-only legality audit of a save
 """
 from __future__ import annotations
 
@@ -103,6 +105,10 @@ def make_handler(app: App, port: int):
                     res = {"message": app.open_backup_dir()}
                 elif p == "/api/detect":
                     res = app.detect()
+                elif p == "/api/save/files":
+                    res = {"files": app.save_files()}
+                elif p == "/api/save/audit":
+                    res = app.audit_save(str(req.get("path", "")))
                 elif p.startswith("/api/live/"):
                     action = p.rsplit("/", 1)[1]
                     if action not in ("status", "force", "restore"):

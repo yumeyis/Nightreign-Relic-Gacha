@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- *Save check* tab (desktop and browser UI): reads `NR0000.sl2` / `.co2` read-only and lists the illegal relics of
+  every character slot — invalid / collection-record relic IDs, unknown effects, effects outside the relic's pool,
+  effect count vs size, duplicate IDs and compatibility groups, `(sortId, ID)` order, deep-relic curse pairing per
+  row, modified unique relics and duplicate unique relics (2070 only as a warning). Sold-relic leftovers are skipped.
+- `docs/save-audit.md`: save format, the checks, and research on what else can make a relic illegal.
+- `data/relics.json` is bundled in the portable zip and the single exe (used by the save check).
+
 ## [1.0.0] - 2026-12-04
 
 First public release.

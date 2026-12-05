@@ -39,6 +39,33 @@ class UiServerTests(unittest.TestCase):
         deep = check([6630000], [6820000, 6820100, 6820200], "deep", True, idx)    # 1 B effect leaves 2 A slots
         self.assertFalse(deep["ok"])
 
+    def test_save_audit_endpoints(self):
+        import json
+        from http.server import ThreadingHTTPServer
+        import threading
+        import urllib.request
+        from nrrelic.ui_server import make_handler
+        from tests.save_fixture import build_save, slot_plain
+        save = Path(self.tmp.name) / "NR0000.sl2"
+        save.write_bytes(build_save({2: slot_plain([(20000, [7000000], ())])}))
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(self.app, 0))
+        port = srv.server_address[1]
+        srv.RequestHandlerClass = make_handler(self.app, port)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+
+        def post(path, body):
+            req = urllib.request.Request(f"http://127.0.0.1:{port}{path}", json.dumps(body).encode(),
+                                         {"Content-Type": "application/json"})
+            with urllib.request.urlopen(req) as r:
+                return json.loads(r.read())
+        with mock.patch("nrrelic.backup.detect_save_dirs", return_value=[Path(self.tmp.name)]):
+            self.assertEqual(post("/api/save/files", {})["files"], [str(save)])
+        res = post("/api/save/audit", {"path": str(save)})
+        self.assertEqual((res["slots"][0]["index"], res["bad"]), (2, 1))
+        self.assertIn("收藏紀錄用", res["slots"][0]["relics"][0]["issues"][0]["msg"])
+
     def test_check_refuses_regulation_with_unknown_effects(self):
         req = {"effects": [7000002], "curses": [], "mode": "normal", "dlc": True}
         self.app.baseline()

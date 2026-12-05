@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 yumeyis
-"""Shared application logic (settings, baseline regulation, planning, simulation, export, live, backup)."""
+"""Shared application logic (settings, baseline regulation, planning, simulation, export, live, backup, save audit)."""
 from __future__ import annotations
 
 import json
@@ -10,6 +10,8 @@ import threading
 from pathlib import Path
 
 from . import backup as bk
+from . import savefile
+from .audit import audit_save, load_relic_index
 from . import i18n
 from .i18n import t
 from .param import AttachEffectTableParam, ParamError
@@ -34,6 +36,7 @@ class RelicService:
 
     def __init__(self):
         self.idx = load_effect_index()
+        self.relic_idx = load_relic_index()
         self.meta = load_effects()
         self.lock = threading.Lock()
         self.live_lock = threading.Lock()
@@ -52,7 +55,7 @@ class RelicService:
             return {"regulation": "", "out": "", "autoBackup": True}
 
     def save_settings(self, upd: dict) -> None:
-        for k in ("regulation", "out"):
+        for k in ("regulation", "out", "save"):
             if k in upd and isinstance(upd[k], str):
                 self.settings[k] = upd[k].strip().strip('"')
         if isinstance(upd.get("autoBackup"), bool):
@@ -286,6 +289,31 @@ class RelicService:
         return {"regulation": found,
                 "message": t("偵測到: {path}", path=found[0]) if found else t("找不到 Steam 上的 Nightreign 安裝位置，請手動填入")}
 
+    # ---------------------------------------------------------------- save audit (read-only)
+    def save_files(self) -> list[str]:
+        """Detected NR0000.sl2 / .co2 files (newest first), the last audited path first if it still exists."""
+        found = sorted((f for d in bk.detect_save_dirs() for ext in ("*.sl2", "*.co2") for f in d.rglob(ext)),
+                       key=lambda f: f.stat().st_mtime, reverse=True)
+        out = [str(f) for f in found]
+        last = self.settings.get("save", "")
+        if last and Path(last).is_file():
+            out = [last] + [f for f in out if f != last]
+        return out
+
+    def audit_save(self, path: str) -> dict:
+        path = (path or "").strip().strip('"')
+        if not path:
+            raise ServiceError(t("請先選擇存檔（NR0000.sl2）"))
+        if not Path(path).is_file():
+            raise ServiceError(t("找不到檔案: {path}", path=path))
+        try:
+            save = savefile.read_save(path)
+        except savefile.SaveError as e:
+            raise ServiceError(t("無法讀取存檔: {e}", e=e)) from None
+        if self.settings.get("save") != path:
+            self.save_settings({"save": path})
+        return audit_save(save, self.relic_idx, self.idx)
+
     # ---------------------------------------------------------------- live
     def _attach(self):
         from .live import LiveAttachEffectTable, LiveError, WindowsProcessMemory
@@ -354,7 +382,7 @@ class RelicService:
                 "settings": self.settings, "baseInfo": info, "baseLoaded": self._base is not None,
                 **self.language_info(),
                 "liveSupported": sys.platform == "win32", "platform": sys.platform,
-                "backup": self.backup_status(), "disclaimer": self.disclaimer()}
+                "backup": self.backup_status(), "saveFiles": self.save_files(), "disclaimer": self.disclaimer()}
 
     def language_info(self) -> dict:
         """Current UI language and, for non-source languages, the translation table the web UI applies."""

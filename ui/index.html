@@ -68,6 +68,7 @@
     <div class="tabs" id="apply-tabs" role="tablist">
       <button data-tab="write" class="tab on" role="tab" aria-selected="true">寫入</button>
       <button data-tab="sim" class="tab" role="tab" aria-selected="false">模擬結果</button>
+      <button data-tab="audit" class="tab" role="tab" aria-selected="false">存檔檢查</button>
       <button data-tab="backup" class="tab" role="tab" aria-selected="false">備份</button>
     </div>
 
@@ -111,6 +112,22 @@
     <div class="tab-pane hidden" data-pane="sim">
       <div id="sim-stale" class="stale-banner hidden">⚠ 詞條或設定已變更，以下為舊模擬結果，請重新按「模擬結果」</div>
       <div id="sim"><p class="hint">按「模擬結果」查看每種遺物會抽出什麼。</p></div>
+    </div>
+
+    <div class="tab-pane hidden" data-pane="audit">
+      <div class="field">
+        <div class="inline">
+          <input id="save-path" list="save-files" placeholder="例：%APPDATA%\Nightreign\<SteamID>\NR0000.sl2">
+          <datalist id="save-files"></datalist>
+          <button id="btn-save-detect" class="ghost">偵測</button>
+          <button id="btn-audit" class="primary">🔍 檢查存檔</button>
+        </div>
+        <div class="inline">
+          <label class="chk"><input type="checkbox" id="audit-bad-only" checked> 只列出有問題的遺物</label>
+          <span class="hint">只讀取存檔，不會修改。依本工具內建的遊戲資料判斷，結果僅供參考。</span>
+        </div>
+      </div>
+      <div id="audit"><p class="hint">選擇存檔後按「檢查存檔」，列出存檔中不合法的遺物。</p></div>
     </div>
 
     <div class="tab-pane hidden" data-pane="backup">

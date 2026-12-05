@@ -33,6 +33,8 @@ nrrelic/            核心程式庫
   eac.py              Easy Anti-Cheat 服務與程序偵測
   live.py             即時修改遊戲記憶體（Windows，移植自 Smithbox Param Reloader）
   backup.py           Steam／存檔位置偵測與備份
+  savefile.py         唯讀解析存檔（NR0000.sl2）中的遺物
+  audit.py            存檔中遺物的逐件合法性檢查（docs/save-audit.md）
   disclaimer.py       免責聲明文字與版本（繁中／英文）
   i18n.py             介面語言偵測與 t()；i18n_en.py = 英文翻譯
   service.py          兩種介面共用的邏輯

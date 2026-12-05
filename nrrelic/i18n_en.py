@@ -382,4 +382,58 @@ EN: dict[str, str] = {
     "配裝名稱：": "Preset name:",
     "輸入配裝名稱…": "Enter preset name…",
     "需先載入原版 regulation.bin": "Load the vanilla regulation.bin first",
+
+    # save audit tab
+    "存檔檢查": "Save check",
+    "🔍 檢查存檔": "🔍 Check save",
+    "選擇存檔": "Choose save file",
+    "Nightreign 存檔 (*.sl2 *.co2);;所有檔案 (*)": "Nightreign save (*.sl2 *.co2);;All files (*)",
+    "例：%APPDATA%\\Nightreign\\<SteamID>\\NR0000.sl2": "e.g. %APPDATA%\\Nightreign\\<SteamID>\\NR0000.sl2",
+    "只列出有問題的遺物": "Only list relics with problems",
+    "只讀取存檔，不會修改。依本工具內建的遊戲資料判斷，結果僅供參考。":
+        "The save is only read, never modified. Judged with the game data bundled with this tool; for reference only.",
+    "選擇存檔後按「檢查存檔」，列出存檔中不合法的遺物。":
+        "Choose a save and press \"Check save\" to list the illegal relics in it.",
+    "請先選擇存檔（NR0000.sl2）": "Choose a save file first (NR0000.sl2)",
+    "無法讀取存檔: {e}": "Cannot read the save: {e}",
+    "存檔：": "Save: ",
+    "存檔中沒有角色欄位": "The save has no character slots",
+    "欄位 {n}：{name}": "Slot {n}: {name}",
+    "（無名稱）": "(no name)",
+    "{total} 件遺物，不合法 {bad} 件、需注意 {warn} 件": "{total} relics, {bad} illegal, {warn} to note",
+    "存檔檢查：{total} 件遺物，不合法 {bad} 件、需注意 {warn} 件": "Save check: {total} relics, {bad} illegal, {warn} to note",
+    "此欄位的 MD5 校驗不符（存檔可能損壞或被修改過）": "This slot's MD5 checksum does not match (the save may be damaged or modified)",
+    "找不到背包清單，已列出所有遺物紀錄（可能包含已賣掉的遺物）":
+        "Inventory list not found; all relic records are listed (may include sold relics)",
+    "沒有發現不合法的遺物": "No illegal relics found",
+    "（沒有符合條件的遺物）": "(no matching relics)",
+    "另有 {n} 筆已不在背包中的遺物紀錄（賣掉或分解後殘留），已略過":
+        "{n} more relic record(s) are no longer in the inventory (left over after selling) and were skipped",
+    "深夜": "Deep",
+    "遺物 ID {id} 不是遊戲會發放的遺物（測試／道具 row 或不存在的 ID）":
+        "Relic ID {id} is not a relic the game gives out (test / item row or nonexistent ID)",
+    "遺物 ID {id} 是收藏紀錄用的 row（20000–30035），遊戲不會發放，常見於作弊器":
+        "Relic ID {id} is a collection-record row (20000–30035) the game never gives out; common in cheat tools",
+    "唯一遺物的固定詞條被修改：應為 {want}，實際為 {got}": "Fixed effects of a unique relic were changed: expected {want}, found {got}",
+    "唯一遺物不會有負面詞條: {names}": "Unique relics have no curses: {names}",
+    "唯一遺物重複持有 {n} 件": "Unique relic owned {n} times",
+    "重複持有 {n} 件；1.03.2 以前可因 bug 重複取得，可能是正常遊玩的結果":
+        "Owned {n} times; before 1.03.2 a bug could give duplicates, so this may come from normal play",
+    "正面詞條之間有空槽（空槽只能在最後）": "Empty slot between effects (empty slots may only be at the end)",
+    "詞條數 {n} 與遺物尺寸不符（應為 {size} 條）": "{n} effect(s) does not match the relic size (should be {size})",
+    "負面詞條出現在正面欄位: {names}": "Curse in a positive effect slot: {names}",
+    "不在深夜遺物詞條池（權重 0 或不在表內）: {names}": "Not in the deep relic effect pools (weight 0 or not in the table): {names}",
+    "{names} 只在 {other} 池，這件遺物的版本照理只抽 {own} 池（可能只是 ID 與實際模板不同）":
+        "{names} is only in pool {other}, but this relic's version should roll pool {own} (the ID may just differ from the real template)",
+    "第 {row} 列的負面欄位放了正面詞條: {name}": "Row {row}: a positive effect in the curse slot: {name}",
+    "第 {row} 列沒有正面詞條，卻有負面詞條": "Row {row} has a curse but no effect",
+    "第 {row} 列 {name} 是 A 池（需詛咒）詞條，必須搭配負面詞條": "Row {row}: {name} is a pool-A (curse-requiring) effect and must carry a curse",
+    "第 {row} 列 {name} 不是 A 池詞條，不會帶負面詞條": "Row {row}: {name} is not a pool-A effect and cannot carry a curse",
+    "1.02 舊池": "1.02 old pool",
+    "一般遺物詞條池": "normal relic effect pool",
+    "不在{where}（Boss 專屬／深夜專屬／未實裝）: {names}": "Not in the {where} (boss-only / deep-only / unused): {names}",
+    "一般遺物不會有負面詞條: {names}": "Normal relics have no curses: {names}",
+    "詞條重複: {names}": "Duplicate effects: {names}",
+    "{a} ↔ {b} 屬於同一互斥組 {c}": "{a} ↔ {b} are in the same compatibility group {c}",
+    "詞條順序錯誤：應依 (sortId, ID) 排成 {order}": "Wrong effect order: by (sortId, ID) it should be {order}",
 }

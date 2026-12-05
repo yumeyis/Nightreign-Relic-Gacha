@@ -12,7 +12,7 @@ Layout of dist/NightreignRelicGacha-win64/:
   python/                      official python.org "embeddable" CPython (win_amd64) + site-packages
                                (zstandard, cryptography, cffi, PySide6-Essentials from prebuilt win_amd64
                                wheels; unused Qt parts trimmed, then every DLL import is verified)
-  app/                         nrrelic/, ui/, data/effects.json, tools/
+  app/                         nrrelic/, ui/, data/effects.json + relics.json, tools/
 
 Usage:  .venv/bin/python tools/build_windows.py [--python 3.13.17]
 Downloads are cached in build/cache/.
@@ -35,7 +35,7 @@ NAME = "NightreignRelicGacha-win64"
 PACKAGES = ["zstandard", "cryptography", "PySide6-Essentials"]
 
 APP_FILES = [
-    ("nrrelic", "*.py"), ("ui", "*"), ("data", "effects.json"),
+    ("nrrelic", "*.py"), ("ui", "*"), ("data", "effects.json"), ("data", "relics.json"),
     ("tools", "relic_ui.py"), ("tools", "relic_qt.py"), ("tools", "regtool.py"),
 ]
 

@@ -209,3 +209,15 @@ footer a { color: var(--gold); margin-left: 8px; }
   .top-spacer { display: none; }
   .top-lang { justify-content: center; }
 }
+#audit h4 { margin: 14px 0 6px; color: var(--gold2); font-weight: 600; }
+#audit .ok { color: var(--ok); }
+#audit .bad { color: var(--bad); }
+#audit .warn { color: var(--warn); }
+#audit .cur { color: #e89a91; }
+#audit .sub { color: var(--dim); font-size: 11px; }
+#audit .tag-deep { color: #6fa3e0; font-size: 12px; }
+.audit-table { width: 100%; border-collapse: collapse; }
+.audit-table td { padding: 6px; border-top: 1px solid #26262c; vertical-align: top; }
+.audit-table td:first-child { width: 18px; }
+.audit-table td:nth-child(2) { width: 28%; }
+.audit-table td:nth-child(3) { width: 36%; }
