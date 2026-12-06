@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-06
+
 ### Changed
 - The Nightfarer filter moved from the toolbar into the effect picker; the choice is kept for the next picker.
 
@@ -73,5 +75,6 @@ First public release.
 - Disclaimer (English / 繁體中文) accepted on first start of both UIs.
 - Relic data in EN / 繁中 / 简中 and sourced documentation of all relic rules and mechanics.
 
-[Unreleased]: ../../compare/v1.0.0...HEAD
+[Unreleased]: ../../compare/v1.1.0...HEAD
+[1.1.0]: ../../compare/v1.0.0...v1.1.0
 [1.0.0]: ../../releases/tag/v1.0.0
