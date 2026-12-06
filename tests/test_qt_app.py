@@ -399,5 +399,13 @@ class QtLibraryTests(unittest.TestCase):
                 self.assertEqual(lib.tabs.currentIndex(), 1)
                 self.assertEqual([x["name"] for x in w.svc.combos()], ["Mine", "Boss"])
                 self.assertEqual(lib.current()["name"], "Boss")
+                with mock.patch.object(qa.QFileDialog, "getOpenFileName", return_value=(str(save), "")):
+                    lib.b_open.click()                              # choose a save file from the library
+                end = time.time() + 30
+                while w.busy and time.time() < end:
+                    app.processEvents()
+                    time.sleep(0.02)
+                self.assertEqual(w.cmb_save.currentText(), str(save))
+                self.assertEqual(lib.cmb_saved.count(), 2)
                 self.assertEqual(save.read_bytes(), before)
                 w.close()

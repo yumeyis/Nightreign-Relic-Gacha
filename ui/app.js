@@ -702,6 +702,22 @@ function setMode(mode) {
 
 async function runAudit() {
   S.audit = await api("/api/save/audit", { path: $("#save-path").value });
+  afterAudit();
+}
+
+// a save chosen in the browser: sent to the local server as base64, read there and never stored
+async function auditFile(file) {
+  const data = await new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(String(fr.result).replace(/^data:[^,]*,/, ""));
+    fr.onerror = () => reject(fr.error || new Error(file.name));
+    fr.readAsDataURL(file);
+  });
+  S.audit = await api("/api/save/audit-file", { name: file.name, data });
+  afterAudit();
+}
+
+function afterAudit() {
   renderAudit();
   renderLibrary();
   msg(t("存檔檢查：{total} 件遺物，不合法 {bad} 件、需注意 {warn} 件", S.audit), S.audit.bad ? "err" : S.audit.warn ? "warn" : "ok");
@@ -825,7 +841,7 @@ async function switchLanguage(code) {
     setupDisclaimer(d.disclaimer);
     renderSlots();
     if (S.audit) {
-      try { S.audit = await api("/api/save/audit", { path: S.audit.path }); renderAudit(); }
+      try { S.audit = await api("/api/save/reaudit", {}); renderAudit(); }
       catch (e) { S.audit = null; $("#audit").replaceChildren(); }
     }
     S.vessels = d.vessels || S.vessels;           // labels are in the new language
@@ -1370,6 +1386,12 @@ function setupLibrary(d) {
   $("#btn-lib").onclick = () => setLibOpen(!L.open);
   document.querySelectorAll("#lib-tabs .tab").forEach((b) => b.onclick = () => switchLibTab(b.dataset.tab));
   $("#btn-lib-read").onclick = () => run("#btn-lib-read", runAudit);
+  $("#btn-lib-open").onclick = () => $("#lib-save-file").click();
+  $("#lib-save-file").onchange = (ev) => {
+    const f = ev.target.files[0];
+    ev.target.value = "";
+    if (f) run("#btn-lib-open", () => auditFile(f));
+  };
   $("#lib-char").onchange = (ev) => { L.slot = ev.target.value === "" ? null : Number(ev.target.value); renderLibList(); renderCombos(); renderSaved(); };
   for (const id of ["#lib-kind", "#lib-status", "#lib-cat", "#lib-hero"]) $(id).onchange = renderLibList;
   $("#lib-search").oninput = renderLibList;

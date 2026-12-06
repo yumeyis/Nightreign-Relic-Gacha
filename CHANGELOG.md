@@ -12,7 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 - Relic library and relic combinations (desktop and browser UI): a collapsible panel next to the effect selector
   (*☰ Relic library*, top left).
-  - Lists the relics of a save character slot (read-only, shares the save check's reading) with its own filters:
+  - Lists the relics of a save character slot (read-only, shares the save check's reading; *Open…* reads another
+    save file, in the browser UI from a file chosen in the browser) with its own filters:
     normal / deep, color, effect category, Nightfarer (relics without other Nightfarers' effects), favorites, unique
     relics, issues, used / unused in combinations. A relic shows which combinations use it, can be added to a
     combination, or its effects can be opened in the selector.

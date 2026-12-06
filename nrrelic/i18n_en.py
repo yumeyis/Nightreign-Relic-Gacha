@@ -634,4 +634,7 @@ EN: dict[str, str] = {
     '複製整組為自訂組合': 'Copy as my combination',
     '匯出這個組合…': 'Export this combination…',
     '匯出全部組合…': 'Export all combinations…',
+    '📂 開啟…': '📂 Open…',
+    '選擇其他存檔檔案來讀取（也會成為「存檔檢查」分頁的存檔）': 'Read another save file (it also becomes the save of the Save check tab)',
+    '選擇其他存檔檔案來讀取（只讀取，不會上傳到網路）': 'Read another save file (read-only; it is not sent to the internet)',
 }

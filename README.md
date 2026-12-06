@@ -125,7 +125,8 @@ Startup errors are written to `logs\error.log` (next to the exe, or `app\logs\` 
    for a manual backup.
 7. **Save check** — on the *Save check* tab, pick your `NR0000.sl2` (detected automatically) and press *Check save*.
    The save is only read; illegal relics are listed per character slot with the reasons.
-8. **Relic library & combinations** — press *☰ Relic library* (top left), then *Read save*. Pick a relic to see
+8. **Relic library & combinations** — press *☰ Relic library* (top left), then *Read save* (the save of the *Save
+   check* tab) or *Open…* to choose a save file. Pick a relic to see
    which combinations use it, *Add to combination…*, or *Open in selector* to roll its effects. On the
    *My combinations* tab choose a Nightfarer and vessel, click a slot to pick a relic from the save, and use *More* to
    rename, duplicate, delete, import or export. A shared combination shows which relics you own (identical effects

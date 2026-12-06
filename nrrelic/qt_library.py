@@ -212,8 +212,12 @@ class LibraryPanel(QFrame):
         self.b_read = QPushButton(t("↻ 讀取存檔"), objectName="ghost")
         self.b_read.setToolTip(t("讀取「存檔檢查」分頁選擇的存檔"))
         self.b_read.clicked.connect(self.win._audit)
+        self.b_open = QPushButton(t("📂 開啟…"), objectName="ghost")
+        self.b_open.setToolTip(t("選擇其他存檔檔案來讀取（也會成為「存檔檢查」分頁的存檔）"))
+        self.b_open.clicked.connect(self.win._browse_save)
         h.addWidget(self.cmb_char, 1)
         h.addWidget(self.b_read)
+        h.addWidget(self.b_open)
         v.addLayout(h)
 
         self.tabs = QTabWidget()

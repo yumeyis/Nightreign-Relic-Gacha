@@ -16,6 +16,8 @@ API (JSON):
 """
 from __future__ import annotations
 
+import base64
+import binascii
 import json
 import threading
 from http import HTTPStatus
@@ -109,6 +111,14 @@ def make_handler(app: App, port: int):
                     res = {"files": app.save_files()}
                 elif p == "/api/save/audit":
                     res = app.audit_save(str(req.get("path", "")))
+                elif p == "/api/save/audit-file":           # file chosen in the browser, base64; never stored
+                    try:
+                        data = base64.b64decode(str(req.get("data", "")), validate=True)
+                    except (binascii.Error, ValueError):
+                        return self._json({"error": t("無法讀取存檔: {e}", e="base64")}, 400)
+                    res = app.audit_save_data(data, str(req.get("name", "")))
+                elif p == "/api/save/reaudit":
+                    res = app.reaudit()
                 elif p == "/api/combos/save":
                     res = {"combo": app.save_combo(req.get("combo") or {}), "combos": app.combos()}
                 elif p == "/api/combos/delete":

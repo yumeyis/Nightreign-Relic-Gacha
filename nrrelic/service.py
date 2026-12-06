@@ -51,6 +51,7 @@ class RelicService:
         self._base_parts: tuple | None = None       # (BND4 version, compression, rows, looks modified)
         self.session_backup: dict | None = None     # first backup made since the tool started
         self.last_audit: dict | None = None         # last save read (save check tab and relic library share it)
+        self._audit_source: tuple[str, bytes | None] | None = None   # (path or file name, uploaded bytes)
         self._combos: list[dict] | None = None
 
     # ---------------------------------------------------------------- settings / baseline
@@ -319,8 +320,27 @@ class RelicService:
             raise ServiceError(t("無法讀取存檔: {e}", e=e)) from None
         if self.settings.get("save") != path:
             self.save_settings({"save": path})
+        self._audit_source = (path, None)
         self.last_audit = audit_save(save, self.relic_idx, self.idx)
         return self.last_audit
+
+    def audit_save_data(self, data: bytes, name: str) -> dict:
+        """Read a save given as bytes (a file chosen in the browser). Read-only, nothing is written to disk."""
+        name = str(name or "").replace("\\", "/").rsplit("/", 1)[-1] or "NR0000.sl2"     # browsers send base names
+        try:
+            save = savefile.parse_save(bytes(data), name)
+        except savefile.SaveError as e:
+            raise ServiceError(t("無法讀取存檔: {e}", e=e)) from None
+        self._audit_source = (name, bytes(data))
+        self.last_audit = {**audit_save(save, self.relic_idx, self.idx), "uploaded": True}
+        return self.last_audit
+
+    def reaudit(self) -> dict:
+        """Read the last save again (its texts depend on the UI language)."""
+        if self._audit_source is None:
+            raise ServiceError(t("請先選擇存檔（NR0000.sl2）"))
+        name, data = self._audit_source
+        return self.audit_save(name) if data is None else self.audit_save_data(data, name)
 
     # ---------------------------------------------------------------- relic combinations (never touch the save)
     def combos(self) -> list[dict]:

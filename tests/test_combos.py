@@ -285,3 +285,17 @@ class SavePresetTests(unittest.TestCase):
         s = res["slots"][0]
         self.assertEqual((s["total"], s["presets"]), (2, []))
         self.assertIn("marker", s["loadoutNote"])
+
+    def test_audit_uploaded_bytes(self):
+        path = self._save(self._block())
+        data = Path(path).read_bytes()
+        res = self.app.audit_save_data(data, r"C:\\x\\NR0000.sl2")
+        self.assertEqual((res["path"], res["uploaded"], res["total"]), ("NR0000.sl2", True, 2))
+        self.assertEqual(len(self.app.save_presets(0)), 4)
+        self.assertNotIn("save", json.loads((self.d / "settings.json").read_text()))    # not remembered
+        self.assertTrue(self.app.reaudit()["uploaded"])
+        with self.assertRaises(svc.ServiceError):
+            self.app.audit_save_data(b"junk", "x.sl2")
+        self.assertFalse(self.app.audit_save(path).get("uploaded"))
+        self.assertFalse(self.app.reaudit().get("uploaded"))
+

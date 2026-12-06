@@ -1483,7 +1483,7 @@ class MainWindow(QMainWindow):
         self.cb_audit_bad.setChecked(saved[6])
         if self.audit_res is not None:        # audit texts are language dependent: re-read
             try:
-                self.audit_res = self.svc.audit_save(self.audit_res["path"])
+                self.audit_res = self.svc.reaudit()
                 self._render_audit_view()
             except ServiceError:
                 self.audit_res = None

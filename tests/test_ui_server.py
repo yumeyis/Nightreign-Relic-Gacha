@@ -116,6 +116,13 @@ class UiServerTests(unittest.TestCase):
         self.assertEqual([c["name"] for c in pres], ["Game"])
         doc = post("/api/combos/export", {"ids": [pres[0]["id"]], "slot": 0})
         self.assertEqual(doc["combos"][0]["name"], "Game")
+        import base64
+        up = post("/api/save/audit-file", {"name": "mine.sl2", "data": base64.b64encode(save.read_bytes()).decode()})
+        self.assertEqual((up["path"], up["slots"][0]["presets"][0]["name"]), ("mine.sl2", "Game"))
+        self.assertEqual(post("/api/save/reaudit", {})["path"], "mine.sl2")
+        with self.assertRaises(urllib.error.HTTPError) as e:
+            post("/api/save/audit-file", {"name": "x", "data": "!!"})
+        self.assertEqual(e.exception.code, 400)
         self.assertEqual(len(self.app.init()["vessels"]), 74)
 
     def test_check_refuses_regulation_with_unknown_effects(self):

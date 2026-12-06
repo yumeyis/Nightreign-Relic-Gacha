@@ -286,6 +286,11 @@ def read_save(path: str | Path) -> SaveFile:
         data = path.read_bytes()
     except OSError as e:
         raise SaveError(str(e)) from None
+    return parse_save(data, path)
+
+
+def parse_save(data: bytes, path: str | Path) -> SaveFile:
+    """Parse the bytes of a save file; path is only reported back (e.g. the name of an uploaded file)."""
     entries = bnd4_entries(data)
     if len(entries) < SLOT_COUNT:
         raise SaveError(f"only {len(entries)} BND4 entries")
