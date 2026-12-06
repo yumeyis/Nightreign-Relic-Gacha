@@ -11,6 +11,7 @@ dist/
 
 # Local, user-specific runtime files
 settings.json
+combos.json
 Backup/
 logs/
 *.vanilla.bak

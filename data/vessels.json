@@ -1,0 +1,1112 @@
+[
+ {
+  "id": 1000,
+  "hero": "Wylder",
+  "slots": [
+   0,
+   0,
+   1
+  ],
+  "deepSlots": [
+   0,
+   0,
+   1
+  ],
+  "unlockFlag": 0
+ },
+ {
+  "id": 1001,
+  "hero": "Wylder",
+  "slots": [
+   2,
+   3,
+   3
+  ],
+  "deepSlots": [
+   2,
+   3,
+   3
+  ],
+  "unlockFlag": 60010
+ },
+ {
+  "id": 1002,
+  "hero": "Wylder",
+  "slots": [
+   0,
+   2,
+   4
+  ],
+  "deepSlots": [
+   0,
+   1,
+   3
+  ],
+  "unlockFlag": 60020
+ },
+ {
+  "id": 1003,
+  "hero": "Wylder",
+  "slots": [
+   1,
+   1,
+   2
+  ],
+  "deepSlots": [
+   1,
+   1,
+   2
+  ],
+  "unlockFlag": 60030
+ },
+ {
+  "id": 1004,
+  "hero": "Wylder",
+  "slots": [
+   1,
+   0,
+   0
+  ],
+  "deepSlots": [
+   3,
+   2,
+   2
+  ],
+  "unlockFlag": 60040
+ },
+ {
+  "id": 1005,
+  "hero": "Wylder",
+  "slots": [
+   1,
+   3,
+   2
+  ],
+  "deepSlots": [
+   1,
+   3,
+   2
+  ],
+  "unlockFlag": 60600
+ },
+ {
+  "id": 1006,
+  "hero": "Wylder",
+  "slots": [
+   3,
+   3,
+   2
+  ],
+  "deepSlots": [
+   0,
+   3,
+   4
+  ],
+  "unlockFlag": 60610
+ },
+ {
+  "id": 2000,
+  "hero": "Guardian",
+  "slots": [
+   0,
+   2,
+   2
+  ],
+  "deepSlots": [
+   0,
+   2,
+   2
+  ],
+  "unlockFlag": 0
+ },
+ {
+  "id": 2001,
+  "hero": "Guardian",
+  "slots": [
+   1,
+   1,
+   3
+  ],
+  "deepSlots": [
+   1,
+   1,
+   3
+  ],
+  "unlockFlag": 60060
+ },
+ {
+  "id": 2002,
+  "hero": "Guardian",
+  "slots": [
+   1,
+   2,
+   4
+  ],
+  "deepSlots": [
+   0,
+   1,
+   2
+  ],
+  "unlockFlag": 60070
+ },
+ {
+  "id": 2003,
+  "hero": "Guardian",
+  "slots": [
+   0,
+   3,
+   3
+  ],
+  "deepSlots": [
+   0,
+   3,
+   3
+  ],
+  "unlockFlag": 60080
+ },
+ {
+  "id": 2004,
+  "hero": "Guardian",
+  "slots": [
+   2,
+   2,
+   0
+  ],
+  "deepSlots": [
+   3,
+   3,
+   1
+  ],
+  "unlockFlag": 60090
+ },
+ {
+  "id": 2005,
+  "hero": "Guardian",
+  "slots": [
+   2,
+   3,
+   3
+  ],
+  "deepSlots": [
+   2,
+   3,
+   3
+  ],
+  "unlockFlag": 60620
+ },
+ {
+  "id": 2006,
+  "hero": "Guardian",
+  "slots": [
+   3,
+   1,
+   1
+  ],
+  "deepSlots": [
+   0,
+   1,
+   4
+  ],
+  "unlockFlag": 60630
+ },
+ {
+  "id": 3000,
+  "hero": "Ironeye",
+  "slots": [
+   2,
+   3,
+   3
+  ],
+  "deepSlots": [
+   2,
+   3,
+   3
+  ],
+  "unlockFlag": 0
+ },
+ {
+  "id": 3001,
+  "hero": "Ironeye",
+  "slots": [
+   0,
+   1,
+   2
+  ],
+  "deepSlots": [
+   0,
+   1,
+   2
+  ],
+  "unlockFlag": 60110
+ },
+ {
+  "id": 3002,
+  "hero": "Ironeye",
+  "slots": [
+   0,
+   3,
+   4
+  ],
+  "deepSlots": [
+   0,
+   0,
+   3
+  ],
+  "unlockFlag": 60120
+ },
+ {
+  "id": 3003,
+  "hero": "Ironeye",
+  "slots": [
+   1,
+   2,
+   2
+  ],
+  "deepSlots": [
+   1,
+   2,
+   2
+  ],
+  "unlockFlag": 60130
+ },
+ {
+  "id": 3004,
+  "hero": "Ironeye",
+  "slots": [
+   3,
+   3,
+   2
+  ],
+  "deepSlots": [
+   1,
+   1,
+   0
+  ],
+  "unlockFlag": 60140
+ },
+ {
+  "id": 3005,
+  "hero": "Ironeye",
+  "slots": [
+   1,
+   1,
+   3
+  ],
+  "deepSlots": [
+   1,
+   1,
+   3
+  ],
+  "unlockFlag": 60640
+ },
+ {
+  "id": 3006,
+  "hero": "Ironeye",
+  "slots": [
+   2,
+   1,
+   0
+  ],
+  "deepSlots": [
+   2,
+   3,
+   4
+  ],
+  "unlockFlag": 60650
+ },
+ {
+  "id": 4000,
+  "hero": "Duchess",
+  "slots": [
+   0,
+   1,
+   1
+  ],
+  "deepSlots": [
+   0,
+   1,
+   1
+  ],
+  "unlockFlag": 0
+ },
+ {
+  "id": 4001,
+  "hero": "Duchess",
+  "slots": [
+   2,
+   2,
+   3
+  ],
+  "deepSlots": [
+   2,
+   2,
+   3
+  ],
+  "unlockFlag": 60160
+ },
+ {
+  "id": 4002,
+  "hero": "Duchess",
+  "slots": [
+   1,
+   2,
+   4
+  ],
+  "deepSlots": [
+   0,
+   1,
+   2
+  ],
+  "unlockFlag": 60170
+ },
+ {
+  "id": 4003,
+  "hero": "Duchess",
+  "slots": [
+   0,
+   0,
+   3
+  ],
+  "deepSlots": [
+   0,
+   0,
+   3
+  ],
+  "unlockFlag": 60180
+ },
+ {
+  "id": 4004,
+  "hero": "Duchess",
+  "slots": [
+   1,
+   1,
+   0
+  ],
+  "deepSlots": [
+   3,
+   3,
+   2
+  ],
+  "unlockFlag": 60190
+ },
+ {
+  "id": 4005,
+  "hero": "Duchess",
+  "slots": [
+   1,
+   3,
+   3
+  ],
+  "deepSlots": [
+   1,
+   3,
+   3
+  ],
+  "unlockFlag": 60660
+ },
+ {
+  "id": 4006,
+  "hero": "Duchess",
+  "slots": [
+   3,
+   2,
+   2
+  ],
+  "deepSlots": [
+   0,
+   3,
+   4
+  ],
+  "unlockFlag": 60670
+ },
+ {
+  "id": 5000,
+  "hero": "Raider",
+  "slots": [
+   0,
+   3,
+   3
+  ],
+  "deepSlots": [
+   0,
+   3,
+   3
+  ],
+  "unlockFlag": 0
+ },
+ {
+  "id": 5001,
+  "hero": "Raider",
+  "slots": [
+   0,
+   1,
+   2
+  ],
+  "deepSlots": [
+   0,
+   1,
+   2
+  ],
+  "unlockFlag": 60210
+ },
+ {
+  "id": 5002,
+  "hero": "Raider",
+  "slots": [
+   0,
+   0,
+   4
+  ],
+  "deepSlots": [
+   0,
+   2,
+   2
+  ],
+  "unlockFlag": 60220
+ },
+ {
+  "id": 5003,
+  "hero": "Raider",
+  "slots": [
+   1,
+   1,
+   3
+  ],
+  "deepSlots": [
+   1,
+   1,
+   3
+  ],
+  "unlockFlag": 60230
+ },
+ {
+  "id": 5004,
+  "hero": "Raider",
+  "slots": [
+   3,
+   3,
+   0
+  ],
+  "deepSlots": [
+   2,
+   1,
+   1
+  ],
+  "unlockFlag": 60240
+ },
+ {
+  "id": 5005,
+  "hero": "Raider",
+  "slots": [
+   2,
+   2,
+   3
+  ],
+  "deepSlots": [
+   2,
+   2,
+   3
+  ],
+  "unlockFlag": 60680
+ },
+ {
+  "id": 5006,
+  "hero": "Raider",
+  "slots": [
+   2,
+   1,
+   0
+  ],
+  "deepSlots": [
+   0,
+   3,
+   4
+  ],
+  "unlockFlag": 60690
+ },
+ {
+  "id": 6000,
+  "hero": "Revenant",
+  "slots": [
+   1,
+   1,
+   2
+  ],
+  "deepSlots": [
+   1,
+   1,
+   2
+  ],
+  "unlockFlag": 0
+ },
+ {
+  "id": 6001,
+  "hero": "Revenant",
+  "slots": [
+   0,
+   0,
+   3
+  ],
+  "deepSlots": [
+   0,
+   0,
+   3
+  ],
+  "unlockFlag": 60260
+ },
+ {
+  "id": 6002,
+  "hero": "Revenant",
+  "slots": [
+   1,
+   3,
+   4
+  ],
+  "deepSlots": [
+   1,
+   2,
+   3
+  ],
+  "unlockFlag": 60270
+ },
+ {
+  "id": 6003,
+  "hero": "Revenant",
+  "slots": [
+   0,
+   2,
+   2
+  ],
+  "deepSlots": [
+   0,
+   2,
+   2
+  ],
+  "unlockFlag": 60280
+ },
+ {
+  "id": 6004,
+  "hero": "Revenant",
+  "slots": [
+   2,
+   1,
+   1
+  ],
+  "deepSlots": [
+   3,
+   3,
+   0
+  ],
+  "unlockFlag": 60290
+ },
+ {
+  "id": 6005,
+  "hero": "Revenant",
+  "slots": [
+   0,
+   0,
+   2
+  ],
+  "deepSlots": [
+   0,
+   0,
+   2
+  ],
+  "unlockFlag": 60700
+ },
+ {
+  "id": 6006,
+  "hero": "Revenant",
+  "slots": [
+   3,
+   0,
+   0
+  ],
+  "deepSlots": [
+   2,
+   3,
+   4
+  ],
+  "unlockFlag": 60710
+ },
+ {
+  "id": 7000,
+  "hero": "Recluse",
+  "slots": [
+   1,
+   1,
+   3
+  ],
+  "deepSlots": [
+   1,
+   1,
+   3
+  ],
+  "unlockFlag": 0
+ },
+ {
+  "id": 7001,
+  "hero": "Recluse",
+  "slots": [
+   0,
+   1,
+   2
+  ],
+  "deepSlots": [
+   0,
+   1,
+   2
+  ],
+  "unlockFlag": 60310
+ },
+ {
+  "id": 7002,
+  "hero": "Recluse",
+  "slots": [
+   2,
+   3,
+   4
+  ],
+  "deepSlots": [
+   1,
+   3,
+   3
+  ],
+  "unlockFlag": 60320
+ },
+ {
+  "id": 7003,
+  "hero": "Recluse",
+  "slots": [
+   0,
+   0,
+   2
+  ],
+  "deepSlots": [
+   0,
+   0,
+   2
+  ],
+  "unlockFlag": 60330
+ },
+ {
+  "id": 7004,
+  "hero": "Recluse",
+  "slots": [
+   3,
+   1,
+   1
+  ],
+  "deepSlots": [
+   2,
+   2,
+   0
+  ],
+  "unlockFlag": 60340
+ },
+ {
+  "id": 7005,
+  "hero": "Recluse",
+  "slots": [
+   0,
+   0,
+   1
+  ],
+  "deepSlots": [
+   0,
+   0,
+   1
+  ],
+  "unlockFlag": 60720
+ },
+ {
+  "id": 7006,
+  "hero": "Recluse",
+  "slots": [
+   2,
+   1,
+   0
+  ],
+  "deepSlots": [
+   1,
+   3,
+   4
+  ],
+  "unlockFlag": 60730
+ },
+ {
+  "id": 8000,
+  "hero": "Executor",
+  "slots": [
+   0,
+   2,
+   2
+  ],
+  "deepSlots": [
+   0,
+   2,
+   2
+  ],
+  "unlockFlag": 0
+ },
+ {
+  "id": 8001,
+  "hero": "Executor",
+  "slots": [
+   0,
+   1,
+   3
+  ],
+  "deepSlots": [
+   0,
+   1,
+   3
+  ],
+  "unlockFlag": 60360
+ },
+ {
+  "id": 8002,
+  "hero": "Executor",
+  "slots": [
+   1,
+   2,
+   4
+  ],
+  "deepSlots": [
+   2,
+   2,
+   3
+  ],
+  "unlockFlag": 60370
+ },
+ {
+  "id": 8003,
+  "hero": "Executor",
+  "slots": [
+   0,
+   0,
+   1
+  ],
+  "deepSlots": [
+   0,
+   0,
+   1
+  ],
+  "unlockFlag": 60380
+ },
+ {
+  "id": 8004,
+  "hero": "Executor",
+  "slots": [
+   2,
+   2,
+   0
+  ],
+  "deepSlots": [
+   3,
+   3,
+   1
+  ],
+  "unlockFlag": 60390
+ },
+ {
+  "id": 8005,
+  "hero": "Executor",
+  "slots": [
+   0,
+   0,
+   2
+  ],
+  "deepSlots": [
+   0,
+   0,
+   2
+  ],
+  "unlockFlag": 60740
+ },
+ {
+  "id": 8006,
+  "hero": "Executor",
+  "slots": [
+   3,
+   1,
+   0
+  ],
+  "deepSlots": [
+   2,
+   3,
+   4
+  ],
+  "unlockFlag": 60750
+ },
+ {
+  "id": 9000,
+  "hero": "Scholar",
+  "slots": [
+   0,
+   0,
+   2
+  ],
+  "deepSlots": [
+   0,
+   0,
+   2
+  ],
+  "unlockFlag": 0
+ },
+ {
+  "id": 9001,
+  "hero": "Scholar",
+  "slots": [
+   1,
+   3,
+   2
+  ],
+  "deepSlots": [
+   1,
+   3,
+   2
+  ],
+  "unlockFlag": 60510
+ },
+ {
+  "id": 9002,
+  "hero": "Scholar",
+  "slots": [
+   0,
+   1,
+   4
+  ],
+  "deepSlots": [
+   0,
+   2,
+   2
+  ],
+  "unlockFlag": 60520
+ },
+ {
+  "id": 9003,
+  "hero": "Scholar",
+  "slots": [
+   1,
+   3,
+   3
+  ],
+  "deepSlots": [
+   1,
+   3,
+   3
+  ],
+  "unlockFlag": 60530
+ },
+ {
+  "id": 9004,
+  "hero": "Scholar",
+  "slots": [
+   2,
+   0,
+   0
+  ],
+  "deepSlots": [
+   3,
+   1,
+   1
+  ],
+  "unlockFlag": 60540
+ },
+ {
+  "id": 9005,
+  "hero": "Scholar",
+  "slots": [
+   1,
+   1,
+   3
+  ],
+  "deepSlots": [
+   1,
+   1,
+   3
+  ],
+  "unlockFlag": 60760
+ },
+ {
+  "id": 9006,
+  "hero": "Scholar",
+  "slots": [
+   2,
+   3,
+   1
+  ],
+  "deepSlots": [
+   0,
+   3,
+   4
+  ],
+  "unlockFlag": 60770
+ },
+ {
+  "id": 10000,
+  "hero": "Undertaker",
+  "slots": [
+   1,
+   3,
+   3
+  ],
+  "deepSlots": [
+   1,
+   3,
+   3
+  ],
+  "unlockFlag": 0
+ },
+ {
+  "id": 10001,
+  "hero": "Undertaker",
+  "slots": [
+   0,
+   2,
+   2
+  ],
+  "deepSlots": [
+   0,
+   2,
+   2
+  ],
+  "unlockFlag": 60560
+ },
+ {
+  "id": 10002,
+  "hero": "Undertaker",
+  "slots": [
+   3,
+   2,
+   4
+  ],
+  "deepSlots": [
+   1,
+   3,
+   2
+  ],
+  "unlockFlag": 60570
+ },
+ {
+  "id": 10003,
+  "hero": "Undertaker",
+  "slots": [
+   0,
+   0,
+   1
+  ],
+  "deepSlots": [
+   0,
+   0,
+   1
+  ],
+  "unlockFlag": 60580
+ },
+ {
+  "id": 10004,
+  "hero": "Undertaker",
+  "slots": [
+   3,
+   3,
+   1
+  ],
+  "deepSlots": [
+   2,
+   0,
+   0
+  ],
+  "unlockFlag": 60590
+ },
+ {
+  "id": 10005,
+  "hero": "Undertaker",
+  "slots": [
+   0,
+   1,
+   1
+  ],
+  "deepSlots": [
+   0,
+   1,
+   1
+  ],
+  "unlockFlag": 60780
+ },
+ {
+  "id": 10006,
+  "hero": "Undertaker",
+  "slots": [
+   2,
+   2,
+   0
+  ],
+  "deepSlots": [
+   1,
+   2,
+   4
+  ],
+  "unlockFlag": 60790
+ },
+ {
+  "id": 19000,
+  "hero": "",
+  "slots": [
+   2,
+   2,
+   2
+  ],
+  "deepSlots": [
+   2,
+   2,
+   2
+  ],
+  "unlockFlag": 60400
+ },
+ {
+  "id": 19001,
+  "hero": "",
+  "slots": [
+   3,
+   3,
+   3
+  ],
+  "deepSlots": [
+   3,
+   3,
+   3
+  ],
+  "unlockFlag": 60410
+ },
+ {
+  "id": 19002,
+  "hero": "",
+  "slots": [
+   1,
+   1,
+   1
+  ],
+  "deepSlots": [
+   1,
+   1,
+   1
+  ],
+  "unlockFlag": 60420
+ },
+ {
+  "id": 19010,
+  "hero": "",
+  "slots": [
+   0,
+   0,
+   0
+  ],
+  "deepSlots": [
+   0,
+   0,
+   0
+  ],
+  "unlockFlag": 60430
+ }
+]

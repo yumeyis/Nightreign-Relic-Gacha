@@ -15,7 +15,7 @@ import json
 
 from .i18n import name_of, t
 from .paths import DATA_DIR
-from .savefile import SaveFile, SaveRelic
+from .savefile import SaveFile, SaveRelic, SaveSlot
 
 ERROR, WARN = "error", "warn"
 DEEP_POOLS = {"deepA", "deepB", "deepC"}
@@ -123,9 +123,46 @@ def audit_relic(r: SaveRelic, ridx: dict[int, dict], eidx: dict[int, dict]) -> l
     return out
 
 
+def save_presets(s: SaveSlot, rows: list[dict]) -> list[dict]:
+    """Read-only combinations (nrrelic/combos.py shape + source/readonly/unresolved) of one character slot:
+    the relics each Nightfarer has equipped right now, then the in-game presets. Relic handles are resolved to
+    the slot's owned relics; a handle with no owned relic leaves the slot empty and counts as unresolved."""
+    from .combos import HERO_ZH, HEROES, make_slot
+    from .i18n import EN, get_language
+    by_handle = {r["handle"]: r for r in rows}
+
+    def combo(cid: str, name: str, hero_type: int, vessel: int, handles: list[int], source: str) -> dict:
+        slots, unresolved = [], 0
+        for h in handles:
+            r = by_handle.get(h) if h else None
+            unresolved += bool(h and r is None)
+            slots.append(make_slot(r["id"], r["rawEffects"], r["rawCurses"]) if r else None)
+        hero = HEROES[hero_type - 1] if 1 <= hero_type <= len(HEROES) else ""
+        return {"id": cid, "name": name, "hero": hero, "vessel": vessel or None, "note": "",
+                "normal": slots[:3], "deep": slots[3:], "readonly": True, "source": source,
+                "unresolved": unresolved, "handles": list(handles)}
+
+    out = []
+    equipped = {}
+    for e in s.equipped:
+        if any(e.handles):
+            equipped[e.hero] = (e.vessel, list(e.handles))
+            en = HEROES[e.hero - 1]
+            hero = en if get_language() == EN else HERO_ZH[en]
+            out.append(combo(f"save:{s.index}:eq:{e.hero}", t("目前裝備：{hero}", hero=hero), e.hero, e.vessel,
+                             e.handles, "equipped"))
+    for n, p in enumerate(s.presets):
+        c = combo(f"save:{s.index}:p:{n}", p.name or t("（無名稱）"), p.hero, p.vessel, p.handles, "preset")
+        c["equipped"] = equipped.get(p.hero) == (p.vessel, list(p.handles))
+        out.append(c)
+    return out
+
+
 def audit_save(save: SaveFile, ridx: dict[int, dict], eidx: dict[int, dict]) -> dict:
     """JSON-ready result for both UIs: {path, slots:[{index, name, total, bad, warn, leftovers, checksumOk,
-    relics:[{id, name, color, deep, favorite, effects, curses, status, issues}]}], total, bad, warn}."""
+    relics:[{id, name, color, deep, favorite, handle, size, unique, rawEffects, rawCurses, sig, effects, curses,
+    status, issues}]}], total, bad, warn}. `sig` = content key shared with nrrelic/combos.py."""
+    from .combos import relic_sig
     slots = []
     for s in save.slots:
         uniques: dict[int, int] = {}
@@ -147,12 +184,16 @@ def audit_save(save: SaveFile, ridx: dict[int, dict], eidx: dict[int, dict]) -> 
             rows.append({
                 "id": r.relic_id, "name": name_of(rel) if rel else "?", "color": rel["color"] if rel else -1,
                 "deep": bool(rel and rel["isDeep"]), "favorite": r.favorite,
+                "handle": r.handle, "size": rel["slots"] if rel else 0, "unique": bool(rel and rel["group"] == "unique"),
+                "rawEffects": list(r.effects), "rawCurses": list(r.curses),
+                "sig": relic_sig(r.relic_id, r.effects, r.curses),
                 "effects": [{"id": e, "name": name_of(eidx[e]) if e in eidx else "?"} for e in r.effects if e != -1],
                 "curses": [{"id": c, "name": name_of(eidx[c]) if c in eidx else "?"} if c != -1 else None
                            for c in r.curses],
                 "status": status, "issues": issues})
         slots.append({"index": s.index, "name": s.name or t("（無名稱）"), "total": len(rows),
                       "bad": sum(x["status"] == "bad" for x in rows), "warn": sum(x["status"] == "warn" for x in rows),
-                      "leftovers": s.leftovers, "checksumOk": s.checksum_ok, "note": s.note, "relics": rows})
+                      "leftovers": s.leftovers, "checksumOk": s.checksum_ok, "note": s.note, "relics": rows,
+                      "presets": save_presets(s, rows), "loadoutNote": s.loadout_note})
     return {"path": str(save.path), "slots": slots, "total": sum(s["total"] for s in slots),
             "bad": sum(s["bad"] for s in slots), "warn": sum(s["warn"] for s in slots)}

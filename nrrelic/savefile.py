@@ -15,6 +15,18 @@ Layout (facts cross-checked against several community save tools, see docs/save-
             character name (UTF-16LE, ≤16) at table end + 0x94; inventory count u32 at name + 0x5B8, then
             3065 × 14-B entries (handle u32, quantity u32, acquisition u32, favorite u8, new u8)
   Relic records whose handle is not in the inventory are leftovers of sold/removed relics and are ignored.
+
+Loadouts (only one community source, alfizari's save editor `src/vessel_handler.py`; see docs/save-audit.md §4):
+
+  block     starts right after the 20-byte marker LOADOUT_MARKER (searched; no known fixed offset)
+  heroes    10 × 120 B: hero type u8 (1..10 = Wylder..Undertaker), current preset u8 (0xFF = none), 2 B,
+            current vessel u32, then 4 × 28-B vessel records of the 4 universal vessels (each hero has its own copy)
+  vessels   28-B records (vessel id u32 + 6 relic handles u32; 0-2 normal, 3-5 deep; 0 = empty) of the
+            hero-specific vessels, until a vessel id of 0 (4 B)
+  presets   up to 100 × 80-B records: used u8, hero type u8, ? u8, counter u8 (0 = newest), name UTF-16LE 36 B,
+            4 B, vessel id u32 @44, 6 relic handles @48, timestamp? u64 @72. hero type 0 = free record.
+            The source stops at the second record whose counter is 0.
+  The relics equipped right now are the 6 handles of the current vessel's record.
 """
 from __future__ import annotations
 
@@ -34,6 +46,13 @@ INVENTORY_ENTRY = 14
 TAIL = 28                                   # 16 B MD5 + 12 B padding at the end of every plaintext
 RELIC, ARMOR, WEAPON = 0xC, 0x9, 0x8
 EMPTY_EFFECTS = (0xFFFFFFFF, 0)
+LOADOUT_MARKER = bytes.fromhex("C2000300002C000003000A0004004600" "64000000")
+HERO_COUNT = 10
+HERO_RECORD = 120
+VESSEL_RECORD = 28
+MAX_VESSEL_RECORDS = 200                    # sanity bound of the vessel list (the game has ~70 vessels)
+PRESET_RECORD = 80
+MAX_PRESETS = 100
 FACE_MARKER = b"'\x00\x00FACE"              # USERDATA_10: the 10 slot-active bytes start 61 bytes before it
 
 
@@ -52,6 +71,22 @@ class SaveRelic:
 
 
 @dataclass
+class SavePreset:
+    hero: int                               # 1..10 (AntiqueStandParam heroType)
+    name: str
+    vessel: int                             # AntiqueStandParam row id
+    handles: list[int]                      # 6 relic handles, 0-2 normal, 3-5 deep; 0 = empty
+    counter: int = 0                        # 0 = newest
+
+
+@dataclass
+class SaveEquipped:
+    hero: int
+    vessel: int                             # current vessel
+    handles: list[int]                      # its 6 relic handles (all 0 if the record was not found)
+
+
+@dataclass
 class SaveSlot:
     index: int
     name: str
@@ -59,6 +94,9 @@ class SaveSlot:
     checksum_ok: bool = True
     leftovers: int = 0                      # relic records not referenced by the inventory (sold / removed)
     note: str = ""                          # parse fallback used, if any
+    presets: list[SavePreset] = field(default_factory=list)
+    equipped: list[SaveEquipped] = field(default_factory=list)
+    loadout_note: str = ""                  # why loadouts could not be read, if they could not
 
 
 @dataclass
@@ -118,8 +156,8 @@ def _effects(p: bytes, off: int) -> list[int]:
     return [-1 if v in EMPTY_EFFECTS else v for v in struct.unpack_from("<3I", p, off)]
 
 
-def _name(p: bytes, off: int) -> str:
-    raw = p[off:off + 32]
+def _name(p: bytes, off: int, size: int = 32) -> str:
+    raw = p[off:off + size]
     units = [raw[i:i + 2] for i in range(0, len(raw) - 1, 2)]
     if b"\0\0" in units:
         units = units[:units.index(b"\0\0")]
@@ -171,7 +209,67 @@ def parse_slot(index: int, plain: bytes) -> SaveSlot:
         slot.relics.append(SaveRelic(h, item & 0xFFFFFF, _effects(plain, off + 0x10), _effects(plain, off + 0x38),
                                      favorite=fav, acquisition=acq))
     slot.relics.sort(key=lambda r: r.acquisition)
+    try:
+        slot.equipped, slot.presets = parse_loadouts(plain)
+    except (SaveError, struct.error) as e:
+        slot.loadout_note = str(e)
     return slot
+
+
+def _handles(p: bytes, off: int) -> list[int]:
+    return [h if h >> 28 == RELIC else 0 for h in struct.unpack_from("<6I", p, off)]
+
+
+def parse_loadouts(p: bytes) -> tuple[list[SaveEquipped], list[SavePreset]]:
+    """Equipped relics per hero and the saved presets. Raises SaveError if the block is missing or implausible."""
+    pos = p.find(LOADOUT_MARKER)
+    if pos < 0:
+        raise SaveError("loadout marker not found")
+    off, limit = pos + len(LOADOUT_MARKER), len(p) - TAIL
+    if off + HERO_COUNT * HERO_RECORD > limit:
+        raise SaveError("loadout block truncated")
+    heroes = []                             # (hero, current vessel, {universal vessel id: handles})
+    for _ in range(HERO_COUNT):
+        hero, cur_vessel = p[off], struct.unpack_from("<I", p, off + 4)[0]
+        if not 1 <= hero <= HERO_COUNT:
+            raise SaveError(f"unexpected hero type {hero}")
+        universal = {}
+        for k in range(4):
+            r = off + 8 + k * VESSEL_RECORD
+            universal[struct.unpack_from("<I", p, r)[0]] = _handles(p, r + 4)
+        heroes.append((hero, cur_vessel, universal))
+        off += HERO_RECORD
+    vessels: dict[int, list[int]] = {}
+    for _ in range(MAX_VESSEL_RECORDS):
+        if off + 4 > limit:
+            raise SaveError("vessel list truncated")
+        vid = struct.unpack_from("<I", p, off)[0]
+        off += 4
+        if vid == 0:
+            break
+        if off + 24 > limit:
+            raise SaveError("vessel list truncated")
+        vessels.setdefault(vid, _handles(p, off))
+        off += 24
+    else:
+        raise SaveError("vessel list has no end")
+    equipped = [SaveEquipped(h, cv, list(uni.get(cv) or vessels.get(cv) or [0] * 6)) for h, cv, uni in heroes]
+    presets, zero_seen = [], False
+    for _ in range(MAX_PRESETS):
+        if off + PRESET_RECORD > limit:
+            break
+        hero, counter = p[off + 1], p[off + 3]
+        if hero > HERO_COUNT:
+            raise SaveError(f"unexpected preset hero type {hero}")
+        if hero:
+            presets.append(SavePreset(hero, _name(p, off + 4, 36), struct.unpack_from("<I", p, off + 44)[0],
+                                      _handles(p, off + 48), counter))
+        off += PRESET_RECORD
+        if counter == 0:
+            if zero_seen:
+                break
+            zero_seen = True
+    return equipped, presets
 
 
 def active_slots(profile: bytes) -> list[bool] | None:

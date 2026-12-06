@@ -66,6 +66,58 @@ class UiServerTests(unittest.TestCase):
         self.assertEqual((res["slots"][0]["index"], res["bad"]), (2, 1))
         self.assertIn("收藏紀錄用", res["slots"][0]["relics"][0]["issues"][0]["msg"])
 
+    def test_combo_endpoints(self):
+        import json
+        from http.server import ThreadingHTTPServer
+        import threading
+        import urllib.error
+        import urllib.request
+        from nrrelic.ui_server import make_handler
+        from tests.save_fixture import build_save, slot_plain
+        d = Path(self.tmp.name)
+        self.addCleanup(setattr, ui, "COMBOS", ui.COMBOS)
+        ui.COMBOS = d / "combos.json"
+        save = d / "NR0000.sl2"
+        save.write_bytes(build_save({0: slot_plain([(1000000, [7120000], ())])}))
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(self.app, 0))
+        port = srv.server_address[1]
+        srv.RequestHandlerClass = make_handler(self.app, port)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+
+        def post(path, body):
+            req = urllib.request.Request(f"http://127.0.0.1:{port}{path}", json.dumps(body).encode(),
+                                         {"Content-Type": "application/json"})
+            with urllib.request.urlopen(req) as r:
+                return json.loads(r.read())
+        slot = {"relic": 1000000, "effects": [7120000], "curses": []}
+        res = post("/api/combos/save", {"combo": {"name": "Web", "vessel": 1000, "normal": [slot]}})
+        cid = res["combo"]["id"]
+        self.assertEqual([c["id"] for c in res["combos"]], [cid])
+        ev = post("/api/combos/evaluate", {"combo": res["combo"], "slot": 0})
+        self.assertEqual(ev["slots"]["normal"][0]["status"], "nosave")          # save not read yet
+        post("/api/save/audit", {"path": str(save)})
+        ev = post("/api/combos/evaluate", {"combo": res["combo"], "slot": 0})
+        self.assertEqual((ev["owned"], ev["missing"]), (1, 0))
+        doc = post("/api/combos/export", {"ids": [cid]})
+        self.assertEqual(doc["combos"][0]["name"], "Web")
+        imp = post("/api/combos/import", {"doc": doc})
+        self.assertEqual([c["name"] for c in imp["combos"]], ["Web", "Web (2)"])
+        self.assertEqual(len(post("/api/combos/delete", {"id": cid})["combos"]), 1)
+        with self.assertRaises(urllib.error.HTTPError) as e:
+            post("/api/combos/import", {"doc": {"combos": []}})
+        self.assertEqual(e.exception.code, 400)
+        # in-game presets come with the audit and can be exported by id + slot
+        from tests.save_fixture import handle_of, loadout_block
+        save.write_bytes(build_save({0: slot_plain([(1000000, [7120000], ())], loadouts=loadout_block(
+            presets=[(1, "Game", 1000, [handle_of(0), 0, 0, 0, 0, 0])]))}))
+        pres = post("/api/save/audit", {"path": str(save)})["slots"][0]["presets"]
+        self.assertEqual([c["name"] for c in pres], ["Game"])
+        doc = post("/api/combos/export", {"ids": [pres[0]["id"]], "slot": 0})
+        self.assertEqual(doc["combos"][0]["name"], "Game")
+        self.assertEqual(len(self.app.init()["vessels"]), 74)
+
     def test_check_refuses_regulation_with_unknown_effects(self):
         req = {"effects": [7000002], "curses": [], "mode": "normal", "dlc": True}
         self.app.baseline()

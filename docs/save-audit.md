@@ -1,6 +1,6 @@
 # 存檔中的遺物：讀取方式與非法條件
 
-> 整理日期：2026-12-05。對應程式：`nrrelic/savefile.py`（讀取存檔，唯讀）、`nrrelic/audit.py`（逐件檢查），介面在「存檔檢查」分頁。
+> 整理日期：2026-12-05（§4 遊戲內組合：2026-12-06）。對應程式：`nrrelic/savefile.py`（讀取存檔，唯讀）、`nrrelic/audit.py`（逐件檢查），介面在「存檔檢查」分頁與遺物庫。
 > 標示說明：**【確認】** 來自遊戲參數表（`data/raw/Param/*.csv`）、官方公告，或以真實存檔驗證過；**【推論】** 是依資料或社群工具推導、本專案尚未用真實存檔驗證。
 > 存檔格式來自社群工具的原始碼互相比對（§1），並於 2026-12-05 由作者在 Windows 上以真實存檔驗證：角色欄位、名稱、遺物數量正確，正常取得的遺物沒有誤判【確認】。武器紀錄長度（§1.2）沒有被單獨驗證。單元測試用的是 `tests/save_fixture.py` 產生的合成存檔，只能證明讀寫兩端一致。
 > 詞條本身的規則（可抽池、互斥、排序、詛咒）見 [relic-rules.md](relic-rules.md)；本文件只說明存檔怎麼讀，以及**詞條組成和排序以外**還有哪些情況會讓遺物不合法。
@@ -113,8 +113,30 @@
 
 ---
 
-## 4. 來源
+## 4. 遊戲內的遺物組合與目前裝備【確認】（2026-12-06 真實存檔驗證）
+
+對應程式：`nrrelic/savefile.py` `parse_loadouts`、`nrrelic/audit.py` `save_presets`；介面在遺物庫的「存檔組合」分頁，只能檢視；可把單件遺物或整組複製到自訂組合，或匯出。
+
+**來源只有一個**：alfizari 存檔編輯器 `src/vessel_handler.py:256-405`（MIT，commit 0d2ad14，2026-06-05）。Aaryam-S/Nightreign-Relic-Manager `relic_parser.py:189-247` 讀取同一區塊，但它的 README 寫明格式知識來自 alfizari，不能算獨立驗證。其他 4 個工具（sganggs、cetusk、HogChamp、yk23311）都沒有讀這個區塊；yk23311 的「Preset」是它自己存在 JSON 的詞條模板，與存檔無關。只採用事實，程式碼為本專案自行撰寫。
+
+| 部分 | 格式（解密後的角色欄位） |
+|---|---|
+| 起點 | 搜尋 20 bytes 標記 `C2 00 03 00 00 2C 00 00 03 00 0A 00 04 00 46 00 64 00 00 00`，區塊從標記之後開始。**沒有已知的固定位移**，也不知道標記的意義 |
+| 角色 | 10 × 120 B：`u8` 角色（1–10＝追蹤者…送葬者，與 `AntiqueStandParam.heroType` 相同，見 [effect-mechanics.md](effect-mechanics.md)）、`u8` 目前組合索引（0xFF＝無）、2 B、`u32` 目前容器，之後是 4 個全角色通用容器的 28 B 紀錄（每個角色各有一份） |
+| 容器紀錄 | 28 B：`u32` 容器 ID（`AntiqueStandParam` row）＋ 6 × `u32` 遺物 handle（0–2 一般槽、3–5 深夜槽；0＝空）；角色專屬容器的紀錄一筆接一筆，直到容器 ID 為 0（4 B） |
+| 組合 | 最多 100 × 80 B：`u8` 使用中（1）、`u8` 角色（0＝空位）、1 B 不明、`u8` counter（0＝最新）、名稱 UTF-16LE 36 B（最多 18 字）、4 B、`u32` 容器 @44、6 × `u32` handle @48、`u64` @72（來源作者也不確定，推測是時間戳） |
+
+- **目前裝備**：存檔裡沒有另外的「已裝備」區塊；目前裝備的遺物就是角色「目前容器」那筆容器紀錄裡的 6 個 handle（來源的「套用組合」也是把組合的 handle 複製進該容器紀錄，`vessel_handler.py:700-711`）。本工具因此不使用「目前組合索引」，而是比對容器與 6 個 handle，相同時在組合名稱後標「（裝備中）」。
+- **組合清單的結尾**：照來源的作法，讀到第二筆 counter＝0 的紀錄就停止（來源註明偶爾有有效組合排在第一個 0 之後）。角色值大於 10 時視為格式不符，放棄讀取組合，只顯示原因，不影響遺物清單與存檔檢查。
+- handle 對不到背包中的遺物（例如已賣掉）時，該格顯示為空，並提示件數。
+
+2026-12-06 作者在 Windows 上以真實存檔對照遊戲畫面，確認各角色目前裝備、組合名稱與數量、每個組合的容器與遺物都正確【確認】。仍未確認：標記與區塊的位置關係、counter 與停止條件（組合很多或刪除過組合時）、100 筆上限、@2 與 @72 的欄位意義【推論】。
+
+---
+
+## 5. 來源
 
 - 存檔格式：[alfizari/Elden-Ring-Nightreign-Save-Editor](https://github.com/alfizari/Elden-Ring-Nightreign-Save-Editor)（MIT；`src/packer/_pc.py`、`src/inventory_handler.py`、`src/globals.py`）、[Aaryam-S/Nightreign-Relic-Manager](https://github.com/Aaryam-S/Nightreign-Relic-Manager)（MIT；`save_io.py`、`relic_parser.py`）、[sganggs/nightreign-relic-checker](https://github.com/sganggs/nightreign-relic-checker)（GPL-3.0；`macos/Sources/RelicCore/SaveFile.swift`、`RelicAudit.swift`）、[cetusk/ERN_RelicForge](https://github.com/cetusk/ERN_RelicForge)（MIT；`src/relic_parser.py`）、[HogChampTV/nightreign-relic-optimizer](https://github.com/HogChampTV/nightreign-relic-optimizer)（`src/engine/save-parser.js`）。只採用事實（位移、常數），程式碼為本專案自行撰寫。
 - 非法條件：alfizari `src/relic_checker.py`（`InvalidReason`）、[issue #41](https://github.com/alfizari/Elden-Ring-Nightreign-Save-Editor/issues/41)、[issue #89](https://github.com/alfizari/Elden-Ring-Nightreign-Save-Editor/issues/89)；sganggs README〈存檔檢查的校驗項〉；[yk23311/Nightreign-Relic-Editor](https://github.com/yk23311/Nightreign-Relic-Editor)（`nightreign_relic_editor/domain/rules.py`、README）。
+- 遊戲內組合與目前裝備（§4）：alfizari `src/vessel_handler.py`（MIT，commit 0d2ad14）；Aaryam-S `relic_parser.py:189-247`（MIT，commit 02dccb4，格式取自 alfizari）。
 - 官方：[ELDEN RING NIGHTREIGN 1.03.2 patch notes](https://www.bandainamcoent.com/news/elden-ring-nightreign-patch-notes-version-1-03-2)。

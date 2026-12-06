@@ -109,6 +109,21 @@ def make_handler(app: App, port: int):
                     res = {"files": app.save_files()}
                 elif p == "/api/save/audit":
                     res = app.audit_save(str(req.get("path", "")))
+                elif p == "/api/combos/save":
+                    res = {"combo": app.save_combo(req.get("combo") or {}), "combos": app.combos()}
+                elif p == "/api/combos/delete":
+                    app.delete_combo(str(req.get("id", "")))
+                    res = {"combos": app.combos()}
+                elif p == "/api/combos/import":
+                    res = app.import_combos(req.get("doc"))
+                elif p == "/api/combos/export":
+                    ids = req.get("ids")
+                    slot = req.get("slot")
+                    res = app.export_combos([str(x) for x in ids] if isinstance(ids, list) else None,
+                                            slot_index=slot if isinstance(slot, int) else None)
+                elif p == "/api/combos/evaluate":
+                    slot = req.get("slot")
+                    res = app.evaluate_combo(req.get("combo") or {}, int(slot) if isinstance(slot, int) else None)
                 elif p.startswith("/api/live/"):
                     action = p.rsplit("/", 1)[1]
                     if action not in ("status", "force", "restore"):

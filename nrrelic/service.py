@@ -10,6 +10,7 @@ import threading
 from pathlib import Path
 
 from . import backup as bk
+from . import combos as cb
 from . import savefile
 from .audit import audit_save, load_relic_index
 from .categories import GROUPS as CATEGORY_GROUPS
@@ -21,11 +22,12 @@ from .regulation import Regulation, RegulationError
 from .rules import DEEP_GROUPS, FAMILY_GROUPS, NORMAL_GROUPS, check, load_effect_index, pools_from_tables
 from .tables import DEEP_FAMILIES, NORMAL_FAMILIES, relic_table_ids
 
-from .paths import BACKUP_DIR, RESOURCE_ROOT, SETTINGS_FILE, TOOL_DIR
+from .paths import BACKUP_DIR, COMBOS_FILE, RESOURCE_ROOT, SETTINGS_FILE, TOOL_DIR
 
 ROOT = RESOURCE_ROOT
-SETTINGS = SETTINGS_FILE          # module attributes (tests patch SETTINGS / BACKUP_DIR here)
+SETTINGS = SETTINGS_FILE          # module attributes (tests patch SETTINGS / BACKUP_DIR / COMBOS here)
 BACKUP_DIR = BACKUP_DIR
+COMBOS = COMBOS_FILE
 
 
 class ServiceError(Exception):
@@ -38,6 +40,7 @@ class RelicService:
     def __init__(self):
         self.idx = load_effect_index()
         self.relic_idx = load_relic_index()
+        self.vessels = cb.load_vessels()
         self.meta = load_effects()
         self.lock = threading.Lock()
         self.live_lock = threading.Lock()
@@ -47,6 +50,8 @@ class RelicService:
         self._base: AttachEffectTableParam | None = None
         self._base_parts: tuple | None = None       # (BND4 version, compression, rows, looks modified)
         self.session_backup: dict | None = None     # first backup made since the tool started
+        self.last_audit: dict | None = None         # last save read (save check tab and relic library share it)
+        self._combos: list[dict] | None = None
 
     # ---------------------------------------------------------------- settings / baseline
     def _load_settings(self) -> dict:
@@ -59,8 +64,9 @@ class RelicService:
         for k in ("regulation", "out", "save"):
             if k in upd and isinstance(upd[k], str):
                 self.settings[k] = upd[k].strip().strip('"')
-        if isinstance(upd.get("autoBackup"), bool):
-            self.settings["autoBackup"] = upd["autoBackup"]
+        for k in ("autoBackup", "sidebarOpen"):
+            if isinstance(upd.get(k), bool):
+                self.settings[k] = upd[k]
         if isinstance(upd.get("disclaimerAccepted"), str):
             self.settings["disclaimerAccepted"] = upd["disclaimerAccepted"]
         if upd.get("language") in i18n.LANGUAGES:       # an explicit choice is remembered; absent = follow the system
@@ -313,7 +319,96 @@ class RelicService:
             raise ServiceError(t("無法讀取存檔: {e}", e=e)) from None
         if self.settings.get("save") != path:
             self.save_settings({"save": path})
-        return audit_save(save, self.relic_idx, self.idx)
+        self.last_audit = audit_save(save, self.relic_idx, self.idx)
+        return self.last_audit
+
+    # ---------------------------------------------------------------- relic combinations (never touch the save)
+    def combos(self) -> list[dict]:
+        if self._combos is None:
+            self._combos = cb.load_file(COMBOS, self.vessels)
+        return self._combos
+
+    def _store_combos(self, combos: list[dict]) -> list[dict]:
+        try:
+            cb.save_file(COMBOS, combos)
+        except OSError as e:
+            raise ServiceError(t("無法儲存遺物組合: {e}", e=e)) from None
+        self._combos = combos
+        return combos
+
+    def save_combo(self, raw: dict) -> dict:
+        """Create or update (same id) a combination; returns the stored, normalized copy."""
+        c = cb.sanitize_combo(raw, self.vessels)
+        if c is None:
+            raise ServiceError(t("遺物組合需要名稱"))
+        combos = list(self.combos())
+        for i, x in enumerate(combos):
+            if x["id"] == c["id"]:
+                combos[i] = c
+                break
+        else:
+            if len(combos) >= cb.MAX_COMBOS:
+                raise ServiceError(t("遺物組合最多 {n} 個", n=cb.MAX_COMBOS))
+            combos.append(c)
+        self._store_combos(combos)
+        return c
+
+    def delete_combo(self, cid: str) -> None:
+        self._store_combos([c for c in self.combos() if c["id"] != cid])
+
+    def export_combos(self, ids: list[str] | None = None, path: str | None = None, slot_index: int | None = None) -> dict:
+        """Shareable document of the given combinations (all own ones if ids is None; ids may also name presets
+        read from the save of slot_index); also written to path if given."""
+        pool = self.combos() if ids is None else self.all_combos(slot_index)
+        sel = [cb.sanitize_combo(c, self.vessels) for c in pool if ids is None or c["id"] in ids]
+        if not sel:
+            raise ServiceError(t("沒有可匯出的遺物組合"))
+        doc = cb.export_doc(sel)
+        if path:
+            try:
+                Path(path).write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+            except OSError as e:
+                raise ServiceError(t("匯出失敗: {e}", e=e)) from None
+        return doc
+
+    def import_combos(self, doc=None, path: str | None = None) -> dict:
+        if path is not None:
+            try:
+                doc = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+            except (OSError, ValueError) as e:
+                raise ServiceError(t("無法讀取遺物組合檔: {e}", e=e)) from None
+        try:
+            incoming = cb.parse_import(doc, self.vessels)
+        except cb.ComboError as e:
+            raise ServiceError(str(e)) from None
+        combos, added = cb.merge_import(list(self.combos()), incoming)
+        self._store_combos(combos)
+        return {"added": [c["id"] for c in added], "combos": combos,
+                "message": t("已匯入 {n} 個遺物組合", n=len(added))}
+
+    def owned_relics(self, slot_index: int | None) -> list[dict] | None:
+        """Relic rows of one character slot of the last read save, or None if no save / slot."""
+        if self.last_audit is None or slot_index is None:
+            return None
+        for s in self.last_audit["slots"]:
+            if s["index"] == slot_index:
+                return s["relics"]
+        return None
+
+    def save_presets(self, slot_index: int | None) -> list[dict]:
+        """Read-only combinations read from the save (equipped relics + in-game presets) of one character slot."""
+        if self.last_audit is None or slot_index is None:
+            return []
+        return next((s.get("presets", []) for s in self.last_audit["slots"] if s["index"] == slot_index), [])
+
+    def all_combos(self, slot_index: int | None) -> list[dict]:
+        return list(self.combos()) + self.save_presets(slot_index)
+
+    def evaluate_combo(self, combo: dict, slot_index: int | None = None) -> dict:
+        c = cb.sanitize_combo(combo, self.vessels)
+        if c is None:
+            raise ServiceError(t("遺物組合需要名稱"))
+        return cb.evaluate(c, self.owned_relics(slot_index), self.relic_idx, self.idx, self.vessels)
 
     # ---------------------------------------------------------------- live
     def _attach(self):
@@ -378,6 +473,10 @@ class RelicService:
         keys = ("id", "name_zh_tw", "name_en", "name_zh_cn", "compatibilityId", "sortId", "pools",
                 "isCurse", "needsCurse", "heroes", "categories")
         return {"effects": [{k: e[k] for k in keys} for e in self.idx.values()],
+                "vessels": [dict(v, label=cb.vessel_label(v, self.hero_label)) for v in self.vessels.values()],
+                "relics": {r["id"]: {"isDeep": r["isDeep"], "color": r["color"], "group": r["group"]}
+                           for r in self.relic_idx.values()},
+                "combos": self.combos(),
                 "categoryGroups": [[t(g), [[k, t(label)] for k, label in items]] for g, items in CATEGORY_GROUPS],
                 "groups": {g: t(v[1]) for g, v in FAMILY_GROUPS.items()},
                 "normalGroups": NORMAL_GROUPS, "deepGroups": DEEP_GROUPS,
@@ -385,6 +484,9 @@ class RelicService:
                 **self.language_info(),
                 "liveSupported": sys.platform == "win32", "platform": sys.platform,
                 "backup": self.backup_status(), "saveFiles": self.save_files(), "disclaimer": self.disclaimer()}
+
+    def hero_label(self, en: str) -> str:
+        return en if self.lang == i18n.EN else cb.HERO_ZH.get(en, en)
 
     def language_info(self) -> dict:
         """Current UI language and, for non-source languages, the translation table the web UI applies."""

@@ -22,6 +22,7 @@ APP_ROOT = Path(sys.executable).resolve().parent if FROZEN else Path(__file__).r
 DATA_DIR = RESOURCE_ROOT / "data"
 UI_DIR = RESOURCE_ROOT / "ui"
 SETTINGS_FILE = APP_ROOT / "settings.json"
+COMBOS_FILE = APP_ROOT / "combos.json"                # user relic combinations (nrrelic/combos.py)
 LOG_DIR = APP_ROOT / "logs"
 # portable zip: <tool>/app/... with <tool>/Start-RelicGacha.bat -> keep backups at the tool's top level
 TOOL_DIR = APP_ROOT.parent if (not FROZEN and (APP_ROOT.parent / "Start-RelicGacha.bat").exists()) else APP_ROOT

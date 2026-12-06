@@ -12,6 +12,7 @@ from nrrelic import __version__  # noqa: E402
 datas = [
     (str(ROOT / "data" / "effects.json"), "data"),
     (str(ROOT / "data" / "relics.json"), "data"),
+    (str(ROOT / "data" / "vessels.json"), "data"),
     (str(ROOT / "ui"), "ui"),
     (str(ROOT / "LICENSE"), "."),
     (str(ROOT / "THIRD_PARTY_NOTICES.md"), "."),
@@ -53,7 +54,8 @@ a = Analysis(
     [str(ROOT / "tools" / "relic_qt.py")],
     pathex=[str(ROOT)],
     datas=datas,
-    hiddenimports=["nrrelic.ui_server", "nrrelic.selftest", "nrrelic.live", "nrrelic.i18n_en"],
+    hiddenimports=["nrrelic.ui_server", "nrrelic.selftest", "nrrelic.live", "nrrelic.i18n_en", "nrrelic.qt_library",
+                   "nrrelic.combos"],
     excludes=excludes,
     noarchive=False,
 )

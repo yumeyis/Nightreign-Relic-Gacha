@@ -227,3 +227,177 @@ class QtAppTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipIf(qa is None, "PySide6 not installed")
+class QtLibraryTests(unittest.TestCase):
+    def test_relic_library_and_combinations(self):
+        import nrrelic.qt_library as ql
+        from tests.save_fixture import build_save, slot_plain
+        app = QApplication.instance() or QApplication([])
+        self.addCleanup(qa.i18n.set_language, "zh_tw")
+        a = (1000002, [7010500, 7080000, 6630000], ())
+        b = (1000000, [7120000], ())
+        deep = (2010000, [6003000], ())
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            save = d / "NR0000.sl2"
+            save.write_bytes(build_save({0: slot_plain([a, b, deep], name="Tarnished")}))
+            before = save.read_bytes()
+            (d / "settings.json").write_text('{"autoBackup": false, "language": "zh_tw"}')
+            with mock.patch.object(svc, "SETTINGS", d / "settings.json"), \
+                    mock.patch.object(svc, "COMBOS", d / "combos.json"), \
+                    mock.patch.object(svc, "BACKUP_DIR", d / "Backup"), \
+                    mock.patch("nrrelic.backup.detect_regulation", return_value=[]), \
+                    mock.patch("nrrelic.backup.detect_save_dirs", return_value=[d]):
+                w = qa.MainWindow()
+                lib = w.library
+                self.assertFalse(lib.isVisibleTo(w))                 # collapsed by default, remembered when opened
+                w.b_library.setChecked(True)
+                self.assertTrue(lib.isVisibleTo(w))
+                self.assertTrue(json.loads((d / "settings.json").read_text())["sidebarOpen"])
+                self.assertIn("尚未讀取存檔", lib.cmb_char.currentText())
+
+                w._audit()
+                end = time.time() + 30
+                while w.busy and time.time() < end:
+                    app.processEvents()
+                    time.sleep(0.02)
+                self.assertEqual(lib.list.count(), 3)
+                # filters: kind, color, category, text
+                lib.cmb_kind.setCurrentIndex(lib.cmb_kind.findData("deep"))
+                self.assertEqual(lib.list.count(), 1)
+                lib.reset_filters()
+                lib.color_btns[0].setChecked(False)
+                self.assertEqual(lib.list.count(), 0)
+                lib.reset_filters()
+                lib.search.setText("耐力")
+                self.assertLess(lib.list.count(), 3)
+                lib.reset_filters()
+                lib.cmb_hero.setCurrentIndex(lib.cmb_hero.findData("Guardian"))    # 7010500 is Wylder only
+                self.assertEqual(lib.list.count(), 2)
+                lib.reset_filters()
+
+                # add the first relic to a new combination, then the deep one to the same combination
+                rows = lib.rows()
+                self.assertTrue(lib.add_relic_to_combo(rows[0], None, name="My build"))
+                c = lib.current()
+                self.assertEqual(c["name"], "My build")
+                self.assertEqual(c["normal"][0]["relic"], a[0])
+                self.assertTrue(lib.add_relic_to_combo(rows[2], c["id"]))
+                self.assertEqual(lib.current()["deep"][0]["relic"], deep[0])
+                self.assertEqual(lib.slot_rows["normal"][0].status.text(), "持有")
+                lib.cmb_status.setCurrentIndex(lib.cmb_status.findData("unused"))
+                self.assertEqual(lib.list.count(), 1)
+                lib.reset_filters()
+                lib.list.setCurrentRow(0)
+                self.assertIn("My build", lib.detail.text())
+
+                # vessel with no free red normal slot -> asks which slot to replace
+                lib.cmb_vessel.setCurrentIndex(lib.cmb_vessel.findData(1000))       # normal [red, red, blue]
+                self.assertEqual(lib.current()["vessel"], 1000)
+                self.assertTrue(lib.add_relic_to_combo(rows[1], c["id"]))           # -> normal slot 2
+                with mock.patch.object(ql.QInputDialog, "getItem", return_value=("一般槽 1", True)):
+                    self.assertTrue(lib.add_relic_to_combo(rows[1], c["id"]))
+                self.assertEqual([s and s["relic"] for s in lib.current()["normal"]], [b[0], b[0], None])
+                self.assertIn("不可疊加", lib.summary.text())                       # same exclusivity twice
+
+                # choose a relic for a slot (dialog mocked), clear it, send to the selector
+                def pick_first(dlg):
+                    dlg.chosen = dlg.rows[0]
+                    return True
+                with mock.patch.object(ql.RelicChooser, "exec", pick_first):
+                    lib.choose_for_slot("normal", 0)
+                self.assertEqual(lib.current()["normal"][0]["relic"], a[0])
+                lib.set_combo_slot("normal", 1, None)
+                self.assertIsNone(lib.current()["normal"][1])
+                lib.send_slot_to_picker("normal", 0)
+                self.assertEqual((w.mode, w.slots), ("normal", a[1]))
+                lib.send_slot_to_picker("deep", 0)
+                self.assertEqual((w.mode, w.slots), ("deep", [6003000, None, None]))
+
+                # rename, duplicate, export, import, delete
+                lib.rename("Renamed")
+                lib.duplicate()
+                self.assertEqual([x["name"] for x in w.svc.combos()], ["Renamed", "Renamed 的複本"])
+                out = d / "share.json"
+                lib.export_file(False, str(out))
+                self.assertEqual(len(json.loads(out.read_text(encoding="utf-8"))["combos"]), 1)
+                lib.import_file(str(out))
+                self.assertEqual(len(w.svc.combos()), 3)
+                lib.delete(confirm=False)
+                self.assertEqual(len(w.svc.combos()), 2)
+
+                # language switch rebuilds the panel and keeps the save / combination
+                cid = lib.current()["id"]
+                w.cmb_lang.setCurrentIndex(w.cmb_lang.findData("en"))
+                self.assertIsNot(w.library, lib)
+                self.assertEqual(w.library.current()["id"], cid)
+                self.assertEqual(w.library.list.count(), 3)
+                self.assertIn("Tarnished", w.library.cmb_char.currentText())
+                self.assertEqual(save.read_bytes(), before)                      # the save is never written
+                w.close()
+
+    def test_ingame_presets_are_read_only(self):
+        from tests.save_fixture import build_save, handle_of, loadout_block, slot_plain
+        app = QApplication.instance() or QApplication([])
+        a = (1000002, [7010500, 7080000, 6630000], ())
+        deep = (2010000, [6003000], ())
+        block = loadout_block(equipped={1: (1000, [handle_of(0), 0, 0, handle_of(1), 0, 0])},
+                              presets=[(1, "Boss", 1000, [handle_of(0), 0, 0, handle_of(1), 0, 0])])
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            save = d / "NR0000.sl2"
+            save.write_bytes(build_save({0: slot_plain([a, deep], name="Tarnished", loadouts=block)}))
+            before = save.read_bytes()
+            (d / "settings.json").write_text('{"autoBackup": false, "language": "zh_tw"}')
+            with mock.patch.object(svc, "SETTINGS", d / "settings.json"), \
+                    mock.patch.object(svc, "COMBOS", d / "combos.json"), \
+                    mock.patch.object(svc, "BACKUP_DIR", d / "Backup"), \
+                    mock.patch("nrrelic.backup.detect_regulation", return_value=[]), \
+                    mock.patch("nrrelic.backup.detect_save_dirs", return_value=[d]):
+                w = qa.MainWindow()
+                lib = w.library
+                w._audit()
+                end = time.time() + 30
+                while w.busy and time.time() < end:
+                    app.processEvents()
+                    time.sleep(0.02)
+                self.assertIsNone(lib.current())                    # in-game combinations have their own tab
+                self.assertEqual([lib.cmb_saved.itemText(i) for i in range(lib.cmb_saved.count())],
+                                 ["目前裝備：追蹤者", "Boss（裝備中）"])
+                lib.select_saved("save:0:p:0")
+                self.assertEqual(lib.saved_rows["normal"][0].status.text(), "持有")
+                self.assertEqual(lib.saved_rows["normal"][0].b_clear.text(), "＋")
+                lib.cmb_status.setCurrentIndex(lib.cmb_status.findData("ingame"))
+                self.assertEqual(lib.list.count(), 2)
+                lib.reset_filters()
+                lib.list.setCurrentRow(0)
+                self.assertIn("［遊戲］Boss", lib.detail.text())
+                lib._detail_link("combo:save:0:eq:1")
+                self.assertEqual((lib.tabs.currentIndex(), lib.saved_current()["source"]), (2, "equipped"))
+                lib.select_saved("save:0:p:0")
+                lib.list.setCurrentRow(1)
+                lib.show_saved_slot("normal", 0)                    # click a slot: shown in the relic list
+                self.assertEqual((lib.tabs.currentIndex(), lib.selected()["id"]), (0, a[0]))
+
+                # copy single relics: into a new combination (same Nightfarer / vessel), then into that one
+                lib.tabs.setCurrentIndex(2)
+                self.assertTrue(lib.copy_saved_slot("normal", 0, cid=None, name="Mine"))
+                mine = w.svc.combos()[0]
+                self.assertEqual((mine["name"], mine["hero"], mine["vessel"]), ("Mine", "Wylder", 1000))
+                self.assertEqual(lib.tabs.currentIndex(), 2)        # stays on the in-game tab
+                self.assertTrue(lib.copy_saved_slot("deep", 0, cid=mine["id"]))
+                mine = w.svc.combos()[0]
+                self.assertEqual((mine["normal"][0]["relic"], mine["deep"][0]["relic"]), (a[0], deep[0]))
+                self.assertFalse(lib.copy_saved_slot("normal", 1, cid=mine["id"]))     # empty slot
+
+                out = d / "share.json"
+                lib.export_file(False, str(out), c=lib.saved_current())
+                self.assertEqual(json.loads(out.read_text(encoding="utf-8"))["combos"][0]["name"], "Boss")
+                lib.duplicate(lib.saved_current())                  # whole combination
+                self.assertEqual(lib.tabs.currentIndex(), 1)
+                self.assertEqual([x["name"] for x in w.svc.combos()], ["Mine", "Boss"])
+                self.assertEqual(lib.current()["name"], "Boss")
+                self.assertEqual(save.read_bytes(), before)
+                w.close()

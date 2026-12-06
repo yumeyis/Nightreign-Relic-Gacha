@@ -10,7 +10,7 @@
 <body>
 <header class="top">
   <div class="top-inner">
-    <div class="top-spacer"></div>
+    <div class="top-left"><button id="btn-lib" class="ghost" title="顯示／隱藏左側的遺物庫與遺物組合">☰ 遺物庫</button></div>
     <div class="top-title">
       <div class="kicker">◆ NIGHTREIGN RELIC GACHA ◆</div>
       <h1>黑夜君臨 遺物詞條抽選</h1>
@@ -22,6 +22,85 @@
   </div>
   <div class="header-divider"></div>
 </header>
+
+<div class="shell" id="shell">
+<aside class="panel lib hidden" id="lib-panel">
+  <div class="panel-head"><h2>遺物庫</h2><span class="hint">只讀取存檔，組合不會寫入遊戲</span></div>
+  <div class="inline">
+    <select id="lib-char"></select>
+    <button id="btn-lib-read" class="ghost" title="讀取「存檔檢查」分頁選擇的存檔">↻ 讀取存檔</button>
+  </div>
+  <div class="tabs" id="lib-tabs" role="tablist">
+    <button data-tab="relics" class="tab on" role="tab" aria-selected="true">遺物</button>
+    <button data-tab="combos" class="tab" role="tab" aria-selected="false">自訂組合</button>
+    <button data-tab="saved" class="tab" role="tab" aria-selected="false">存檔組合</button>
+  </div>
+
+  <div class="lib-pane" data-pane="relics">
+    <div class="inline">
+      <input id="lib-search" placeholder="搜尋遺物、詞條名稱或 ID…">
+      <span id="lib-count" class="badge"></span>
+    </div>
+    <div class="inline">
+      <select id="lib-kind"></select>
+      <span id="lib-colors" class="lib-colors"></span>
+      <select id="lib-status"></select>
+    </div>
+    <div class="inline">
+      <select id="lib-cat"></select>
+      <select id="lib-hero" title="只列出沒有其他角色專屬詞條的遺物"></select>
+      <button id="lib-reset" class="reset hidden">重設篩選</button>
+    </div>
+    <ul id="lib-list" class="lib-list"></ul>
+    <div id="lib-detail" class="relic-card lib-detail"></div>
+    <div class="row-btns">
+      <button id="btn-lib-add" class="primary">＋ 加入組合…</button>
+      <button id="btn-lib-picker" class="ghost" title="用這件遺物的詞條開啟抽選器">⇢ 開啟抽選器</button>
+    </div>
+  </div>
+
+  <div class="lib-pane hidden" data-pane="combos">
+    <div class="inline">
+      <select id="combo-select"></select>
+      <button id="btn-combo-new" class="ghost">新增</button>
+      <button id="btn-combo-more" class="ghost">更多 ▾</button>
+    </div>
+    <input type="file" id="combo-file" accept=".json,application/json" class="hidden">
+    <div id="combo-editor">
+      <div class="inline">
+        <select id="combo-hero"></select>
+        <select id="combo-vessel"></select>
+      </div>
+      <input id="combo-note" class="combo-note" maxlength="500" placeholder="備註（選填）">
+      <div id="combo-issues"></div>
+      <h3>一般遺物</h3>
+      <div id="combo-normal"></div>
+      <h3>深夜遺物</h3>
+      <div id="combo-deep"></div>
+      <h3>詞條總覽</h3>
+      <div id="combo-summary"></div>
+    </div>
+    <p id="combo-empty" class="hint">還沒有自訂組合。按「新增」建立、從「更多」匯入別人分享的 JSON，或在「存檔組合」分頁複製遊戲中的組合。</p>
+  </div>
+
+  <div class="lib-pane hidden" data-pane="saved">
+    <div class="inline">
+      <select id="saved-select"></select>
+      <button id="btn-saved-more" class="ghost">更多 ▾</button>
+    </div>
+    <div id="saved-view">
+      <div id="saved-info" class="ro-bar"></div>
+      <div id="saved-issues"></div>
+      <h3>一般遺物</h3>
+      <div id="saved-normal"></div>
+      <h3>深夜遺物</h3>
+      <div id="saved-deep"></div>
+      <h3>詞條總覽</h3>
+      <div id="saved-summary"></div>
+    </div>
+    <p id="saved-hint" class="hint"></p>
+  </div>
+</aside>
 
 <main class="layout">
   <section class="panel" id="pick-panel">
@@ -143,6 +222,7 @@
     </div>
   </section>
 </main>
+</div>
 
 <footer><span id="disc-short">僅供離線、關閉 EAC 時使用；可能導致存檔損毀或帳號被封鎖，風險自負。</span>
   <a href="#" id="disc-link">免責聲明</a></footer>
@@ -170,6 +250,19 @@
     </div>
   </div>
 </div>
+
+<div id="chooser-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="chooser-title">
+  <div class="modal-box">
+    <h2 id="chooser-title"></h2>
+    <input id="chooser-search" class="chooser-search" placeholder="搜尋遺物或詞條名稱…">
+    <ul id="chooser-list" class="lib-list chooser-list"></ul>
+    <div class="actions modal-actions">
+      <button id="chooser-cancel" class="ghost">取消</button>
+    </div>
+  </div>
+</div>
+
+<div id="popup-menu" class="popup-menu hidden"></div>
 
 <script src="/app.js"></script>
 </body>

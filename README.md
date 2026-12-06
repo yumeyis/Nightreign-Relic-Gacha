@@ -58,6 +58,13 @@ by writing the roll tables straight into the running game (like Smithbox's F5 pa
 - **Save check** (read-only) — reads `NR0000.sl2` and lists every relic that is illegal (bad relic ID, effects
   outside the pool, duplicates / compatibility groups, wrong order, curse pairing, modified or duplicated unique relics),
   per character slot.
+- **Relic library & relic combinations** — a collapsible panel next to the selector lists the relics in your save with
+  their own filters (normal / deep, color, effect category, Nightfarer, favorites, issues, used / unused). Plan
+  combinations of a vessel's 3 normal + 3 deep slots: slot colors, normal / deep slots, non-stacking effects and
+  other Nightfarers' effects are checked, and every relic shows which combinations use it. Combinations are kept in
+  `combos.json` and can be exported / imported as JSON to share; they never touch the save. The *In-game* tab lists the
+  relics each Nightfarer has **equipped** and the **presets saved in the game** (read-only; copy single relics or the
+  whole set into your own combinations, or export it).
 - **Automatic backups** of the game's `regulation.bin` and your save folder (`%APPDATA%\Nightreign`) before the first
   write; the Steam install and save location are detected automatically.
 - **Two Windows releases** — a single `.exe`, or a portable folder; no Python or Visual C++ runtime needed either way. A browser-based UI is included too.
@@ -118,6 +125,12 @@ Startup errors are written to `logs\error.log` (next to the exe, or `app\logs\` 
    for a manual backup.
 7. **Save check** — on the *Save check* tab, pick your `NR0000.sl2` (detected automatically) and press *Check save*.
    The save is only read; illegal relics are listed per character slot with the reasons.
+8. **Relic library & combinations** — press *☰ Relic library* (top left), then *Read save*. Pick a relic to see
+   which combinations use it, *Add to combination…*, or *Open in selector* to roll its effects. On the
+   *My combinations* tab choose a Nightfarer and vessel, click a slot to pick a relic from the save, and use *More* to
+   rename, duplicate, delete, import or export. A shared combination shows which relics you own (identical effects
+   only). The *In-game* tab shows the game's presets and each Nightfarer's equipped relics:
+   *+* on a slot copies that relic into one of your combinations, *More* copies the whole set or exports it.
 
 ## Relic rules documentation
 

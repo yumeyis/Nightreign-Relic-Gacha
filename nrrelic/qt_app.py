@@ -96,6 +96,11 @@ QLabel#filterLabel {{ color: {DIM}; font-size: 9pt; font-weight: 600; }}
 QComboBox#filterCombo[active="true"] {{ border-color: {GOLD}; color: {GOLD2}; }}
 QPushButton#resetFilterBtn {{ background: transparent; border: 1px solid #4a3d20; color: {GOLD}; border-radius: 11px; padding: 3px 10px; font-size: 9pt; }}
 QPushButton#resetFilterBtn:hover:!disabled {{ background: #2a2416; border-color: {GOLD2}; color: {GOLD2}; }}
+QPushButton#colorChip {{ padding: 3px 6px; border-radius: 11px; }}
+QPushButton#colorChip:!checked {{ background: transparent; border-color: #222227; }}
+QPushButton#pick[empty="false"] {{ color: {GOLD2}; font-weight: 600; }}
+QFrame#libBox {{ background: #151518; border: 1px solid #2c2c33; border-radius: 10px; }}
+QFrame#roBar {{ background: #17202b; border: 1px solid #2b3d52; border-radius: 6px; padding: 5px 8px; }}
 QFrame#catSidebar {{ background: #121215; border: 1px solid #2c2c33; border-radius: 8px; }}
 QListWidget#catList {{ background: transparent; border: none; padding: 4px; outline: 0; }}
 QListWidget#catList::item {{ padding: 0; border: none; }}
@@ -869,6 +874,8 @@ class MainWindow(QMainWindow):
         self.presets: list[dict] = list(self.data["settings"].get("presets", []))
         self.check_res = None
         self.audit_res: dict | None = None
+        self.lib_slot: int | None = None            # character slot shown in the relic library
+        self.cur_combo_id: str | None = None        # combination open in the library's editor
         self._last_sim: dict | None = None
         self.pool = QThreadPool.globalInstance()
         self.busy = False
@@ -889,9 +896,12 @@ class MainWindow(QMainWindow):
 
         # Header bar with global language selector on the right
         hdr = QHBoxLayout()
-        left_spacer = QWidget()
-        left_spacer.setFixedWidth(130)
-        hdr.addWidget(left_spacer)
+        self.b_library = QPushButton(t("☰ 遺物庫"), objectName="ghost", checkable=True)
+        self.b_library.setFixedWidth(130)
+        self.b_library.setToolTip(t("顯示／隱藏左側的遺物庫與遺物組合"))
+        self.b_library.setChecked(bool(self.svc.settings.get("sidebarOpen", False)))
+        self.b_library.toggled.connect(self._toggle_library)
+        hdr.addWidget(self.b_library, 0, Qt.AlignVCenter)
         title_box = QVBoxLayout()
         title_box.setSpacing(1)
         title = QLabel(f"<span style='color:{GOLD};letter-spacing:2px;font-size:9pt'>◆ NIGHTREIGN RELIC GACHA ◆　</span>"
@@ -918,8 +928,18 @@ class MainWindow(QMainWindow):
         div.setFrameShape(QFrame.HLine)
         outer.addWidget(div)
 
+        from .qt_library import LibraryPanel
+        body = QSplitter(Qt.Horizontal)         # [collapsible relic library | selector + tabs]
+        outer.addWidget(body, 1)
+        self.library = LibraryPanel(self)
+        body.addWidget(self.library)
         split = QSplitter(Qt.Vertical)
-        outer.addWidget(split, 1)
+        body.addWidget(split)
+        body.setCollapsible(0, False)
+        body.setStretchFactor(1, 1)
+        self.body_split = body
+        self.library.setVisible(self.b_library.isChecked())
+        body.setSizes([430, 1000])
         top = QSplitter(Qt.Horizontal)
         top.addWidget(self._build_picker())
         top.addWidget(scrollable(self._build_check()))
@@ -1297,6 +1317,34 @@ class MainWindow(QMainWindow):
         self._refresh_presets()
         self.msg(t("已刪除配裝：{name}", name=p["name"]), "info")
 
+    # ------------------------------------------------------------- relic library
+    def _toggle_library(self, on: bool):
+        self.library.setVisible(on)
+        if on:
+            sizes = self.body_split.sizes()
+            if sizes[0] < 300:
+                self.body_split.setSizes([430, max(sizes[1] - 430, 700)])
+        self.svc.save_settings({"sidebarOpen": on})
+
+    def load_relic_into_picker(self, relic_id: int, effects, curses):
+        """Put a relic's effects into the selector (normal / deep mode from the relic)."""
+        rel = self.svc.relic_idx.get(relic_id)
+        if rel is None:
+            return
+        if rel["group"] == "unique":
+            self.msg(t("唯一遺物的詞條是固定的，無法抽選"), "warn")
+            return
+        self.set_mode("deep" if rel["isDeep"] else "normal")
+        effs = [e for e in effects if e not in (-1, None) and e in self.idx]
+        self.slots = (effs + [None] * 3)[:3]
+        if self.mode == "deep":
+            self.curses = [c if c not in (-1, None) and c in self.idx else None for c in list(curses)[:3]]
+            self.curses += [None] * (3 - len(self.curses))
+        else:
+            self.curses = [None] * 3
+        self.changed()
+        self.msg(t("已把「{name}」的詞條放進抽選器", name=self.name_of(rel)), "info")
+
     # ------------------------------------------------------------- selection state
     def curse_allowed(self, i: int) -> bool:
         """Deep relics: a curse belongs to an A-pool slot; an empty slot may carry one too (random A effect)."""
@@ -1439,6 +1487,7 @@ class MainWindow(QMainWindow):
                 self._render_audit_view()
             except ServiceError:
                 self.audit_res = None
+            self.library.set_audit(self.audit_res)
         self._last_sim = None                       # simulation labels were produced in the old language
         self.sim_stale.setVisible(False)
         self.render_backup(self.svc.backup_status())
@@ -1631,6 +1680,7 @@ class MainWindow(QMainWindow):
     def render_audit(self, res: dict | None):
         self.audit_res = res
         self._render_audit_view()
+        self.library.set_audit(res)
         if res is not None:
             kind = "err" if res["bad"] else "warn" if res["warn"] else "ok"
             self.msg(t("存檔檢查：{total} 件遺物，不合法 {bad} 件、需注意 {warn} 件", **{k: res[k] for k in ("total", "bad", "warn")}), kind)

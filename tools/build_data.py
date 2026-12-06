@@ -165,7 +165,23 @@ def main():
     # ---- pools ---------------------------------------------------------------
     pools_out = {str(t): [e for e in tables[t]] for t in sorted(used_tables)}
 
+    # ---- vessels (AntiqueStandParam; heroType: 1-10 = HEROES, 11 = every Nightfarer, Smithbox enum HERO_VESSEL) --
+    vessels = []
+    for r in read_csv("AntiqueStandParam"):
+        ht = int(r["heroType"])
+        if not 1 <= ht <= 11:
+            continue
+        vessels.append({
+            "id": int(r["ID"]),
+            "hero": HEROES[ht - 1] if ht <= 10 else "",     # "" = usable by every Nightfarer
+            "slots": [int(r[f"relicSlot{i}"]) for i in (1, 2, 3)],          # 0-3 = relicColor, 4 = any (inferred)
+            "deepSlots": [int(r[f"deepRelicSlot{i}"]) for i in (1, 2, 3)],
+            "unlockFlag": int(r["unlockFlag"]),
+        })
+    vessels.sort(key=lambda v: (v["hero"] == "", v["id"]))
+
     # ---- write -----------------------------------------------------------------
+    (OUT / "vessels.json").write_text(json.dumps(vessels, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "relics.json").write_text(json.dumps(relics, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "effects.json").write_text(json.dumps(effects, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "pools.json").write_text(json.dumps(pools_out, ensure_ascii=False), encoding="utf-8")
