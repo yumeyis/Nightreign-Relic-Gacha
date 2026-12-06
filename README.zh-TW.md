@@ -77,6 +77,10 @@
 |---|---|
 | <img src="docs/images/zh-TW/screenshot-picker.png" alt="詞條選擇視窗" width="420"> | <img src="docs/images/zh-TW/screenshot-deep.png" alt="深夜遺物模擬" width="420"> |
 
+| 遺物庫：存檔中的遊戲內組合 | 存檔檢查 |
+|---|---|
+| <img src="docs/images/zh-TW/screenshot-library.png" alt="遺物庫側欄的存檔組合分頁" width="420"> | <img src="docs/images/zh-TW/screenshot-save-check.png" alt="存檔檢查分頁" width="420"> |
+
 </details>
 
 ## 下載與快速開始

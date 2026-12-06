@@ -78,6 +78,10 @@ by writing the roll tables straight into the running game (like Smithbox's F5 pa
 |---|---|
 | <img src="docs/images/en/screenshot-picker.png" alt="Effect picker dialog" width="420"> | <img src="docs/images/en/screenshot-deep.png" alt="Deep relic simulation" width="420"> |
 
+| Relic library: in-game combinations from the save | Save check |
+|---|---|
+| <img src="docs/images/en/screenshot-library.png" alt="In-game tab of the relic library panel" width="420"> | <img src="docs/images/en/screenshot-save-check.png" alt="Save check tab" width="420"> |
+
 </details>
 
 ## Download & quick start
